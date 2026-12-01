@@ -131,3 +131,9 @@ func onObjectUnload(car) {
 A successful read can contain `supported: false`. Check that flag before assuming a car has geared or firing support. Fuel rates use native load units per second; water rates use gallons per second. An unresolved slot index is `-1`.
 
 `capabilities()` returns a **plain object**, without the `ok/value` wrapper: `apiVersion`, `packageVersion`, `worldLoaded`, `providerConflict`, `definitionMutation`, `localAudio` and `features`. The current API version is 1; definition mutation is false. Read the installed package's version instead of hard-coding a development value.
+
+## Presentation queries in the development build
+
+For bells, `controlEnabled` reports the locomotive control and `ringing` reports the bell playing on the queried car. A tender that opts out stays silent even with that control on. Rear-only headlights on a directionally routed consist can therefore give different ringing values on the locomotive and tender.
+
+For driven animations, `playing` becomes false while a time-driven clip holds its target or a speed-driven clip has zero playback speed. Time mode lands on targets between frame positions when moving in either direction.
