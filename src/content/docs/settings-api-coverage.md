@@ -12,7 +12,7 @@ Definition settings are authored with native Script parameters or `BWAuthoring` 
 | Setting | Units/default | Read / control | Persistence and authority |
 | --- | --- | --- | --- |
 | Gear volume per car | Gain 0–3 / 1 | `BWGeared.snapshot.localVolume` / `setLocalVolume` | Local settings file; never replicated. |
-| Geared profile and operating state | See tables below | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
+| Geared profile and operating state | See tables below and the [operating values](/BellsAndWhistles-Docs/relay-api/#geared-operating-values) | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
 | Alternative firing type, slots, fuel car, quantities, rates, diagnostic | Oil gallons, wood native units, water gallons; rates per simulated second | `BWFiring.snapshot` | Type fixed at load; native save quantities; host debits. |
 | Outlet enabled | Boolean / true | `BWFuelService.snapshot` / `setEnabled` | Native industry properties; host writes. |
 | Outlet requested car | Car ID / empty (automatic nearest eligible target) | `snapshot` / `start`, `stop` | Native industry properties; host writes. |
