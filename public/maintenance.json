@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-11-17",
+  "reviewedOn": "2026-12-01",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the development behavior for per-car bell and animation snapshots, empty auxiliary tender targets, saved fuel identity and local settings recovery. Reviewed archive errata requirements for compatibility and validation metadata.",
     "Reviewed all current guides against the native B&W implementation and the active geared, firing, fuel-service and Relay integrations.",
     "Retained the maintainer's confirmed in-game testing of 0.3.0 and the exact Railroader 2025.1/UMM compatibility note; removed an unsupported multiplayer-testing statement.",
     "Corrected dependency scope, carrier coverage, consumption inputs, aux-tender contract wording and the distinction between visual simulation and synchronized controls.",

@@ -50,6 +50,8 @@ npm run version:erratum -- 0.2.1 "Correct the documented field name to match thi
 
 The command increments the archive revision and records the previous digest, correction reason, and date. Reviewers must verify the change against that release. The build fails if snapshot content changes without a corresponding recorded revision. Git history retains the earlier text and metadata.
 
+For a compatibility or testing correction, append `--railroader "corrected compatibility"` or `--validation "corrected evidence"` to the erratum command. A metadata-only correction increments the revision and retains the content digest.
+
 ## Publication boundary
 
 The docs site is built entirely from this public repository. Release gates in the private code repository read the public manifest and deployed archive; the public workflow has no private repository token. Keep private code PR links and implementation evidence in the private code PR. Public documentation should describe supported behavior and public validation limits.

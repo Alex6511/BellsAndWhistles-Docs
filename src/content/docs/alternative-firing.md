@@ -73,3 +73,7 @@ Known legacy `bunker-c` or `pulpwood` load IDs can be normalized to their qualif
 Existing configured oil bindings remain a fallback. An explicit AlternativeFiring carrier wins. A malformed or duplicate explicit declaration is diagnosed and prevents fuel use rather than silently selecting the old binding.
 
 [The Relay reference](/BellsAndWhistles-Docs/relay-api/) describes firing snapshots, including fuel ID, fuel car, slot indexes, quantities, capacities, consumption rates, availability and diagnostics.
+
+## Saved loads in the development build
+
+The firing gauge and Relay snapshot count only usable fuel and water in their respective slots. If a slot holds the wrong commodity or an invalid quantity, the snapshot reports a diagnostic. The host preserves the saved load. For an installed legacy fuel definition, normalization also requires the same units and weight per unit as the qualified commodity.

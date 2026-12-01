@@ -64,7 +64,8 @@ export function assertArchiveHistory(previous, current) {
     for (const key of ['product', 'version', 'tag', 'slug', 'path', 'channel']) {
       if (before[key] !== after[key]) throw new Error('Published release identity changed: ' + before.slug);
     }
-    if (before.sha256 === after.sha256) {
+    const sameClaims = before.railroader === after.railroader && before.validation === after.validation;
+    if (before.sha256 === after.sha256 && sameClaims) {
       if (before.revision !== after.revision || JSON.stringify(before.errata ?? []) !== JSON.stringify(after.errata ?? [])) {
         throw new Error('Archive history changed without a content correction: ' + before.slug);
       }
