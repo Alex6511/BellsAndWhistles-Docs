@@ -111,3 +111,7 @@ Players have a local gear-noise volume per car: **0–3**, default **1**, outsid
 Enabled native packs can still supply `*.gearedsteam.json` sidecars, including the older flat format. A sidecar discovered in a content pack must describe a definition owned by that pack. A native GearedSteam declaration takes precedence over a legacy profile. An invalid explicit declaration is diagnosed rather than silently replaced by a legacy profile.
 
 Use [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) to generate declarations in `Data.rl`, and [BWGeared](/BellsAndWhistles-Docs/relay-api/#runtime-modules) to read state or change local volume.
+
+## Local settings recovery in the development build
+
+If B&W cannot read its primary settings file, it tries the last B&W backup in the same game home. If both files are unreadable, the session starts with defaults. Loading or closing that session preserves the files. Saving a changed preference preserves the damaged primary separately.

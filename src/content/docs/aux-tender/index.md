@@ -145,3 +145,7 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
 - The settings are saved on the aux car as `alex6511.aux.*` properties. They stay in a save if Bells and Whistles is removed later, and are simply ignored.
 - The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property, which the script keeps up to date.
+
+## Empty tenders in the development build
+
+An auxiliary tender can begin filling an empty, compatible slot at its configured transfer rate. It reads the slot capacity before moving water. If it cannot determine a capacity, both inventories keep their original quantities.

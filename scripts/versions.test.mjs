@@ -67,6 +67,18 @@ test('release snapshots preserve old versions and assets, reject overwrite, and 
     assert.throws(() => assertArchiveHistory(after, silent), /recorded erratum/);
     assert.equal(corrected.releases[0].revision, 2);
     assert.equal(corrected.releases[0].errata[0].previousSha256, after.releases[0].sha256);
+    for (const field of ['railroader', 'validation']) {
+      const changed = structuredClone(corrected);
+      changed.releases[0][field] = 'Updated release evidence';
+      assert.throws(() => assertArchiveHistory(corrected, changed), /recorded erratum/);
+    }
+    const metadataCorrection = run('refresh-archive.mjs', [version, 'Correct the release evidence', '--validation', 'Verified in the isolated fixture']);
+    assert.equal(metadataCorrection.status, 0, metadataCorrection.stderr);
+    const updated = await verifyVersions(fixture);
+    assertArchiveHistory(corrected, updated);
+    assert.equal(updated.releases[0].revision, 3);
+    assert.equal(updated.releases[0].sha256, corrected.releases[0].sha256);
+    assert.equal(updated.releases[0].validation, 'Verified in the isolated fixture');
   } finally {
     const parent = path.resolve(tmpdir()) + path.sep;
     if (!path.resolve(fixture).startsWith(parent) || !path.basename(fixture).startsWith('bw-docs-version-test-')) {

@@ -165,3 +165,9 @@ The members that development builds no longer return are:
 - `diagnosticPhysicsSteps`, `diagnosticForceQueries` and `diagnosticPredictionQueries`.
 - `lastAdhesionLimitLbf`, `lastResponseUpdateTime`, `lastChuffPatternUpdateTime` and `chuffPatternBeatProgress`. These never changed.
 - `lastConsumptionVerboseLogTime`, `lastRuntimeSummaryLogTime` and every member whose name begins with `logged`.
+
+## Presentation queries in the development build
+
+For bells, `controlEnabled` reports the locomotive control and `ringing` reports the bell playing on the queried car. A tender that opts out stays silent even with that control on. Rear-only headlights on a directionally routed consist can therefore give different ringing values on the locomotive and tender.
+
+For driven animations, `playing` becomes false while a time-driven clip holds its target or a speed-driven clip has zero playback speed. Time mode lands on targets between frame positions when moving in either direction.
