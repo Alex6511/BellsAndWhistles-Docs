@@ -12,7 +12,7 @@ Definition settings are authored with native Script parameters or `BWAuthoring` 
 | Setting | Units/default | Read / control | Persistence and authority |
 | --- | --- | --- | --- |
 | Gear volume per car | Gain 0–3 / 1 | `BWGeared.snapshot.localVolume` / `setLocalVolume` | Local settings file; never replicated. |
-| Geared profile and operating state | See tables below | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
+| Geared profile and operating state | See tables below and the [operating values](/BellsAndWhistles-Docs/relay-api/#geared-operating-values) | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
 | Alternative firing type, slots, fuel car, quantities, rates, diagnostic | Oil gallons, wood native units, water gallons; rates per simulated second | `BWFiring.snapshot` | Type fixed at load; native save quantities; host debits. |
 | Outlet enabled | Boolean / true | `BWFuelService.snapshot` / `setEnabled` | Native industry properties; host writes. |
 | Outlet requested car | Car ID / empty (automatic nearest eligible target) | `snapshot` / `start`, `stop` | Native industry properties; host writes. |
@@ -80,6 +80,8 @@ Read these through `BWGeared.snapshot(car).value.config`. All are pack-owned and
 Accepted but inactive legacy tuning remains visible in `inertSettings`: all `adhesion` fields (`adhesionMultiplier` 1.15, `slipToleranceMultiplier` 1.2, `slipSeverityMultiplier` 0.85, `slipOnsetCurveExponent` 1.5, `stallResistance` 0.2); `mechanical.rollingResistanceFactor` 1 and `gradePerformanceBias` 0; `audio.exhaustIntensity` and `exhaustSharpness` 1. Native adhesion remains authoritative. These fields do not acquire new behavior through migration.
 
 The local geared settings document is readable as `snapshot.settings`. `Enabled`, `EnableCustomChuffAudio`, `EnableGearNoise`, `NormalizeAudioToStock`, `EnableControlDiagnostics` and `EnableChuffFaultContainment` default true. `VerboseLogging`, `EnableWheelAnimatorPatch`, `EnableConsumptionTuning`, `EnableDebugOverlay`, `EnableRuntimeSummaryLogs`, `EnableAudioOutputDiagnostics` and `EnableChuffBoundaryRecording` default false. These are retained startup settings, changed in the settings file followed by reload; they have no Relay mutation API. `AudioDiagnosticSettingsRevision` is migration bookkeeping. `GearNoiseVolumeByCar` is the local map controlled by `setLocalVolume`. Fuel conversion and native consumption multipliers still apply when optional geared consumption tuning is off.
+
+**Unreleased.** In development builds after 0.3.1, `EnableChuffFaultContainment` guards every running chuff source from the first time its filter runs. It does not wait for the source to be found near the listener, and it works with `EnableDebugOverlay` and `EnableAudioOutputDiagnostics` on or off.
 
 ## Other definition settings
 

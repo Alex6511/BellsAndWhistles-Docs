@@ -43,6 +43,8 @@ The numbers are an authoring example, not a historical specification. Replace th
 
 `profile` is required. A supplied `identity.definitionId` must match the locomotive receiving the component; when omitted, the carrier reader fills in that definition's ID. Types are `Shay`, `Heisler`, `Climax` and `OtherGeared`. Do not add several GearedSteam carriers to one definition.
 
+**Unreleased.** The carrier's two parameter names, `profile` and `assetPack`, are matched exactly, in every version: `assetPack`, not `AssetPack`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+
 ## Profile settings
 
 The nested profile accepts schema `1.0` and `1.1`. Use `1.1` for new declarations with the native audio asset field.
@@ -60,6 +62,15 @@ The nested profile accepts schema `1.0` and `1.1`. Use `1.1` for new declaration
 Consumption fields include `coalConsumptionMultiplier` and `waterConsumptionMultiplier` (both 1), `lowSpeedSteamDemandBias` and `highEffortConsumptionBias` (both 0), `idleCoalBurnPerHour` and `idleWaterUseGallonsPerHour` (both 0), and `consumptionUsesPublishedTEReference` (true). Fuel-type conversion is a separate [Alternative Firing](/BellsAndWhistles-Docs/alternative-firing/) declaration.
 
 Values are normalized to the implementation's allowed ranges before the profile is used. For example, historical maximum speed is clamped to 4–40 mph and cylinder count to 1–8. An explicit tractive-effort curve needs at least two points with strictly ascending, distinct speeds. Check diagnostics after editing; accepting a field does not guarantee that an out-of-range value was retained.
+
+**Unreleased.** Development builds after 0.3.1 log a warning for each setting they don't use as written. The profile still loads, with the same values as in 0.3.1. Each warning names the profile's source, the setting, and the value used. Bells and Whistles warns about:
+
+- A number outside its allowed range. The warning gives the range.
+- A `chuffTiming.mode` other than `Stock` or `EngineBased`. Stock is used.
+- An `audio.gearRolloffMode` other than `Linear` or `Logarithmic`. Logarithmic is used.
+- An `audio.gearMaxPitch` that isn't above `audio.gearMinPitch`. It is raised just above the minimum.
+
+A value that isn't a number still makes the whole profile unusable. The log now names that setting.
 
 ### Retained fields that do not change behavior
 

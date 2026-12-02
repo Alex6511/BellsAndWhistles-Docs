@@ -87,6 +87,8 @@ or:
 
 `invalid-request` reports invalid arguments; `unsupported` reports controls the object does not support; `unavailable` covers missing worlds, objects and facilities; `host-required` identifies a host-only command attempted by a client. Inspect `ok` before reading `value`. Property helpers validate the target and value before writing native permission-aware properties. Some helpers omit `value` on success. Invalid calls and denied property writes can also **throw**, so handle Relay errors as well as result objects. Horn control rejects nonnumeric, nonfinite and out-of-range values. `setLocomotiveBell` requires a locomotive; use a tender snapshot's `sourceCar` to identify its controlling locomotive.
 
+**Unreleased.** In development builds after 0.3.1, `invalid-request`, `unsupported` and `host-required` are returned only for the cases above. Every other failure is `unavailable`. That includes a fault inside Bells and Whistles or the game, and a definition that cannot be read, such as a car that declares the `TenderBell` or `AuxTender` carrier twice. B&W 0.3.0 and 0.3.1 can report such a failure as `invalid-request` or `unsupported`. The `message` is the same in every version.
+
 `observe` immediately calls the callback, then checks for changed snapshots about every 0.25 seconds of unscaled time. Its callback receives the same result shape. It returns a disposable; dispose it when your script stops using it. A callback error or an unavailable/error snapshot removes that subscription. Disposing the owning script or unloading the world clears its subscriptions; subscribe again in the next world.
 
 ```text
@@ -119,7 +121,7 @@ func onObjectUnload(car) {
 
 | Feature | Contents of `value` |
 | --- | --- |
-| Geared | `supported`; for a matched engine, `config`, `operating`, `audioStatus`, `localVolume`, `settings`, `inertSettings`. Audio status is `omitted`, `unrequested`, `loading`, `ready` or `invalid`. |
+| Geared | `supported`; for a matched engine, `config`, `operating`, `audioStatus`, `localVolume`, `settings`, `inertSettings`. Audio status is `omitted`, `unrequested`, `loading`, `ready` or `invalid`. See [the values in `operating`](#geared-operating-values). |
 | Firing | `supported`; for a valid binding, `config`, `fuelId`, `fuelCarId`, `fuelSlot`, `waterSlot`, `units`, `quantity`, `capacity`, `waterGallons`, `waterCapacityGallons`, `available`, `fuelPerSecond`, `waterPerSecond`, `diagnostic`. Invalid declarations can return only support, availability and diagnostic fields. |
 | Fuel service | The outlet fields listed in [Fuel storage and outlets](/BellsAndWhistles-Docs/fuel-services/). `list()` returns an array in `value`. Storage reads return `id`, `fuelId`, `industry`, `infinite`, `units` and `stock`. Eligibility reads return `eligible`, `reason`, `slot`, `enabled`, `carId` and `outletId`. |
 | Connectors | `config`, `attachedCount`, `attachments`, `enabled`. |
@@ -131,6 +133,40 @@ func onObjectUnload(car) {
 A successful read can contain `supported: false`. Check that flag before assuming a car has geared or firing support. Fuel rates use native load units per second; water rates use gallons per second. An unresolved slot index is `-1`.
 
 `capabilities()` returns a **plain object**, without the `ok/value` wrapper: `apiVersion`, `packageVersion`, `worldLoaded`, `providerConflict`, `definitionMutation`, `localAudio` and `features`. The current API version is 1; definition mutation is false. Read the installed package's version instead of hard-coding a development value.
+
+### Geared operating values
+
+`operating` reports what B&W last calculated for a matched engine. These fourteen values have the same names, types and meanings in B&W 0.3.0 and 0.3.1.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `forceHookActive` | boolean | B&W has calculated this engine's tractive effort at least once. |
+| `audioHookActive` | boolean | B&W has set this engine's chuff rate. With `EngineBased` chuff timing it turns false again while the engine's sound is suspended or unloaded. |
+| `consumptionHookActive` | boolean | B&W has applied the profile's consumption tuning at least once. Only the host does this, and only with `EnableConsumptionTuning` on. |
+| `lastSpeedMph` | number | Speed in mph at the latest update. Never negative. |
+| `lastWheelState` | number | The game's wheel state after the latest physics step: 0 tracking, 1 slipping, 2 locked. |
+| `lastRequestedTractiveEffortLbf` | number | The force the profile called for at the latest physics step, in pounds-force. Negative when the reverser is in reverse. |
+| `smoothedTractiveEffortLbf` | number | That force after the profile's response settings. B&W hands this to the game. Its size never exceeds the request's. |
+| `lastDeliveredTractiveEffortLbf` | number | The size of the force the game applied after its own adhesion and condition limits. Never negative. |
+| `lastTeFactor` | number | The size of the requested force divided by the profile's effective starting tractive effort. 1 before the first step. |
+| `lastEffortRatio` | number | The load measure used by consumption tuning, from 0 to 1.5. 0 until tuning runs. |
+| `lastCoalDepletionMultiplier` | number | The factor consumption tuning last applied to the game's coal-equivalent fuel rate, from 0.05 to 6. 1 until tuning runs. |
+| `lastWaterDepletionMultiplier` | number | The same for the game's water rate. |
+| `smoothedChuffEngineSpeed` | number | The chuff rate B&W last gave the game's chuff sound, after the profile's smoothing. 0 when the engine is stopped. |
+| `smoothedChuffThrottle` | number | The smoothed throttle behind chuff loudness, from 0 to 1. It is -1 until the first chuff update. |
+
+An observer reports changes about four times a second. Treat these values as status, not as a physics feed.
+
+**Unreleased change.** In B&W 0.3.0 and 0.3.1, `operating` also returns other members of B&W's internal state. They were never part of this guide, and development builds after 0.3.1 return only the fourteen values above. A script that reads only those values works with 0.3.0, 0.3.1 and development builds.
+
+The members that development builds no longer return are:
+
+- `profile`, a second copy of the profile. Read `config` instead.
+- `candidate` and `matchReason`.
+- `simulationDeltaTime` and `inSimulationTick`.
+- `diagnosticPhysicsSteps`, `diagnosticForceQueries` and `diagnosticPredictionQueries`.
+- `lastAdhesionLimitLbf`, `lastResponseUpdateTime`, `lastChuffPatternUpdateTime` and `chuffPatternBeatProgress`. These never changed.
+- `lastConsumptionVerboseLogTime`, `lastRuntimeSummaryLogTime` and every member whose name begins with `logged`.
 
 ## Presentation queries in the development build
 

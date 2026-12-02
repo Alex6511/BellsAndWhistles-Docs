@@ -85,6 +85,8 @@ B&W suppresses freight-delivery receivables only for explicitly bound finite sto
 | `enabled` | `true` | Initial service state, inside `parameters`. The outer component's `enabled: false` prevents registration entirely. |
 | `requireOwned` | `true` | Restrict service to player-owned cars. |
 
+**Unreleased.** Parameter names are matched exactly, in every version: `maxSpeedMph`, not `MaxSpeedMph`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+
 An enabled outlet automatically chooses the nearest eligible fuel load target in reach. The car needs the matching load slot, matching units and spare capacity. A nonempty incompatible load is skipped. Transfer is limited by the rate, remaining capacity and available finite stock.
 
 The [0.3.1 target-discovery fix](/BellsAndWhistles-Docs/runtime-validation/) recognizes native load targets attached outside the car's visual model hierarchy. That correction is required for the native targets exercised by the facility acceptance run.

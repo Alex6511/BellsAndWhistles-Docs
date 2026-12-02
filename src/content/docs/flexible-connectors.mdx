@@ -172,6 +172,48 @@ These also go in `parameters`, next to `start` and `end`.
 | `color` | `"#rrggbb"`, `"#rrggbbaa"` or `[r, g, b, a]`. With `material: "airHose"`, it tints the borrowed material. |
 | `material` | `generated` (the default, a flat lit colour) or `airHose` (the car's stock air-hose material). |
 
+### Ranges
+
+Bells and Whistles moves a number outside its range to the nearest end of the range.
+
+| Parameter | Range |
+| --- | --- |
+| `segments` | 1 to 64 |
+| `axialSegments` | 3 to 16 |
+| `smoothing` | 1 to 16 |
+| `solverIterations` | 1 to 32 |
+| `stiffness`, `damping` | 0 to 1 |
+| `maxBendDegrees` | 0 to 179. Both 0 and 179 mean no bend limit. |
+| `slack` | 1 or more |
+
+### Leave a parameter to the preset
+
+To use the preset's value, leave the parameter out. These values mean the same as leaving it out:
+
+- Zero or less for `radius`, `length`, `slack`, `segments`, `axialSegments`, `smoothing` or `solverIterations`.
+- A negative number for `stiffness`, `damping`, `gravity` or `maxBendDegrees`. Zero is a real value for these four: it means no stiffness, no damping, no gravity or no bend limit.
+- An empty `preset`, `curve`, `material` or `color`.
+
+The legacy kind has always worked this way, because the in-game editor saves `-1` or `0` in every field you leave alone.
+
+**Unreleased change.** In B&W 0.3.0 and 0.3.1, a `Script` carrier uses a zero or a negative number as written, held to the range above. A legacy component copied into a carrier with its `-1` and `0` values therefore changes shape. Development builds after 0.3.1 read both forms by the rule above.
+
+### Warnings for settings that are not used as written
+
+**Unreleased.** Development builds after 0.3.1 log a warning when a connector setting cannot be used as written. The connector still loads. Each warning names the car definition, the component and the setting, and says what is used instead. It appears once for each component and setting.
+
+Bells and Whistles warns about:
+
+- A `preset`, `curve`, `material` or endpoint `car` that it doesn't know.
+- A number outside its range.
+- A value that isn't a number, such as `"segments": 9.5` or `"radius": "thick"`, and a `color` it can't read.
+
+A `Script` carrier and a legacy `FlexibleConnector` component are read by the same rules, so both get the same warnings. For a legacy component, the game refuses most values of the wrong type before B&W reads them. B&W warns about the ones that reach it, such as an unreadable `segmentCount` or `sides`.
+
+An endpoint `car` that is left blank means `self`, in every version. Development builds report it as `self` in the `connectors` snapshot. For a `Script` carrier, B&W 0.3.0 and 0.3.1 report the blank text.
+
+B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
+
 ## Turn a connector off
 
 To leave a connector out of the definition, set `"enabled": false` on the `Script` component itself, not inside `parameters`.
