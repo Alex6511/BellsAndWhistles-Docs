@@ -206,7 +206,11 @@ Bells and Whistles warns about:
 
 - A `preset`, `curve`, `material` or endpoint `car` that it doesn't know.
 - A number outside its range.
-- In a `Script` carrier, a value that isn't a number, such as `"segments": 9.5` or `"radius": "thick"`, and a `color` it can't read.
+- A value that isn't a number, such as `"segments": 9.5` or `"radius": "thick"`, and a `color` it can't read.
+
+A `Script` carrier and a legacy `FlexibleConnector` component are read by the same rules, so both get the same warnings. For a legacy component, the game refuses most values of the wrong type before B&W reads them. B&W warns about the ones that reach it, such as an unreadable `segmentCount` or `sides`.
+
+An endpoint `car` that is left blank means `self`, in every version. Development builds report it as `self` in the `connectors` snapshot. For a `Script` carrier, B&W 0.3.0 and 0.3.1 report the blank text.
 
 B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
 

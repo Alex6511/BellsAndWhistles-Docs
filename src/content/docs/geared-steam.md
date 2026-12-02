@@ -43,6 +43,8 @@ The numbers are an authoring example, not a historical specification. Replace th
 
 `profile` is required. A supplied `identity.definitionId` must match the locomotive receiving the component; when omitted, the carrier reader fills in that definition's ID. Types are `Shay`, `Heisler`, `Climax` and `OtherGeared`. Do not add several GearedSteam carriers to one definition.
 
+**Unreleased.** The carrier's two parameter names, `profile` and `assetPack`, are matched exactly, in every version: `assetPack`, not `AssetPack`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+
 ## Profile settings
 
 The nested profile accepts schema `1.0` and `1.1`. Use `1.1` for new declarations with the native audio asset field.

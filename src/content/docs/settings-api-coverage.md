@@ -81,6 +81,8 @@ Accepted but inactive legacy tuning remains visible in `inertSettings`: all `adh
 
 The local geared settings document is readable as `snapshot.settings`. `Enabled`, `EnableCustomChuffAudio`, `EnableGearNoise`, `NormalizeAudioToStock`, `EnableControlDiagnostics` and `EnableChuffFaultContainment` default true. `VerboseLogging`, `EnableWheelAnimatorPatch`, `EnableConsumptionTuning`, `EnableDebugOverlay`, `EnableRuntimeSummaryLogs`, `EnableAudioOutputDiagnostics` and `EnableChuffBoundaryRecording` default false. These are retained startup settings, changed in the settings file followed by reload; they have no Relay mutation API. `AudioDiagnosticSettingsRevision` is migration bookkeeping. `GearNoiseVolumeByCar` is the local map controlled by `setLocalVolume`. Fuel conversion and native consumption multipliers still apply when optional geared consumption tuning is off.
 
+**Unreleased.** In development builds after 0.3.1, `EnableChuffFaultContainment` guards every running chuff source from the first time its filter runs. It does not wait for the source to be found near the listener, and it works with `EnableDebugOverlay` and `EnableAudioOutputDiagnostics` on or off.
+
 ## Other definition settings
 
 | Carrier | Settings, units and defaults | Query / authoring |

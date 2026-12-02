@@ -27,6 +27,8 @@ B&W does not require Unity Mod Manager or Library of Stuff. A later Railroader v
 
 Railroader's [installing mods guide](https://docs.railroadergame.com/modding/installing-mods/) describes native mod installation.
 
+**Unreleased.** In development builds after 0.3.1, a feature that cannot start no longer stops the rest of the mod. The mod's log names each feature it is running without, below the error that stopped it. B&W 0.3.0 and 0.3.1 do not load at all when one feature cannot start.
+
 ## Replacing standalone geared or firing mods
 
 Use content packs updated for B&W's dependency ID. Remove the superseded executable providers from the enabled mod set; B&W detects recognized overlaps and disables its overlapping features. Merely copying B&W beside an old provider does not migrate the consumer pack or its saved loads.

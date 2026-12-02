@@ -29,6 +29,8 @@ Add one enabled carrier to the **locomotive**, not its tender:
 | `fuelCarDefinition` | Empty | When supplied, the resolved fuel car must have this qualified definition ID. Empty allows the fuel car selected by the game's locomotive/tender relationship. |
 | `fuelPerCoalPound` | 0.043 for oil; 1.8 for wood | Oil **gallons** or wood **pounds** per pound of coal-equivalent demand. Must be positive and finite. |
 
+**Unreleased.** Parameter names are matched exactly, in every version: `fuelPerCoalPound`, not `FuelPerCoalPound`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+
 For wood, change `fuel` to `wood` and supply the appropriate fuel-car ID. This is a fixed author setting. The runtime API reads firing state; it does not switch a locomotive between coal, oil and wood.
 
 ## Configure the fuel car
