@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-02",
+  "reviewedOn": "2026-12-03",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the 0.4.0 preview against the editor companion, packaged starter and runtime. Checked build identities, export eligibility, FBX settings, repeat exports, activation and section diagnostics.",
     "Reviewed lubricator authoring on differently rigged locomotives. The development valve gear guide covers both moving pins, baking child motion, checking each variant and preserving the ordinary wheel clip. The Driven Animation example explains its speed-only stroke.",
     "Reviewed the development behavior for per-car bell and animation snapshots, empty auxiliary tender targets, saved fuel identity and local settings recovery. Reviewed archive errata requirements for compatibility and validation metadata.",
     "Reviewed all current guides against the native B&W implementation and the active geared, firing, fuel-service and Relay integrations.",

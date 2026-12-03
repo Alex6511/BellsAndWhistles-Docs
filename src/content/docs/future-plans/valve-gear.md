@@ -22,6 +22,20 @@ The proposed feature would let you animate valve gear from both **driver rotatio
 | Author input | Three baked cycles per engine section and its existing ordinary driver animation |
 | Players | The locomotive pack; B&W would enable variable valve gear when available. Players would not install the editor companion. |
 
+## Before you start the preview
+
+Ask your preview contact for the matching files below, or [request valve gear preview access from the maintainer](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new?title=Valve+gear+preview+access). These filenames identify the builds used for the documented authoring checks.
+
+| Task | File |
+| --- | --- |
+| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.2.tgz` |
+| Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.1.zip` |
+| Try variable gear in Railroader with an equipped locomotive | `BellsAndWhistles-0.4.0-valvegear.1.zip` |
+
+Use **preview.2** for the editor walkthrough. The earlier preview.1 companion displayed the wrong ordinary-driver comparison pose. Players install the locomotive pack and, for variable gear, the runtime. The tarball stays in the author's Unity project.
+
+**Check existing packs before baking.** Open your pack's `Info.json` and look in `dependencies.required`. If it already requires `alex6511/bells-and-whistles`, the companion stops at **Review and apply to pack**. Keep the dependency when another feature or Relay import needs it. Use the included practice pack to try the workflow. Automatic export in this preview supports packs that can load with B&W absent.
+
 ## What worked on the A-19
 
 The model author confirmed in-game that variable valve gear worked on the **LLW 440-19 American** with a separate prototype for Railroader **0.6.2**, LLW Volume 2 **0.5.3** and B&W **0.3.0**. The add-on supplied the three baked clips and blended them at the locomotive’s existing driver animation input. Wheel position selected the point in each cycle. The reverser selected the blend. The ordinary driver clip remained available for fallback.
@@ -158,6 +172,10 @@ A cab lever can keep its own animation when it moves separate bones. If an exist
 2. Open the **Animation** tab and enable **Import Animation**. In **Clips**, select the take for your wheel revolution, give it a recognizable name, and enable **Loop Time**. Repeat for any other takes in that FBX, then click **Apply**. Repeat these import settings for each animation FBX. [Unity animation import settings](https://docs.unity.com/en-us/engine/6000.3/manual/assets-and-media/asset-types/models/importing/class-animation-clip)
 3. In the **Project** window, click the small arrow next to the FBX. Find the **animation clip** with the name you just set. That child asset is what you drag to **Reverse**, **Neutral** or **Forward** in the companion window. The practice pack supplies these clips as separate assets that you can drag directly.
 
+**Importing your own FBXs?** For the tested loose-FBX workflow, enable **Preserve Hierarchy**, turn off **Bake Axis Conversion** and **Optimize Game Objects**, and set **Animation Compression** to **Off**. Use matching import settings on all four takes of the practice mechanism. The starter supplies its tested settings in the Unity `.meta` files.
+
+On your own model, compare the ordinary driver's animated transform paths and properties with the three imported takes. Each take must include every ordinary driver binding. All three must key the same properties as each other. If validation reports a missing binding, compare the named path and property on the original prefab before rebaking.
+
 The companion finds the ordinary driver clip in the section’s existing `AnimationMap`. A map pairs a name with an animation clip, and the paths recorded by the clip start at the object carrying that map and its Animator. When you review your three assignments and click **Apply** in the companion, it writes the new map entries for you. Leave the working ordinary entry in place. [Railroader AnimationMap placement](https://docs.railroadergame.com/modding/asset-maps/)
 
 A conventional locomotive might have these names in its map.
@@ -199,11 +217,13 @@ The following steps describe the **0.4.0 development companion** for authors wit
 3. Check **Configure Main body**. The window fills in **Ordinary driver** from the pack. In the **Project** window, open `Assets/AssetPacks/bw-valve-gear-practice` and drag `RearReverse` to **Reverse**, `RearNeutral` to **Neutral**, and `RearForward` to **Forward**. For your own engine, choose its pack and locomotive, check the model shown, then expand each imported FBX and drag its named clip into the matching slot.
 4. For **Valve Gear Practice – Articulated**, check both **Main body** and **low_pressure**. Use the three `Rear` clips for the main body and the three `Front` clips for the front. Test the two speeds independently as described above.
 5. Click **Validate and preview**. If the tool names a missing part, check that you chose the clip and model for the same section. Turn on **Compare ordinary driver** to see the ordinary animation at the same wheel position.
-6. Choose **Review and apply to pack**. Check the locomotive name, the ordinary driver and the three assignments for each selected section. Review the listed file changes, then click **Apply**. **Save profile** keeps your selections in the project for later. When the preview looks right, [build the player pack](#6-build-test-and-distribute).
+6. Save a copy or revision of the editable pack before its first export, including its prefab, metadata and startup script. Choose **Review and apply to pack**. Check the locomotive name, the ordinary driver and the three assignments for each selected section. Review the listed data and script changes and the selected prefab. **Apply** also saves the new clip mappings in the prefab **Save profile** keeps your selections in the project for later. When the preview looks right, [build the player pack](#6-build-test-and-distribute).
+
+**Updating an articulated locomotive.** Each **Configure** box selects a section for this validation and export. Clearing the front box after exporting both sections retains its previous declaration and activation. To return to rear-only gear, open a copy of the revision saved before the first export. Configure and apply only the rear section there and build from that copy. Preserve any later unrelated edits when reconciling the revisions. In the rebuilt pack, check that only the rear has a valve gear declaration and activation, and that the front retains its ordinary driver clip.
 
 **If you received the optional Author Starter**, you can try the Blender model with its ordinary driver already connected. With the development companion installed:
 
-1. In your ADK project, open `Assets`. If `AssetPacks` does not exist yet, create a folder named `AssetPacks` inside `Assets` first. In File Explorer, open the starter’s `ADK` folder. Copy the entire `bw-blender-import-practice` folder **and** its adjacent `bw-blender-import-practice.meta` file into your ADK project’s `Assets/AssetPacks` folder. Keep the files and their `.meta` files together so Unity can find the existing clip references.
+1. Use a fresh practice project or a copy. If `Assets/AssetPacks/bw-blender-import-practice` already exists, keep that project and start the exercise in a fresh one. Copying over it can replace your edited prefab, definitions and Unity import settings. In your ADK project, open `Assets`. If `AssetPacks` does not exist yet, create a folder named `AssetPacks` inside `Assets` first. In File Explorer, open the starter’s `ADK` folder. Copy the entire `bw-blender-import-practice` folder **and** its adjacent `bw-blender-import-practice.meta` file into your ADK project’s `Assets/AssetPacks` folder. Keep the files and their `.meta` files together so Unity can find the existing clip references.
 2. Return to Unity. Open **Railroader → Bells and Whistles → Valve Gear**, click **Refresh packs**, choose `bw-blender-import-practice` under **Pack** and **Blender Valve Gear Practice** under **Locomotive**. Check **Configure Main body**. **Ordinary driver** should show `OrdinaryDrivers`.
 3. In the **Project** window, open the pack’s `Takes` folder. Expand `Reverse.fbx`, `Neutral.fbx` and `Forward.fbx`. Drag the named clip inside each to the matching slot. Use **Validate and preview**, then **Review and apply to pack** when ready.
 
@@ -283,7 +303,22 @@ The intended results are:
 | B&W absent or too old to provide this feature | Ordinary animation; no unresolved valve gear Script errors |
 | Invalid clips or unsupported runtime integration | A useful diagnostic and ordinary animation retained |
 
-The exact capability guard and minimum B&W requirement would be documented with the implementation. Installing B&W 0.3.0 is not intended to activate this proposal.
+### If the locomotive stays on ordinary gear
+
+Inspect the **built locomotive pack**. In `Definitions.json` the valve gear Script starts with `enabled: false`. In `Info.json`, **Apply** adds `alex6511/bells-and-whistles` to `load.after`. In `Scripts/Data.rl`, the generated startup hook checks `definitions.getDefinition("alex6511/valve-gear-api-v1")` and enables the selected component IDs only when that marker exists. Check all three files from the same build. A missing provider or marker leaves the ordinary driver in use. Keep unconditional B&W imports out of an optional pack's startup script.
+
+For a closer look, use a **separate runtime script that requires the preview provider**. Import `alex6511/BWAnimation` as `animation`. With a loaded car object, read:
+
+```text
+let support = animation.capabilities()
+let gear = animation.valveGear(car)
+```
+
+1. Read `support["valveGearAvailable"]`. If false, inspect `support["valveGearError"]` for the provider diagnostic.
+2. Check `gear["ok"]` before reading its value. On failure, inspect `gear["code"]` and `gear["message"]`. On success, read `gear["value"]["sections"]`. An empty list means the query found no enabled valve gear declarations on that car. Recheck the activation marker and component IDs.
+3. Find the row for the intended `engineSetIdentifier` (empty for the main engine). A section marked `waiting-for-model` has no active driver yet. For `invalid`, read its `error` and check the named section or clip. An `unavailable` row reports a provider integration failure. An `active` row includes its sampled phase, reverser and blend weights.
+
+Use `animation.observeValveGear(car, callback)` to follow changes as the model loads. The ordinary `animation.snapshot(car)` call inspects Driven Animation, a separate feature.
 
 ## 6. Build, test, and distribute
 
