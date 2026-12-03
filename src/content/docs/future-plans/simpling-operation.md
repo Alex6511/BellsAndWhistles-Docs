@@ -9,6 +9,8 @@ A compound locomotive uses steam twice. Its high-pressure cylinders take steam f
 
 Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the original Virginian AE pack and B&W 0.4.1 development. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
 
+The **standalone 0.4.1 simpling tester** contains the runtime and the AE integration. The **0.4.1-preview.1 combined developer kit** also supports valve gear and includes the Unity companion and practice locomotives. Choose one runtime per test profile. Both kits use the same AE integration and the same cab procedure. The [valve-gear walkthrough](../valve-gear/) covers the combined kit’s authoring tools.
+
 Open the car inspector and expand **Steam plant**. On the AE, the simpling handle in the cab and the inspector's **Simpling valve** control request the same position. Select **Simple** and watch the travel rise toward 1. Select **Compound** to release the manual request. The automatic starting apparatus can still hold the valve open while its sensed pressure is low. Valve travel takes time, and steam still needs an open regulator and a reverser setting to produce sustained effort.
 
 **Boiler (kPa absolute)** includes atmospheric pressure. A cab gauge reading zero psi corresponds to about 101 kPa absolute at the reference atmosphere. The two cylinder groups can develop different forces as their inlet and exhaust pressures change.

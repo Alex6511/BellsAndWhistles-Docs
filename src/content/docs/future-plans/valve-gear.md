@@ -7,7 +7,7 @@ description: Review the proposed three-cycle valve gear workflow and Railroader 
 
 This is an **author-review proposal for Bells and Whistles 0.4.0**. All future plans are subject to change, including the target version, scope, field names, menu names, and timing.
 
-The current developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The author walkthrough below uses that pair.
+The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.1 combined kit**, which includes the same editor companion, starter 1.0.2 and practice locomotives 1.0.1. Use the runtime packaged with your kit.
 
 :::
 
