@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-02",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed lubricator authoring on differently rigged locomotives. The development valve gear guide covers both moving pins, baking child motion, checking each variant and preserving the ordinary wheel clip. The Driven Animation example explains its speed-only stroke.",
     "Reviewed the development behavior for per-car bell and animation snapshots, empty auxiliary tender targets, saved fuel identity and local settings recovery. Reviewed archive errata requirements for compatibility and validation metadata.",
     "Reviewed all current guides against the native B&W implementation and the active geared, firing, fuel-service and Relay integrations.",
     "Retained the maintainer's confirmed in-game testing of 0.3.0 and the exact Railroader 2025.1/UMM compatibility note; removed an unsupported multiplayer-testing statement.",
@@ -36,5 +37,5 @@
     "Review and release the unreleased runtime fixes with matching documentation. Complete real multiplayer permissions, client rejection, inventory authority and local-volume isolation when a second authenticated client is available; re-audit compatibility after game updates.",
     "Publish matching 0.3.1 release documentation and retain unavailable real-multiplayer checks explicitly."
   ],
-  "reviewType": "B&W 0.3.1 release qualification and current-game compatibility review"
+  "reviewType": "Development valve gear authoring review and retained B&W 0.3.1 release qualification"
 }

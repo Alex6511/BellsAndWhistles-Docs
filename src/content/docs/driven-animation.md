@@ -39,6 +39,8 @@ Here `"mode": "speed"` means that the output sets how fast the clip plays. `"inp
 
 This plays the lubricator clip at normal speed at 30 mph and twice as fast at 60 mph. It stands still when the car stands still.
 
+Moving the reverser at the same speed leaves this example’s stroke unchanged. If a rod takes motion from the valve gear, its stroke may depend on both wheel angle and reverser position. The [development valve gear guide](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) shows how to record that motion for the proposed three-clip feature.
+
 ## Settings
 
 | Setting | Default | Meaning |

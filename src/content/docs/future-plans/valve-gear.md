@@ -85,6 +85,19 @@ While the feature is active, the blended cycles would animate the complete drive
 
 ## 1. Prepare and bake your model
 
+### Connect a lubricator or another moving link
+
+Start with the part that drives the link on your locomotive. For example, a rod may connect the valve gear to a lever on a lubricator. When changing the reverser changes that rod’s stroke, include the linkage in all three wheel recordings.
+
+1. **Follow both pins.** In Blender, pick one wheel frame. Find the pin on the moving gear and the pin on the lever it drives. Move the reverser while watching both. Then scrub the wheel through one full turn.
+2. **Connect the moving parts.** For a rigid attachment, parent it to the moving part that carries it. For a rod between two moving pins, use a joint or constraint that keeps each end on its pin. If you animate the parts directly, key their positions and rotations at each setting instead. Use the pivots and axes from your model.
+3. **Record the visible motion.** Bake the wheels, rod and lever together at full reverse, neutral and full forward. Use the same wheel angle on the first frame of every take. Include any moving parent that carries a child mesh. For constrained parts, record the motion *after* Blender evaluates the constraints.
+4. **Check the exported clips.** Play each take on the intended model. Pause at the same crank angle and compare the lever position. Try a second angle, then watch both rod ends for a whole revolution. Check that they stay on their pins, including where the loop restarts.
+
+B&W blends the poses in those recordings. The control names, parenting and constraints you use in Blender can differ from the A-19 example below. Keep your ordinary wheel clip so players can still see the original motion with B&W disabled.
+
+For a second locomotive variant, select its own definition and model in the companion. Reuse clips only after checking all three on that variant. A shared clip name can still point to parts with different pivots or proportions.
+
 ### Check the parenting in Blender
 
 Open a working copy of the `.blend`. In the Outliner, expand the engine section and trace two paths. Starting at a driving wheel, find the crank pins that turn with it. Starting at the exterior lift shaft, find the pins that carry the valve-gear hangers. Turning the reverser should lift or lower those hangers while the axle stays put. The rods that span moving pins usually need a constraint or a rigged joint to keep both ends connected.
