@@ -29,6 +29,25 @@ Supply the plant profile from the integration pack's data phase. Bind cylinder b
 
 The `simpling` object binds a Boolean car property. For the AE, `propertyKey` is `SimplingValve` and `simpleWhen` is `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host.
 
+A data-only integration can keep its locomotive loadable with ordinary physics when the provider is absent. In `Scripts/Data.rl`, test the capability before applying the declaration. When `profile` contains your complete parameter set, the activation takes this form.
+
+```relay
+func modifyDefinitions(definitions) {
+    if definitions._getDefinition("alex6511/steam-plant-api-v1") == null { return }
+    let profile = myLocomotiveProfile()
+    definitions.merge("example/compound", {
+        "definition": {"components": {"steam-plant": {
+            "kind": "Script", "scriptAsset": "alex6511/SteamPlant",
+            "enabled": true, "parameters": {"profile": profile}
+        }}}
+    })
+}
+```
+
+In this excerpt, `myLocomotiveProfile()` is the author's data function. For a Mallet, route the high-pressure bank's exhaust through the receiver to the low-pressure chest in compound, and open paths from the high-pressure exhaust to stack and from the regulated header to the low-pressure chest in simple. Give the latter path a `reducedGaugePa`. To add a second low-pressure group, add a bank referencing the same chest and map it to the other group's identifier. Two banks driving one group can use the same `drivenGroup`.
+
+For a transition from another steam override, remove the old force and consumption bindings for this locomotive before enabling the plant. Keep the tender's native fuel and water slots. Check `fuelKgPerUnit` and `waterKgPerUnit` against those slots' units. Qualify each arrangement at a stated regulator, cutoff, wheel speed, boiler pressure and valve position. Compare published rated effort with rim effort, and measure adhesion-limited delivery and drawbar pull separately.
+
 Give each operating profile a revision. Keep that revision stable across cosmetic changes. A saved inventory depends on the profile's topology and volumes. Changing the revision needs a compatible migration before existing saves can resume. A conflicting steam provider or an incompatible saved profile generates a diagnostic.
 
 This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. A single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving using Railroader's native mod system. A development benchmark at full regulator, 85% cutoff and 1 m/s produced 142,166 lbf compound and 176,010 lbf simple at the wheel rims. Actual train performance also depends on speed, adhesion, locomotive condition and train resistance.
