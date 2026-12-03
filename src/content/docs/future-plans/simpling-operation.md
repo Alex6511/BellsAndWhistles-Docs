@@ -15,6 +15,14 @@ Open the car inspector and expand **Steam plant**. On the AE, the simpling handl
 
 **Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
 
+## Firing, feeding and shutdown
+
+The AE's fireman-side stoker lever can take over firing. Its turret valve must admit steam. Each injector has a starter, local valves and a turret cutoff. Open the supply path on the side you intend to use. A closed isolation valve blocks feed even when the inspector requests full feed. Moving a bound cab command selects **Cab** for that subsystem. Choose **Assisted** to hand it back. The fireman's stoker lever and the engineer's injector starter have different authored switch polarities.
+
+Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret affects compressor availability while the game's brake equipment continues to control the reservoirs.
+
+To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
+
 ## Author bindings
 
 Supply the plant profile from the integration pack's data phase. Bind cylinder banks to driven groups, and map each group to the main engine set or to the exact identifier of an additional engine set. Give each receiver and chest its own volume identifier. Connections refer to these identifiers or the boundary names `boiler` and `stack`. Port areas are in square metres, cylinder and wheel dimensions in metres, and node pressures in absolute pascals. The reducing and automatic-valve thresholds use gauge pascals.
@@ -23,4 +31,4 @@ The `simpling` object binds a Boolean car property. For the AE, `propertyKey` is
 
 Give each operating profile a revision. Keep that revision stable across cosmetic changes. A saved inventory depends on the profile's topology and volumes. Changing the revision needs a compatible migration before existing saves can resume. A conflicting steam provider or an incompatible saved profile generates a diagnostic.
 
-This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. The initial single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving. It used Railroader's native mod system.
+This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. A single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving using Railroader's native mod system. A development benchmark at full regulator, 85% cutoff and 1 m/s produced 142,166 lbf compound and 176,010 lbf simple at the wheel rims. Actual train performance also depends on speed, adhesion, locomotive condition and train resistance.
