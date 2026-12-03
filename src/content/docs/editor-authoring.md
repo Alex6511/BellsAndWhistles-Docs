@@ -89,6 +89,8 @@ Put this on the aux water car, not on the locomotive's own tender.
 | --- | --- | --- | --- |
 | `load` | text | `rr/water` | The load to pass forward. The aux car and the receiving tender or locomotive must both carry it. |
 
+Type the key as `load`, in lower case. The script matches the name exactly, so a `Load` entry is not read and the car shares `rr/water`. [Opt a car in](/BellsAndWhistles-Docs/aux-tender/#1-add-a-disabled-script-component-to-the-aux-car) says which versions warn about it.
+
 The car also needs:
 
 - A load slot for that load (for water, `requiredLoadIdentifier` `rr/water`).

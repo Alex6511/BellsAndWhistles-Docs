@@ -3,6 +3,7 @@
   "reviewedOn": "2026-12-02",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the auxiliary tender guide and its in-game editor section against the 0.3.0, 0.3.1 and development scripts. All three read the `load` parameter by its exact name, so a name in the wrong case leaves the car sharing `rr/water`. Both pages now say so, and the guide marks the development build's warning as unreleased. Checked the other auxiliary tender statements on both pages against the same scripts and changed nothing else.",
     "Reviewed lubricator authoring on differently rigged locomotives. The development valve gear guide covers both moving pins, baking child motion, checking each variant and preserving the ordinary wheel clip. The Driven Animation example explains its speed-only stroke.",
     "Reviewed the development behavior for per-car bell and animation snapshots, empty auxiliary tender targets, saved fuel identity and local settings recovery. Reviewed archive errata requirements for compatibility and validation metadata.",
     "Reviewed all current guides against the native B&W implementation and the active geared, firing, fuel-service and Relay integrations.",
