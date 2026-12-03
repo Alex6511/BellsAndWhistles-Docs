@@ -1,0 +1,26 @@
+---
+title: Operating the simpling valve in B&W 0.4.1 development
+description: How a compound locomotive routes steam, how to request simple operation, and how to inspect valve travel.
+---
+
+A compound locomotive uses steam twice. Its high-pressure cylinders take steam from the boiler and exhaust into a receiver. Its low-pressure cylinders draw from that receiver. With a simpling valve, the driver can divert the high-pressure exhaust to the stack and admit reduced-pressure fresh steam to the low-pressure cylinders. This can help start a heavy train. Returning to compound operation lets the low-pressure group use the high-pressure group's exhaust again.
+
+## Trying the development build
+
+Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the original Virginian AE pack and B&W 0.4.1 development. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
+
+Open the car inspector and expand **Steam plant**. On the AE, the simpling handle in the cab and the inspector's **Simpling valve** control request the same position. Select **Simple** and watch the travel rise toward 1. Select **Compound** to release the manual request. The automatic starting apparatus can still hold the valve open while its sensed pressure is low. Valve travel takes time, and steam still needs an open regulator and a reverser setting to produce sustained effort.
+
+**Boiler (kPa absolute)** includes atmospheric pressure. A cab gauge reading zero psi corresponds to about 101 kPa absolute at the reference atmosphere. The two cylinder groups can develop different forces as their inlet and exhaust pressures change.
+
+**Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
+
+## Author bindings
+
+Supply the plant profile from the integration pack's data phase. Bind cylinder banks to driven groups, and map each group to the main engine set or to the exact identifier of an additional engine set. Give each receiver and chest its own volume identifier. Connections refer to these identifiers or the boundary names `boiler` and `stack`. Port areas are in square metres, cylinder and wheel dimensions in metres, and node pressures in absolute pascals. The reducing and automatic-valve thresholds use gauge pascals.
+
+The `simpling` object binds a Boolean car property. For the AE, `propertyKey` is `SimplingValve` and `simpleWhen` is `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host.
+
+Give each operating profile a revision. Keep that revision stable across cosmetic changes. A saved inventory depends on the profile's topology and volumes. Changing the revision needs a compatible migration before existing saves can resume. A conflicting steam provider or an incompatible saved profile generates a diagnostic.
+
+This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. The initial single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving. It used Railroader's native mod system.
