@@ -3,6 +3,7 @@
   "reviewedOn": "2026-12-03",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the auxiliary tender guide and its in-game editor section against the 0.3.0, 0.3.1 and development scripts. All three read the `load` parameter by its exact name, so a name in the wrong case leaves the car sharing `rr/water`. Both pages now say so, and the guide marks the development build's warning as unreleased. Checked the other auxiliary tender statements on both pages against the same scripts and changed nothing else.",
     "Verified the preview.1 developer kit contents, preview.3 companion, 0.6.3 game dependency, migration from older exports and updated startup lookup. Matched current qualification to the tested ADK while retaining the first-locomotive walkthrough.",
     "Reviewed the first-time valve gear preview route from the Blender starter through ordinary driver setup, separate fresh takes, clip assignment, Apply and the single-locomotive build before the articulated exercise.",
     "Reviewed the 0.4.0 preview against the editor companion, packaged starter and runtime. Checked build identities, export eligibility, FBX settings, repeat exports, activation and section diagnostics.",
