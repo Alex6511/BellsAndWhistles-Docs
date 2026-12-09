@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-09",
   "maxAgeDays": 30,
   "scope": [
+    "Checked the auxiliary tender marker lookup against the definition interface in Railroader 0.6.3 after a pack author reported a failing script. Corrected the current guide, editor steps, worked example, download and steam-plant proposal to `_getDefinition`. Recorded explicit errata for the same examples in the 0.3.0 and 0.3.1 archives. Compared every other Relay method call in the current examples with that game version and found no other mismatch. The lookup was not rechecked on earlier Railroader 0.6.x versions.",
     "Verified the preview.1 developer kit contents, preview.3 companion, 0.6.3 game dependency, migration from older exports and updated startup lookup. Matched current qualification to the tested ADK while retaining the first-locomotive walkthrough.",
     "Reviewed the first-time valve gear preview route from the Blender starter through ordinary driver setup, separate fresh takes, clip assignment, Apply and the single-locomotive build before the articulated exercise.",
     "Reviewed the 0.4.0 preview against the editor companion, packaged starter and runtime. Checked build identities, export eligibility, FBX settings, repeat exports, activation and section diagnostics.",

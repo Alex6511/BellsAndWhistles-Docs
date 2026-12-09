@@ -24,7 +24,7 @@ This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`
     // Turns on the aux tender script only when Bells and Whistles provides it, so the car still
     // loads cleanly, with no warnings, for players who don't have that mod.
     func modifyDefinitions(definitions) {
-        if definitions.getDefinition("alex6511/aux-tender-api-v1") == null { return }
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
         definitions.merge("eilelwen/vgn-ae-at", {
             "definition": { "components": { "aux-tender": { "enabled": true } } }
         })
@@ -32,6 +32,8 @@ This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`
     ```
 
     <a href="/BellsAndWhistles-Docs/aux-tender/example/Scripts/Data.rl" download="Data.rl">Download Data.rl</a>
+
+    Keep the leading underscore in `_getDefinition`. Railroader 0.6.3 has no `getDefinition`, and a script that calls it stops with an error. If you downloaded `Data.rl` before this correction, download it again.
 
 ## Check the result
 

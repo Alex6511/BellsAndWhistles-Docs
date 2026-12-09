@@ -112,7 +112,7 @@ Do all three steps. They also keep the car loading cleanly for players without B
 
     ```text title="Scripts/Data.rl"
     func modifyDefinitions(definitions) {
-        if definitions.getDefinition("alex6511/aux-tender-api-v1") == null { return }
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
         definitions.merge("your-domain/your-aux-car", {
             "definition": { "components": { "aux-tender": { "enabled": true } } }
         })
@@ -120,6 +120,8 @@ Do all three steps. They also keep the car loading cleanly for players without B
     ```
 
     `alex6511/aux-tender-api-v1` only exists when Bells and Whistles is installed. So the component turns on exactly when the script is there to run it.
+
+    Keep the leading underscore in `_getDefinition`. Railroader 0.6.3 has no `getDefinition`, and a script that calls it stops with an error.
 
     When you save in the editor, your `Definitions.json` keeps the component disabled. That is what you want: `Data.rl` turns it on each time the game loads definitions.
 

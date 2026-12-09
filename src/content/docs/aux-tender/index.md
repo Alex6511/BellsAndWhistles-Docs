@@ -117,7 +117,7 @@ If your pack has no `Scripts/Data.rl`, add this file:
 
 ```text title="Scripts/Data.rl"
 func modifyDefinitions(definitions) {
-    if definitions.getDefinition("alex6511/aux-tender-api-v1") == null { return }
+    if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
     definitions.merge("your-domain/your-aux-car", {
         "definition": { "components": { "aux-tender": { "enabled": true } } }
     })
@@ -129,7 +129,7 @@ If your pack already has `Scripts/Data.rl`, don't put the `if` line at the top o
 Instead, wrap the aux tender merge calls in this block inside your existing `modifyDefinitions`:
 
 ```
-if definitions.getDefinition("alex6511/aux-tender-api-v1") != null {
+if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
     definitions.merge("your-domain/your-aux-car", {
         "definition": { "components": { "aux-tender": { "enabled": true } } }
     })
@@ -139,6 +139,8 @@ if definitions.getDefinition("alex6511/aux-tender-api-v1") != null {
 Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `definitions.merge` call for each aux car or livery in your pack. If you use the block, put every call inside it.
 
 `alex6511/aux-tender-api-v1` is a marker that only Bells and Whistles defines, so the component turns on exactly when the script exists. It is an empty texture definition, so it never shows up in any in-game menu. Looking up a missing definition returns nothing and logs nothing.
+
+Write the lookup as `_getDefinition`, with the leading underscore. Railroader 0.6.3 has no `getDefinition`. A `Data.rl` that calls it stops with an error in the Messages panel, and the component stays off even when Bells and Whistles is installed. If you copied an earlier form of this example, change that one name.
 
 For a complete example for one car, see [the Virginian AE aux tender example](/BellsAndWhistles-Docs/aux-tender/example/).
 
