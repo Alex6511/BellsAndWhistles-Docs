@@ -81,6 +81,8 @@ It must stay `"enabled": false` here. The game never builds a disabled component
 
 `load` is optional and defaults to `rr/water`. The script can transfer another shared load, but its Customize panel labels rates in gallons per minute; the quantity arithmetic uses that load's native units. Both cars need compatible slots.
 
+**Unreleased.** The parameter name is matched exactly, in every version: `load`, not `Load`. A name in the wrong case is not read, so the car shares `rr/water`. Development builds after 0.3.1 log a warning that names the car and gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+
 The aux car itself needs a load slot for that load, for example:
 
 ```json
