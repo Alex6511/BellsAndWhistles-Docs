@@ -24,7 +24,7 @@ With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom
 2. Add a `Script` component to one of the cars that the connector joins. Set its `scriptAsset` to `alex6511/FlexibleConnector`.
 3. In the component's `parameters`, set `start`, `end` and any other [parameters](#parameters) you need.
 
-This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error.
+This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
 
 You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#flexible-connector) shows which type to choose for each parameter.
 
@@ -34,7 +34,9 @@ The examples on this page use the 0.6.0 object form of `components`. [Object and
 
 ### Articulated branch pipe
 
-Add this carrier to the locomotive definition. It runs a rigid steam pipe from `BranchPipeSocket_L` under `Boiler` to `SteamChestSocket_L` under `FrontEngine`. Neither endpoint names a `car`, so both ends are on the locomotive itself.
+Add this carrier to the locomotive definition. It runs a rigid steam pipe from `BranchPipeSocket_L` under `Boiler` to `SteamChestSocket_L` on the engine set whose `identifier` is `front`. Neither endpoint names a `car`, so both ends are on the locomotive itself.
+
+The `@engineSet:front` entry is **unreleased**. It needs a development build after 0.3.1, as [Parts on an articulated locomotive's engine set](#parts-on-an-articulated-locomotives-engine-set) explains.
 
 ```json
 "left-branch-pipe": {
@@ -43,7 +45,7 @@ Add this carrier to the locomotive definition. It runs a rigid steam pipe from `
   "scriptAsset": "alex6511/FlexibleConnector",
   "parameters": {
     "start": { "path": ["Boiler", "BranchPipeSocket_L"], "rotation": [0.0, 0.0, 0.0] },
-    "end": { "path": ["FrontEngine", "SteamChestSocket_L"], "rotation": [0.0, 180.0, 0.0] },
+    "end": { "path": ["@engineSet:front", "SteamChestSocket_L"], "rotation": [0.0, 180.0, 0.0] },
     "preset": "RigidSteamPipe",
     "curve": "bezier",
     "smoothing": 4,
@@ -81,6 +83,26 @@ Add this carrier to the tender definition.
 ```
 
 The start is on the tender itself. The end is on the locomotive, which Bells and Whistles finds through the coupled tender chain.
+
+## Parts on an articulated locomotive's engine set
+
+**Unreleased.** This needs a development build after 0.3.1. In 0.3.1 and earlier, an endpoint can't reach a part on an additional engine set, and such a connector is not drawn.
+
+In Railroader 0.6.x, each additional engine set of an `ArticulatedSteamLocomotive` has its own body. That body sits beside the main body, not under it. A path from the main body therefore never reaches it.
+
+To name a part on an engine set, start the `path` with `@engineSet:<identifier>`. The game's own components name an engine set in the same way. `<identifier>` is the engine set's `identifier` in the locomotive definition, and its capital letters must match.
+
+```json
+"start": { "path": ["Boiler", "LubricatorSocket"] },
+"end": { "path": ["@engineSet:low_pressure", "Frame", "OilPipeSocket"] }
+```
+
+- The names after `@engineSet:<identifier>` start from that engine set's body. A single name is searched for anywhere under it.
+- It works with every `car`. A tender can reach the locomotive's engine set with `"car": "locomotive"` and a path that starts with `@engineSet:<identifier>`.
+- You can write `"car": "@engineSet:<identifier>"` instead. It means that engine set on the car that has the component, so it can't name another car.
+- If the car has no engine set with that identifier, the connector is not drawn. When the endpoint is on the car that has the component, Bells and Whistles logs a warning.
+
+The connector follows both bodies as they move apart on a curve, in the same way as a connector between two coupled cars.
 
 ## Add connectors to another pack's cars
 
@@ -144,8 +166,8 @@ A path string always names a transform on the car that has the component. To rea
 
 | Field | Meaning |
 | --- | --- |
-| `car` | Which car the transform is on, relative to the car that has the component. Use `self` (default), `front`/`f`, `rear`/`r`, `a`/`logicalA`, `b`/`logicalB`, `tender` or `locomotive`. |
-| `path` | Transform names from the car body, as an array or a `/`-separated string. A single name is also searched for anywhere under the body. |
+| `car` | Which car the transform is on, relative to the car that has the component. Use `self` (default), `front`/`f`, `rear`/`r`, `a`/`logicalA`, `b`/`logicalB`, `tender` or `locomotive`. Unreleased: `@engineSet:<identifier>` for an engine set on the car itself. |
+| `path` | Transform names from the car's main body, as an array or a `/`-separated string. A single name is also searched for anywhere under that body. Unreleased: start with `@engineSet:<identifier>` to use an [articulated locomotive's engine set body](#parts-on-an-articulated-locomotives-engine-set) instead. |
 | `rotation` | Optional Euler angles, in degrees. The endpoint's local +Z is the direction in which the connector leaves it. For the end endpoint, +Z usually points back toward the connector. |
 | `useTransformRotation` | `true` honours the transform's own rotation: the connector leaves the endpoint along the transform's own +Z, turned by `rotation`. It is `true` by default when you set `rotation`, and `false` otherwise. With `false`, `rotation` has no effect. |
 
@@ -207,6 +229,7 @@ Bells and Whistles warns about:
 - A `preset`, `curve`, `material` or endpoint `car` that it doesn't know.
 - A number outside its range.
 - A value that isn't a number, such as `"segments": 9.5` or `"radius": "thick"`, and a `color` it can't read.
+- An endpoint that names an engine set the car doesn't have, or two different engine sets in `car` and `path`.
 
 A `Script` carrier and a legacy `FlexibleConnector` component are read by the same rules, so both get the same warnings. For a legacy component, the game refuses most values of the wrong type before B&W reads them. B&W warns about the ones that reach it, such as an unreadable `segmentCount` or `sides`.
 
@@ -219,6 +242,56 @@ B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
 To leave a connector out of the definition, set `"enabled": false` on the `Script` component itself, not inside `parameters`.
 
 At runtime, `BWConnectors.setEnabled(car, enabled)` controls all attached B&W connectors on that car through the `alex6511.bw.connectors.enabled` property. It does not edit the declaration. See [Relay APIs](/BellsAndWhistles-Docs/relay-api/).
+
+## Make connectors optional, with no warnings
+
+An enabled carrier logs a script-resolution error on each car when the player doesn't have Bells and Whistles. To avoid that, keep each connector switched off in `Definitions.json`, and switch it on from your pack's `Scripts/Data.rl` only when Bells and Whistles is installed.
+
+1. In `Definitions.json`, write each connector as a `Script` carrier with `"enabled": false`. Put `enabled` on the component, not inside `parameters`.
+
+    ```json
+    "oil-line-front": {
+      "kind": "Script",
+      "name": "Oil Line Front",
+      "scriptAsset": "alex6511/FlexibleConnector",
+      "enabled": false,
+      "parameters": {
+        "start": { "car": "self", "path": ["LubricatorSocket"] },
+        "end": { "car": "self", "path": ["OilPipeSocket"] },
+        "preset": "Hose",
+        "radius": 0.015,
+        "color": "55524d"
+      }
+    }
+    ```
+
+2. In `Scripts/Data.rl`, switch each connector on behind a check that Bells and Whistles is installed. Use the component's key from `Definitions.json`.
+
+    ```
+    func modifyDefinitions(definitions) {
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
+
+        definitions.merge("yourname/your-locomotive", {
+            "definition": { "components": {
+                "oil-line-front": { "enabled": true }
+            } }
+        })
+    }
+    ```
+
+    `alex6511/aux-tender-api-v1` is a definition that only Bells and Whistles adds. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#opt-a-car-in) explains this check.
+
+3. In `Info.json`, make your pack load after Bells and Whistles, so the check can see it:
+
+    ```json
+    "load": { "after": ["alex6511/bells-and-whistles"] }
+    ```
+
+Without Bells and Whistles, the game reads the disabled carriers and skips them. The car loads with no error and no warning, and has no connectors. With Bells and Whistles, the connectors are drawn as if they were enabled in `Definitions.json`.
+
+Both cases were checked in the game on Railroader 0.6.x, on a pack whose `Info.json` has this `load` entry and no `dependencies` entry for Bells and Whistles. The check with Bells and Whistles installed used a development build after 0.3.1.
+
+If you move a connector from the legacy kind into a carrier, leave out the fields that the in-game editor saved as `-1`, `0` or empty text. B&W 0.3.0 and 0.3.1 use those values as written in a carrier, as [Leave a parameter to the preset](#leave-a-parameter-to-the-preset) explains.
 
 ## Legacy `FlexibleConnector` components
 
@@ -238,7 +311,7 @@ The tabs below show the same connector in both forms.
   "scriptAsset": "alex6511/FlexibleConnector",
   "parameters": {
     "start": "Boiler/BranchPipeSocket_L",
-    "end": "FrontEngine/SteamChestSocket_L",
+    "end": "Smokebox/SteamPipeSocket_L",
     "preset": "RigidSteamPipe"
   }
 }
@@ -255,7 +328,7 @@ The tabs below show the same connector in both forms.
   "kind": "FlexibleConnector",
   "name": "Left Branch Pipe",
   "start": "Boiler/BranchPipeSocket_L",
-  "end": "FrontEngine/SteamChestSocket_L",
+  "end": "Smokebox/SteamPipeSocket_L",
   "preset": "RigidSteamPipe"
 }
 ```
