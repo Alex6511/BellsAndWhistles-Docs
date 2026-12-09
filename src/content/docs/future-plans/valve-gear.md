@@ -7,7 +7,7 @@ description: Review the proposed three-cycle valve gear workflow and Railroader 
 
 This is an **author-review proposal for Bells and Whistles 0.4.0**. All future plans are subject to change, including the target version, scope, field names, menu names, and timing.
 
-The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.1 combined kit**, which includes the same editor companion, starter 1.0.2 and practice locomotives 1.0.1. Use the runtime packaged with your kit.
+The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.2 combined kit**, which includes the 0.4.0-preview.5 editor companion, starter 1.0.2 and practice locomotives 1.0.1. It replaces the 0.4.1-preview.1 combined kit, which included the preview.3 companion. Use the runtime packaged with your kit.
 
 **Editor companion 0.4.0-preview.5 replaces preview.3 and preview.4.** Preview.4 fixed one error in the Unity companion. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Preview.5 keeps that fix and explains each clip check: what is wrong, where, and how to fix it. See [Fix a check the companion reports](#fix-a-check-the-companion-reports). Every step on this page applies to all three versions. The older companions run the same checks with shorter messages.
 
