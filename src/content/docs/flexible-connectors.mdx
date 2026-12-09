@@ -24,7 +24,7 @@ With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom
 2. Add a `Script` component to one of the cars that the connector joins. Set its `scriptAsset` to `alex6511/FlexibleConnector`.
 3. In the component's `parameters`, set `start`, `end` and any other [parameters](#parameters) you need.
 
-This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error.
+This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
 
 You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#flexible-connector) shows which type to choose for each parameter.
 
@@ -242,6 +242,56 @@ B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
 To leave a connector out of the definition, set `"enabled": false` on the `Script` component itself, not inside `parameters`.
 
 At runtime, `BWConnectors.setEnabled(car, enabled)` controls all attached B&W connectors on that car through the `alex6511.bw.connectors.enabled` property. It does not edit the declaration. See [Relay APIs](/BellsAndWhistles-Docs/relay-api/).
+
+## Make connectors optional, with no warnings
+
+An enabled carrier logs a script-resolution error on each car when the player doesn't have Bells and Whistles. To avoid that, keep each connector switched off in `Definitions.json`, and switch it on from your pack's `Scripts/Data.rl` only when Bells and Whistles is installed.
+
+1. In `Definitions.json`, write each connector as a `Script` carrier with `"enabled": false`. Put `enabled` on the component, not inside `parameters`.
+
+    ```json
+    "oil-line-front": {
+      "kind": "Script",
+      "name": "Oil Line Front",
+      "scriptAsset": "alex6511/FlexibleConnector",
+      "enabled": false,
+      "parameters": {
+        "start": { "car": "self", "path": ["LubricatorSocket"] },
+        "end": { "car": "self", "path": ["OilPipeSocket"] },
+        "preset": "Hose",
+        "radius": 0.015,
+        "color": "55524d"
+      }
+    }
+    ```
+
+2. In `Scripts/Data.rl`, switch each connector on behind a check that Bells and Whistles is installed. Use the component's key from `Definitions.json`.
+
+    ```
+    func modifyDefinitions(definitions) {
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
+
+        definitions.merge("yourname/your-locomotive", {
+            "definition": { "components": {
+                "oil-line-front": { "enabled": true }
+            } }
+        })
+    }
+    ```
+
+    `alex6511/aux-tender-api-v1` is a definition that only Bells and Whistles adds. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#opt-a-car-in) explains this check.
+
+3. In `Info.json`, make your pack load after Bells and Whistles, so the check can see it:
+
+    ```json
+    "load": { "after": ["alex6511/bells-and-whistles"] }
+    ```
+
+Without Bells and Whistles, the game reads the disabled carriers and skips them. The car loads with no error and no warning, and has no connectors. With Bells and Whistles, the connectors are drawn as if they were enabled in `Definitions.json`.
+
+Both cases were checked in the game on Railroader 0.6.x, on a pack whose `Info.json` has this `load` entry and no `dependencies` entry for Bells and Whistles. The check with Bells and Whistles installed used a development build after 0.3.1.
+
+If you move a connector from the legacy kind into a carrier, leave out the fields that the in-game editor saved as `-1`, `0` or empty text. B&W 0.3.0 and 0.3.1 use those values as written in a carrier, as [Leave a parameter to the preset](#leave-a-parameter-to-the-preset) explains.
 
 ## Legacy `FlexibleConnector` components
 
