@@ -9,6 +9,8 @@ This is an **author-review proposal for Bells and Whistles 0.4.0**. All future p
 
 The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.1 combined kit**, which includes the same editor companion, starter 1.0.2 and practice locomotives 1.0.1. Use the runtime packaged with your kit.
 
+**Editor companion 0.4.0-preview.4 replaces preview.3.** It fixes one error in the Unity companion and changes nothing else. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Every step on this page applies to both versions.
+
 :::
 
 The proposed feature would let you animate valve gear from both **driver rotation** and **reverser position**. You would bake three complete cycles, assign them in a companion ADK window, and preview the blend before building your locomotive pack.
@@ -28,23 +30,23 @@ Ask your preview contact for `BellsAndWhistles-0.4.0-preview.1-Developer-Kit.zip
 
 | Task | File |
 | --- | --- |
-| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz` |
+| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz`, or the preview.4 tarball if you were sent one |
 | Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.2.zip` |
 | Try variable gear in Railroader with an equipped locomotive | `BellsAndWhistles-0.4.0-preview.1.zip` |
 
 For a ready-built conventional and articulated locomotive, extract `ValveGear-Practice-Locomotives-1.0.1.zip` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Allow Unsafe DLL Mods**, restart Railroader and enable the packs. The native manifest shows **0.4.0**. See the runtime's `Build.json` for the **preview.1** revision. Install the companion tarball only in Unity.
 
-**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
+**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3 or preview.4** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
 
 **Check existing packs before baking.** Open your pack's `Info.json` and look in `dependencies.required`. If it already requires `alex6511/bells-and-whistles`, the companion stops at **Review and apply to pack**. Keep the dependency when another feature or Relay import needs it. Use the included practice pack to try the workflow. Automatic export in this preview supports packs that can load with B&W absent.
 
 ### Choose your starting point
 
-**First locomotive:** use the Author Starter to build a single-engine practice pack from one wheel action. You need Blender 4.5, the starter ZIP and the preview.3 editor tarball listed above. Unzip the starter outside Unity. Follow the steps below in order.
+**First locomotive:** use the Author Starter to build a single-engine practice pack from one wheel action. You need Blender 4.5, the starter ZIP and the editor companion tarball listed above. Unzip the starter outside Unity. Follow the steps below in order.
 
 **Existing locomotive:** start with an editable ADK pack whose ordinary wheels already animate. If you have in-game definition edits, [bring those into the ADK first](#3-configure-the-adk-companion). Use your own pack, prefab and ordinary clip at the checkpoint below. Then follow [Prepare and bake your model](#1-prepare-and-bake-your-model).
 
-1. Open a fresh copy of the [official Railroader ADK used for this kit](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) in the Unity editor named in its `ProjectSettings/ProjectVersion.txt`. In **Window → Package Management → Package Manager**, choose **+ → Install package from tarball** and select the preview.3 `.tgz`.
+1. Open a fresh copy of the [official Railroader ADK used for this kit](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) in the Unity editor named in its `ProjectSettings/ProjectVersion.txt`. In **Window → Package Management → Package Manager**, choose **+ → Install package from tarball** and select the companion `.tgz`.
 2. For the starter, create `Assets/AssetPacks` if necessary. Copy `ADK/bw-blender-import-practice` **and its adjacent `.meta` file** from the starter into that folder. If the destination pack already exists, keep it and use a fresh project. Unity needs the supplied metadata to resolve the prefab and its ordinary clip.
 3. Open **Railroader → Bells and Whistles → Valve Gear**, click **Refresh packs**, select **bw-blender-import-practice → Blender Valve Gear Practice**, and check **Configure Main body**. **Ordinary driver** must resolve to `OrdinaryDrivers`. With your own pack, select its locomotive and confirm its existing driver resolves. If it shows **missing from map**, fix the ordinary clip on the prefab before baking.
 4. For the starter, continue with [Bake your first three takes](#bake-your-first-three-takes). The `Takes` folder includes finished recordings for comparison. The exercise below builds with your own exports.
@@ -73,6 +75,17 @@ The model author confirmed in-game that variable valve gear worked on the **LLW 
 | Exported startup scripts | The fresh practice, companion-authored and starter packs each passed with the provider absent, older, disabled, unavailable and ready. |
 
 First-time human usability, live gameplay and multiplayer acceptance remain open for this kit.
+
+**Companion preview.4, December 9, 2026.** Automated batch tests ran the preview.4 companion in clean copies of the official ADK at `dc2bd82` with Unity 6000.3.28f1.
+
+| Check | Result |
+| --- | --- |
+| A tester’s locomotive definition that stopped preview.3 | Loaded. All 19 of its other animation references were kept. |
+| Empty body, component parent and driver animation settings | Each case loaded. A missing driver animation stays unassigned, so validation reports it. |
+| Conventional and articulated authoring | 1,836 section poses checked across preview, export and cleanup. |
+| Blender starter 1.0.2 | Passed from the delivered starter and again from its four loose FBX files. |
+
+The production animation driver and exported startup script checks above were not repeated for preview.4. The runtime in the kit is unchanged. The tester’s own Unity project was not available, so the test used that locomotive’s definition file. First-time human usability, live gameplay and multiplayer acceptance remain open.
 
 **Earlier authoring evidence (November 2026).** The following results used the preview.2 companion and the earlier ADK.
 
@@ -242,7 +255,23 @@ With B&W unavailable the rear should play `Back-Drivers` and the front should pl
 
 ## 3. Configure the ADK companion
 
-These steps use the **preview.3 editor companion** from the developer kit.
+These steps use the **editor companion** from the developer kit, preview.3 or preview.4.
+
+### If the companion stops on an empty setting
+
+Preview.3 can stop with this message while it reads a locomotive’s definition:
+
+```text
+Cannot access child value on Newtonsoft.Json.Linq.JValue
+```
+
+It happens when the locomotive’s definition holds an empty value (`null`) where the companion expects a group of settings. A component with `"parent": null` is one example. Your recordings and your pack are not at fault.
+
+1. Ask your preview contact for the **0.4.0-preview.4** companion tarball.
+2. In Unity, open the Package Manager, choose **+ → Install package from tarball** and select it. It replaces preview.3.
+3. Reopen the valve gear window and click **Refresh packs**.
+
+Your clip assignments and saved profiles stay in the project. Keep the runtime from your kit. If preview.3 works on your locomotive, you can keep using it.
 
 **Updating a pack you already have?** If you changed the locomotive in Railroader’s Definition Editor since the last ADK build, bring those edits into Unity first. Open **Railroader → Asset Packs**, select your pack and review the listed differences. Click **Pull** to bring the in-game edits into your project. Then open the valve gear window and click **Refresh packs** so you configure the latest locomotive definition. [Railroader’s pack workflow](https://docs.railroadergame.com/modding/adk/#asset-pack-workflow)
 
