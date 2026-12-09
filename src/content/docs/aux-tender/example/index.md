@@ -2,7 +2,7 @@
 title: "Example: Virginian AE aux tender"
 ---
 
-This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`eilelwen/vng-ae-210102`, version 1.0.0), whose aux car is `eilelwen/vgn-ae-at`. The example assumes a single 20,000-gallon `rr/water` slot at index 0. Check your installed pack's definition before applying it; later pack revisions may already include the fix or use different IDs and slots.
+This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`eilelwen/vgn-ae-210102`, version 1.0.0), whose aux car is `eilelwen/vgn-ae-at`. The example assumes a single 20,000-gallon `rr/water` slot at index 0. Check your installed pack's definition before applying it; later pack revisions may already include the fix or use different IDs and slots.
 
 ## Make the changes
 
