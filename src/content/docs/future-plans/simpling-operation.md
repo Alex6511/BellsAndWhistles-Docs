@@ -1,0 +1,55 @@
+---
+title: Operating the simpling valve in B&W 0.4.1 development
+description: How a compound locomotive routes steam, how to request simple operation, and how to inspect valve travel.
+---
+
+A compound locomotive uses steam twice. Its high-pressure cylinders take steam from the boiler and exhaust into a receiver. Its low-pressure cylinders draw from that receiver. With a simpling valve, the driver can divert the high-pressure exhaust to the stack and admit reduced-pressure fresh steam to the low-pressure cylinders. This can help start a heavy train. Returning to compound operation lets the low-pressure group use the high-pressure group's exhaust again.
+
+## Trying the development build
+
+Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the original Virginian AE pack and B&W 0.4.1 development. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
+
+The **standalone 0.4.1 simpling tester** contains the runtime and the AE integration. The **0.4.1-preview.1 combined developer kit** also supports valve gear and includes the Unity companion and practice locomotives. Choose one runtime per test profile. Both kits use the same AE integration and the same cab procedure. The [valve-gear walkthrough](../valve-gear/) covers the combined kit’s authoring tools.
+
+Open the car inspector and expand **Steam plant**. On the AE, the simpling handle in the cab and the inspector's **Simpling valve** control request the same position. Select **Simple** and watch the travel rise toward 1. Select **Compound** to release the manual request. The automatic starting apparatus can still hold the valve open while its sensed pressure is low. Valve travel takes time, and steam still needs an open regulator and a reverser setting to produce sustained effort.
+
+**Boiler (kPa absolute)** includes atmospheric pressure. A cab gauge reading zero psi corresponds to about 101 kPa absolute at the reference atmosphere. The two cylinder groups can develop different forces as their inlet and exhaust pressures change.
+
+**Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
+
+## Firing, feeding and shutdown
+
+The AE's fireman-side stoker lever can take over firing. Its turret valve must admit steam. Each injector has a starter, local valves and a turret cutoff. Open the supply path on the side you intend to use. A closed isolation valve blocks feed even when the inspector requests full feed. Moving a bound cab command selects **Cab** for that subsystem. Choose **Assisted** to hand it back. The fireman's stoker lever and the engineer's injector starter have different authored switch polarities.
+
+Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret affects compressor availability while the game's brake equipment continues to control the reservoirs.
+
+To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
+
+## Author bindings
+
+Supply the plant profile from the integration pack's data phase. Bind cylinder banks to driven groups, and map each group to the main engine set or to the exact identifier of an additional engine set. Give each receiver and chest its own volume identifier. Connections refer to these identifiers or the boundary names `boiler` and `stack`. Port areas are in square metres, cylinder and wheel dimensions in metres, and node pressures in absolute pascals. The reducing and automatic-valve thresholds use gauge pascals.
+
+The `simpling` object binds a Boolean car property. For the AE, `propertyKey` is `SimplingValve` and `simpleWhen` is `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host.
+
+A data-only integration can keep its locomotive loadable with ordinary physics when the provider is absent. In `Scripts/Data.rl`, test the capability before applying the declaration. When `profile` contains your complete parameter set, the activation takes this form.
+
+```relay
+func modifyDefinitions(definitions) {
+    if definitions._getDefinition("alex6511/steam-plant-api-v1") == null { return }
+    let profile = myLocomotiveProfile()
+    definitions.merge("example/compound", {
+        "definition": {"components": {"steam-plant": {
+            "kind": "Script", "scriptAsset": "alex6511/SteamPlant",
+            "enabled": true, "parameters": {"profile": profile}
+        }}}
+    })
+}
+```
+
+In this excerpt, `myLocomotiveProfile()` is the author's data function. For a Mallet, route the high-pressure bank's exhaust through the receiver to the low-pressure chest in compound, and open paths from the high-pressure exhaust to stack and from the regulated header to the low-pressure chest in simple. Give the latter path a `reducedGaugePa`. To add a second low-pressure group, add a bank referencing the same chest and map it to the other group's identifier. Two banks driving one group can use the same `drivenGroup`.
+
+For a transition from another steam override, remove the old force and consumption bindings for this locomotive before enabling the plant. Keep the tender's native fuel and water slots. Check `fuelKgPerUnit` and `waterKgPerUnit` against those slots' units. Qualify each arrangement at a stated regulator, cutoff, wheel speed, boiler pressure and valve position. Compare published rated effort with rim effort, and measure adhesion-limited delivery and drawbar pull separately.
+
+Give each operating profile a revision. Keep that revision stable across cosmetic changes. A saved inventory depends on the profile's topology and volumes. Changing the revision needs a compatible migration before existing saves can resume. A conflicting steam provider or an incompatible saved profile generates a diagnostic.
+
+This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. A single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving using Railroader's native mod system. A development benchmark at full regulator, 85% cutoff and 1 m/s produced 146,600 lbf compound and 175,481 lbf simple at the wheel rims. Actual train performance also depends on speed, adhesion, locomotive condition and train resistance.

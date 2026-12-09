@@ -6,6 +6,12 @@ Bells and Whistles can keep a locomotive's tender topped up from an auxiliary te
 
 The feature is a Relay script that Bells and Whistles provides, `alex6511/AuxTender`. Relay is Railroader's scripting language, used in `.rl` files.
 
+## Unreleased changes
+
+With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car ID to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
+
+Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies also disable the pump.
+
 ## What players see
 
 With Bells and Whistles installed, the aux car's **Customize** panel gains an **Auxiliary Tender** section:

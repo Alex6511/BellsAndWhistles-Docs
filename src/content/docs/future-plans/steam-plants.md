@@ -1,13 +1,13 @@
 ---
 title: Steam plants and realistic simpling — authoring proposal
-description: A proposed B&W 0.4.0 workflow for authoring compound steam locomotives, with the Virginian AE as a test bed. Subject to change; not a supported API.
+description: A proposed B&W 0.4.1 workflow for authoring compound steam locomotives, with the Virginian AE as a test bed. Subject to change; not a supported API.
 ---
 
-:::caution[Future plan — 0.4.0 target, always subject to change]
+:::caution[Future plan — 0.4.1 target, always subject to change]
 
-This proposal targets **Bells and Whistles 0.4.0**. The target, scope, interfaces, defaults, and examples are **subject to change**. It is not a release commitment or a supported authoring API.
+This proposal targets **Bells and Whistles 0.4.1**. The target, scope, interfaces, defaults, and examples are **subject to change**. It is not a release commitment or a supported authoring API.
 
-The steam-plant feature described here is not available in B&W 0.3.0. Names such as `SteamPlant`, `BWAuthoring.steamPlant`, `BWSteamPlant`, and the capability marker below are **proposed**, not existing exports. No working example pack or gameplay validation is claimed by this page. B&W 0.3.0's existing maintainer-confirmed testing is a separate matter.
+The 0.4.1 development build implements the steam-plant carrier and a separate Virginian AE integration. The examples on this page preserve the original design sketches. For the implemented controls and validation status, read [Operating the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/).
 
 The intended platform is Railroader's native mod system. A supported Railroader version/build range for this feature has not yet been established.
 
@@ -181,7 +181,7 @@ func modifyDefinitions(definitions) {
 
 The marker name and schema contract need final agreement. A package-version check alone should not turn an incompatible schema on. The intended fallback is silent ordinary operation when support is absent; a malformed explicitly activated plant should instead produce an actionable error, not quietly simulate a different locomotive.
 
-If your pack requires the future simulation, or unconditionally imports a future B&W helper/runtime module, declare the eventual compatible B&W dependency. **Do not use `>=0.3.0` as a requirement for this feature.** The 0.4.0 target does not establish a supported dependency range today. An unconditional import remains unconditional even if the function call is inside a marker check.
+If your pack requires the future simulation, or unconditionally imports a future B&W helper/runtime module, declare the eventual compatible B&W dependency. **Do not use `>=0.3.0` as a requirement for this feature.** The 0.4.1 target does not establish a supported dependency range today. An unconditional import remains unconditional even if the function call is inside a marker check.
 
 For a required integration, `BWAuthoring.steamPlant(parameters)` is the proposed convenience constructor. It would produce the same declaration; it would not create the locomotive, supply missing geometry, or make an invalid circuit valid. The [current Relay API guide](/BellsAndWhistles-Docs/relay-api/) explains the existing separation between definition-time helpers and runtime modules.
 
@@ -256,4 +256,4 @@ Please review the examples as an interface proposal and send feedback through th
 5. Can your cab expose the necessary property keys? Which controls need the generic panel, and which readouts would help calibration?
 6. Does your pack need ordinary-physics fallback, or should installation require a compatible steam-plant provider?
 
-Scope, configuration names, defaults, examples, and the **0.4.0 target remain subject to change**. Follow [Future plans](/BellsAndWhistles-Docs/future-plans/) for the status of proposals; use release-specific guides for supported content.
+Scope, configuration names, defaults, examples, and the **0.4.1 target remain subject to change**. Follow [Future plans](/BellsAndWhistles-Docs/future-plans/) for the status of proposals; use release-specific guides for supported content.
