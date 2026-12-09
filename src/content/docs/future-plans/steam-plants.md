@@ -167,7 +167,7 @@ For a pack that can operate with ordinary native physics when this feature is ab
 ```text title="Proposed Scripts/Data.rl fragment — marker is not implemented"
 func modifyDefinitions(definitions) {
     // Proposed marker name; not present in B&W 0.3.0.
-    if definitions.getDefinition("alex6511/steam-plant-api-v1") != null {
+    if definitions._getDefinition("alex6511/steam-plant-api-v1") != null {
         definitions.merge("example/compound-locomotive", {
             "definition": { "components": {
                 "bw-steam-plant": { "enabled": true }

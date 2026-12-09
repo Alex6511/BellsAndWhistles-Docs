@@ -108,11 +108,17 @@ This is only an ordering hint. When Bells and Whistles is not installed, the gam
 
 ### 3. Turn the component on from Data.rl
 
+:::caution[Corrected on 2026-12-09]
+This page first showed the lookup as `definitions.getDefinition`. Railroader 0.6.3 has no method of that name. A `Data.rl` copied from the earlier page stops with an error in the Messages panel, and the component stays off even when Bells and Whistles is installed.
+
+The examples below now use `_getDefinition`. If your pack has the earlier line, change that one name. This correction was checked against Railroader 0.6.3 only.
+:::
+
 If your pack has no `Scripts/Data.rl`, add this file:
 
 ```text title="Scripts/Data.rl"
 func modifyDefinitions(definitions) {
-    if definitions.getDefinition("alex6511/aux-tender-api-v1") == null { return }
+    if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
     definitions.merge("your-domain/your-aux-car", {
         "definition": { "components": { "aux-tender": { "enabled": true } } }
     })
@@ -124,7 +130,7 @@ If your pack already has `Scripts/Data.rl`, don't put the `if` line at the top o
 Instead, wrap the aux tender merge calls in this block inside your existing `modifyDefinitions`:
 
 ```
-if definitions.getDefinition("alex6511/aux-tender-api-v1") != null {
+if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
     definitions.merge("your-domain/your-aux-car", {
         "definition": { "components": { "aux-tender": { "enabled": true } } }
     })

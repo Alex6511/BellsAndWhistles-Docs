@@ -21,14 +21,20 @@
       "railroader": "Railroader >=0.6.2; qualified on 0.6.3 experimental build 26740326",
       "validation": "Final DLL: 8518 offline tests, 13 executable integration checks and 430 native assertions passed; 16 existing skips. Real multiplayer remains unqualified; see runtime-validation for scope.",
       "frozen": true,
-      "revision": 2,
-      "sha256": "2c3e4231ba327997a00d92f044f6560d6281bdef78eef13369688663de103493",
+      "revision": 3,
+      "sha256": "4d3081f82e1c4da16ddde991eaebb7520a6d72e003cf3df6db2e068818c0780d",
       "errata": [
         {
           "revision": 2,
           "date": "2026-11-17",
           "reason": "Correct the author and home pages to identify the 0.3.1 snapshot and the existing native integrations.",
           "previousSha256": "8f1015fe3e275aa0a1b03bb4afa92871d604a5338a30e355910dd974e7d20b64"
+        },
+        {
+          "revision": 3,
+          "date": "2026-12-09",
+          "reason": "Correct the auxiliary tender marker lookup in the guide, editor steps, worked example and download to _getDefinition. Railroader 0.6.3 has no getDefinition, so the published example stopped with an error. Checked against Railroader 0.6.3 only.",
+          "previousSha256": "2c3e4231ba327997a00d92f044f6560d6281bdef78eef13369688663de103493"
         }
       ]
     },
@@ -44,8 +50,16 @@
       "railroader": "Railroader >=0.6.2; qualified against build 26335745",
       "validation": "Earlier 0.3.0 in-game testing confirmed by the maintainer. Combined offline/native curve, reload and author-audio checks passed; fresh combined gameplay, editor, save/reload and multiplayer acceptance remain separate.",
       "frozen": true,
-      "revision": 1,
-      "sha256": "a2fb4ba91dee3df037fd59ca5b7cee868dc1e3f94888d8d26cda53c63232a891"
+      "revision": 2,
+      "sha256": "2c0d5c20be96df621067c5f1ade4b412d421b33e52cd958331ee60aea0d38dcc",
+      "errata": [
+        {
+          "revision": 2,
+          "date": "2026-12-09",
+          "reason": "Correct the auxiliary tender marker lookup in the guide, editor steps, worked example and download to _getDefinition. Railroader 0.6.3 has no getDefinition, so the published example stopped with an error. Checked against Railroader 0.6.3 only.",
+          "previousSha256": "a2fb4ba91dee3df037fd59ca5b7cee868dc1e3f94888d8d26cda53c63232a891"
+        }
+      ]
     },
     {
       "version": "0.2.1",
