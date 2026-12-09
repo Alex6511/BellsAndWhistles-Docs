@@ -9,7 +9,7 @@ This is an **author-review proposal for Bells and Whistles 0.4.0**. All future p
 
 The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.1 combined kit**, which includes the same editor companion, starter 1.0.2 and practice locomotives 1.0.1. Use the runtime packaged with your kit.
 
-**Editor companion 0.4.0-preview.4 replaces preview.3.** It fixes one error in the Unity companion and changes nothing else. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Every step on this page applies to both versions.
+**Editor companion 0.4.0-preview.5 replaces preview.3 and preview.4.** Preview.4 fixed one error in the Unity companion. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Preview.5 keeps that fix and explains each clip check: what is wrong, where, and how to fix it. See [Fix a check the companion reports](#fix-a-check-the-companion-reports). Every step on this page applies to all three versions. The older companions run the same checks with shorter messages.
 
 :::
 
@@ -30,13 +30,13 @@ Ask your preview contact for `BellsAndWhistles-0.4.0-preview.1-Developer-Kit.zip
 
 | Task | File |
 | --- | --- |
-| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz`, or the preview.4 tarball if you were sent one |
+| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz`, or the preview.4 or preview.5 tarball if you were sent one |
 | Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.2.zip` |
 | Try variable gear in Railroader with an equipped locomotive | `BellsAndWhistles-0.4.0-preview.1.zip` |
 
 For a ready-built conventional and articulated locomotive, extract `ValveGear-Practice-Locomotives-1.0.1.zip` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Allow Unsafe DLL Mods**, restart Railroader and enable the packs. The native manifest shows **0.4.0**. See the runtime's `Build.json` for the **preview.1** revision. Install the companion tarball only in Unity.
 
-**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3 or preview.4** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
+**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3, preview.4 or preview.5** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
 
 **Check existing packs before baking.** Open your pack's `Info.json` and look in `dependencies.required`. If it already requires `alex6511/bells-and-whistles`, the companion stops at **Review and apply to pack**. Keep the dependency when another feature or Relay import needs it. Use the included practice pack to try the workflow. Automatic export in this preview supports packs that can load with B&W absent.
 
@@ -86,6 +86,20 @@ First-time human usability, live gameplay and multiplayer acceptance remain open
 | Blender starter 1.0.2 | Passed from the delivered starter and again from its four loose FBX files. |
 
 The production animation driver and exported startup script checks above were not repeated for preview.4. The runtime in the kit is unchanged. The tester’s own Unity project was not available, so the test used that locomotive’s definition file. First-time human usability, live gameplay and multiplayer acceptance remain open.
+
+**Companion preview.5, December 9, 2026.** Automated batch tests ran the preview.5 companion the same way, with clips broken on purpose.
+
+| Check | Result |
+| --- | --- |
+| A take with no closing frame | Reported once for the take, with the part count, the largest gap and the frame range to bake. |
+| One drifting part | The part is named with its gap. The message does not suggest a missing closing frame. |
+| A take that lacks a part, or keys an extra one | The message says which takes key the part and which do not. |
+| Loop Time off, a rig that is not Generic, a part missing from the ordinary driver clip, a conflict with another animation | Each message names the file or part and gives the fix. |
+| Same result as preview.4 | Each of these cases passed or failed exactly as it did under the preview.4 check. |
+| Position limit below a scaled parent | With parent scales of 1, 0.01 and 100, a 0.3 mm gap on the model passed and a 1 mm gap failed. |
+| The tester’s locomotive definition, authoring and Blender starter checks | Repeated with the same results as preview.4. |
+
+The window itself was not opened on screen in these tests. The test read the problem list and the **Copy report** text from the window’s data. The position limit was tested with scaled parents built in Unity, not with an FBX exported in centimetres. No author’s own takes were available. The production animation driver and exported startup script checks were not repeated; the runtime in the kit is unchanged.
 
 **Earlier authoring evidence (November 2026).** The following results used the preview.2 companion and the earlier ADK.
 
@@ -255,7 +269,7 @@ With B&W unavailable the rear should play `Back-Drivers` and the front should pl
 
 ## 3. Configure the ADK companion
 
-These steps use the **editor companion** from the developer kit, preview.3 or preview.4.
+These steps use the **editor companion** from the developer kit: preview.3, preview.4 or preview.5.
 
 ### If the companion stops on an empty setting
 
@@ -267,8 +281,8 @@ Cannot access child value on Newtonsoft.Json.Linq.JValue
 
 It happens when the locomotive’s definition holds an empty value (`null`) where the companion expects a group of settings. A component with `"parent": null` is one example. Your recordings and your pack are not at fault.
 
-1. Ask your preview contact for the **0.4.0-preview.4** companion tarball.
-2. In Unity, open the Package Manager, choose **+ → Install package from tarball** and select it. It replaces preview.3.
+1. Ask your preview contact for the **0.4.0-preview.5** companion tarball. Preview.4 has the same fix.
+2. In Unity, open the Package Manager, choose **+ → Install package from tarball** and select it. It replaces the companion you have.
 3. Reopen the valve gear window and click **Refresh packs**.
 
 Your clip assignments and saved profiles stay in the project. Keep the runtime from your kit. If preview.3 works on your locomotive, you can keep using it.
@@ -279,7 +293,7 @@ Your clip assignments and saved profiles stay in the project. Keep the runtime f
 
 1. Keep the same locomotive selected through **Apply** and **Build**. In the Valve Gear window, check **Configure Main body** and confirm the ordinary driver. For the Blender starter, expand the three FBXs under `Assets/AssetPacks/bw-blender-import-practice/Fresh`. Drag each child clip to the matching **Reverse**, **Neutral** or **Forward** slot. With your own pack, use the folder where you imported your bakes.
 2. Verify the source of each assignment. Click the assigned clip in its object field to locate it in the Project window. For the starter, all three paths must lead into **Fresh**. The same names under **Takes** identify the reference recordings.
-3. Click **Validate and preview**. Play a wheel revolution, park the wheel, and move the reverser. Use **Compare ordinary driver** at the same wheel position. If a part is missing, check the selected prefab and clip path.
+3. Click **Validate and preview**. Play a wheel revolution, park the wheel, and move the reverser. Use **Compare ordinary driver** at the same wheel position. If a part is missing, check the selected prefab and clip path. If the window lists problems instead of opening the preview, see [Fix a check the companion reports](#fix-a-check-the-companion-reports).
 4. Save a copy of the editable pack before its first export. Choose **Review and apply to pack**. Review the locomotive, ordinary driver, three clip assignments and listed data or script changes. **Click Apply** to write the pack and its prefab’s AnimationMap. The dialog’s file list omits the prefab. Check the mappings on any variant sharing that prefab. **Save profile** is optional and remembers your editor selections.
 5. [Build and zip this pack](#6-build-test-and-distribute) before selecting another locomotive. For the Blender starter the built folder is `bw-blender-import-practice`. Open its `Definitions.json` and check that the wheelset still names `OrdinaryDrivers` and the valve gear component names three distinct clips. The built folder also contains `Bundle`, `Info.json` and `Scripts/Data.rl`.
 
@@ -315,6 +329,147 @@ Use these scenarios to inspect your work:
 At intermediate reverser settings, blending the three clips can pull a rod end away from its pin even when each baked cycle fits. On the one-sided Blender practice mechanism, the link met both pins at reverse, neutral and forward. At half gear, the largest measured gap was **22.8 mm at the hanger** and **15.1 mm at the crank**. These measurements describe that practice rig only. On the separate A-19 prototype, offline sampling predicted a gap of up to about 8 mm at half gear. In your preview, follow **both ends** of each link through a full turn at half forward and half reverse, then check each side in-game.
 
 :::
+
+## Fix a check the companion reports
+
+**Validate and preview** and **Review and apply to pack** check your three takes first. If a check fails, the companion changes nothing and lists what to fix.
+
+This section uses the words of the **0.4.0-preview.5** companion. Preview.3 and preview.4 run the same checks and show shorter messages. One check differs: see [the position limit](#the-take-does-not-return-to-its-starting-pose).
+
+### Read the list
+
+The window groups the problems by engine section and take. Each problem has three parts:
+
+- **What is wrong**, with the measurement and the limit.
+- **Where**: up to three parts, each with its path below the section's AnimationMap object. `Mechanism/ValveSlide: position Z` means the Z position of the object `ValveSlide` inside `Mechanism`.
+- **Fix**: the step to take in Blender or Unity.
+
+Below each problem, a **Guide** link opens the matching heading on this page.
+
+Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. Paste it into your message when you ask for help. It tells more than a screenshot.
+
+### The take does not return to its starting pose
+
+A take must loop. On its last frame, every part must be back where it was on the first frame. The companion compares the two frames for each part.
+
+| Movement | Limit |
+| --- | --- |
+| Position | 0.5 mm, measured on the model |
+| Rotation | 0.2° |
+| Scale | 0.0005 |
+
+**Most moving parts differ.** The message reads like this:
+
+```text
+This take does not return to its starting pose. 3 of 3 moving parts end in a different pose than they start. The largest gap is at Mechanism/LeadAxle: rotation ends 6.00° from its start (limit 0.2°). The take is 59 frames long at 60 frames per second. The ordinary driver clip is 60 frames long at 60 frames per second. The take probably lacks its closing frame.
+```
+
+The take probably lacks its closing frame. A 60-frame revolution needs frames 0 to 60. Frame 60 shows the same pose as frame 0. A bake or export of frames 0 to 59 stops one frame short, so the wheels end 6° before a full turn.
+
+Fix: in Blender, bake and export a range whose last frame shows the same pose as the first, for example 0 to 60 for a 60-frame revolution. Use that range in **Bake Action** and as the scene range of the FBX export, with **Sampling Rate 1** and **Simplify 0**. See [Bake one wheel revolution at each reverser setting](#bake-one-wheel-revolution-at-each-reverser-setting) for the matching end pose.
+
+**Only a few parts differ.** The message names them:
+
+```text
+1 of 3 moving parts does not return to its starting pose. The other parts do, so the frame range looks right.
+  - Mechanism/ValveSlide: position Z ends 12.0 mm from its start (limit 0.5 mm)
+```
+
+Fix: in Blender, look at each part listed. Check its constraint or driver on the first and the last frame. Then bake it again with **Bake Action** and **Visual Keying** over the same frames as the other parts, so it has a matching end pose.
+
+**The position limit.** Preview.5 measures the position gap on the model. Preview.3 and preview.4 compared the part's own position values with 0.0005, whatever the scale of its parent. Below a parent scaled by 100, that allowed a gap of 50 mm. Below a parent scaled by 0.01, it allowed only 0.005 mm. A model exported from Blender without **FBX Units Scale** can have such a parent. If your parts sit below an unscaled parent, the result is the same in all three versions.
+
+### The takes do not key the same parts
+
+All three takes must hold keys for the same parts and the same kinds of movement. The companion compares Neutral and Forward with Reverse.
+
+```text
+The three takes must key the same parts. Neutral lacks 4 curves on 1 part that Reverse keys.
+  - Mechanism/RearAxle: rotation. Keyed in Reverse and Forward. Not keyed in Neutral.
+```
+
+Each line says which takes key the part and which do not. A rotation has four curves, and a position or a scale has three.
+
+This often happens to a part that stays still at one reverser setting. The bake or the export leaves it out of that take.
+
+Fix: in Blender, bake the same parts in all three takes, including parts that stay still at that setting. Select the same bones and objects for every **Bake Action** and export every take with **Simplify 0**. In Unity, set **Animation Compression** to **Off** on all three FBX files. Leave a part that should not follow the valve gear out of all three takes.
+
+### The take lacks parts of the ordinary driver clip
+
+Each take replaces the ordinary driver clip while B&W runs. So each take must move everything that clip moves, or the wheels and rods would stop.
+
+```text
+This take lacks 4 curves on 1 part that the ordinary driver clip "RearOrdinary" keys.
+  - Mechanism/RearAxle: rotation. Keyed in the ordinary driver clip. Not keyed in Neutral.
+```
+
+Fix: in Blender, select those parts too in **Bake Action**, then export with **Simplify 0**. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
+
+### Loop Time is off
+
+The clip does not have **Loop Time** enabled.
+
+Fix: in Unity, select the FBX and open the **Animation** tab. Under **Clips**, select the clip, enable **Loop Time** and click **Apply**. The message names the FBX and the clip. For a clip that is its own `.anim` file, select it in the Project window and enable **Loop Time** in the Inspector.
+
+### The rig is not Generic
+
+The FBX imports its rig as Humanoid, Legacy or None. The companion needs **Generic**.
+
+Fix: in Unity, select that FBX. Open the **Rig** tab, set **Animation Type** to **Generic** and click **Apply**. Do the same for the other takes.
+
+### Another animation moves the same part
+
+Two animations cannot move the same part. The message names the other animation of your locomotive and the parts both move.
+
+```text
+The animation "CabLever" of this locomotive and this take both move 2 parts. Two animations cannot move the same part.
+  - Mechanism/LeadAxle: rotation
+  - Mechanism/ValveSlide: position
+```
+
+Fix: decide which animation owns each part listed. Either leave the part out of the bake and export of all three takes, or remove it from the other animation. Cab controls, brakes and other wheelsets keep their own animations. See [Keep control animations separate](#keep-control-animations-separate).
+
+### The take holds more than part movement
+
+A take may only key the position, rotation and scale of parts that the model has. The companion reports four cases.
+
+| The message says | Fix |
+| --- | --- |
+| The take animates parts that the model does not have below the section's AnimationMap | In Blender, export each take with the same parent chain and the same object and bone names as the model. In Unity, enable **Preserve Hierarchy** on the FBX. Parts of another engine section belong in that section's own takes. |
+| The take holds curves that do not move a part | Remove those tracks from the take, for example shape keys, visibility or material tracks. Then export it again. |
+| The take holds tracks that swap objects | Remove those tracks from the take and export it again. |
+| The take holds animation events | In Unity, select the FBX and open the **Animation** tab. Select the clip, open **Events**, delete each event and click **Apply**. |
+
+### The clip cannot be used
+
+| The message says | Fix |
+| --- | --- |
+| No take is assigned for a setting | Assign one baked take to each of **Reverse**, **Neutral** and **Forward**. |
+| One clip is assigned to two settings | Assign a different take to each setting. Each take is baked with the reverser held at that setting. |
+| The clip is not saved in the project, is a Legacy or Humanoid clip, or is 0 frames long | Choose a clip imported from your FBX with **Rig** set to **Generic**. The take must cover one full wheel revolution, for example frames 0 to 60. |
+| The clip has no animation curves | In Blender, bake the moving parts with **Bake Action** and export the FBX with animation enabled. In Unity, enable **Import Animation** on the FBX's **Animation** tab. |
+| The rotation of a part lacks one or more of its four curves | In Blender, bake the **Rotation** channel of each part listed again and export with **Simplify 0**. In Unity, set **Animation Compression** to **Off**. |
+| Unity cannot read some curves | In Unity, right-click the FBX and choose **Reimport**. If the message stays, bake and export the take again. |
+
+### Animation map names
+
+The companion stores each take in the model's AnimationMap under a name. The three names must differ. None may be the name of the ordinary driver clip or a name that another clip already uses.
+
+Fix: open **AnimationMap names (optional)** in the window and give each take its own name. Leave the ordinary driver entry as it is, so the locomotive still animates without B&W.
+
+### The model or section setup
+
+These messages are about the prefab or `Definitions.json`, not about a take.
+
+| The message says | Fix |
+| --- | --- |
+| The model prefab has no direct child with the name in `bodyTransform`, or has several | Check that the right model prefab is selected. Give each section body its own name directly below the prefab root, and use that name as the `bodyTransform` path. |
+| Two engine sections use the same `bodyTransform` or share one AnimationMap | Give each engine section its own body and its own AnimationMap below that body. |
+| There is no AnimationMap on or below the section body | Open the model prefab and add the ADK AnimationMap component to the object that holds the section's animated parts. Add the ordinary driver clip to it. |
+| The AnimationMap object, one of its parents or its Animator is switched off | Open the model prefab and enable it. |
+| The game animates the drivers through another Animator | Put the AnimationMap with the ordinary driver clip on the object that has that Animator, or remove the extra Animator. |
+| The AnimationMap has no clip under the ordinary driver's name, or the definition names none | Add the ordinary wheel clip to the AnimationMap under that name, or correct the animation `clipName` of the driver wheelset in `Definitions.json`. |
+| No engine section is selected | Tick **Configure** for at least one engine section. |
 
 ## 5. Review the proposed exported configuration
 
