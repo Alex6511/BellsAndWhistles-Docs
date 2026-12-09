@@ -80,6 +80,8 @@ The carrier takes these parameters:
 
 Put `enabled` inside `parameters`. If you set `"enabled": false` on the `Script` component itself, Bells and Whistles ignores the carrier. The tender bell then behaves as if there were no carrier.
 
+**Unreleased.** A value that cannot be used is ignored, in every version. A `routing` that names no routing leaves the choice to the next TenderBell carrier, then to the [legacy markers](#legacy-routing-markers), then to `mirror`. An `enabled` that is not `true` or `false` leaves the tender driven. Development builds after 0.3.1 log a warning that gives the value. B&W 0.3.0 and 0.3.1 ignore it without a warning.
+
 With `headlightDirection`, the locomotive's headlights choose which bell rings while its bell is on:
 
 | Headlights on | Tender bell | Locomotive bell |
