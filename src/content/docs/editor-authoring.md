@@ -50,7 +50,7 @@ Set `enabled` under **Parameters**. Unticking the component's **Enabled** box do
 
 | Parameter | Type | Meaning |
 | --- | --- | --- |
-| `start`, `end` | group, or text | Each end of the connector. As a group: `car` (text: `self`, `front`, `rear`, `a`, `b`, `tender` or `locomotive`), `path` (list of text: transform names from the car body), optional `rotation` (list of 3 decimals). As text: a path such as `Boiler/BranchPipeSocket_L` on the same car. |
+| `start`, `end` | group, or text | Each end of the connector. As a group: `car` (text: `self`, `front`, `rear`, `a`, `b`, `tender` or `locomotive`), `path` (list of text: transform names from the car's main body), optional `rotation` (list of 3 decimals). As text: a path such as `Boiler/BranchPipeSocket_L` on the same car. |
 | `preset` | text | `Hose`, `AirLine`, `Cable`, `RigidPipe`, `RigidSteamPipe` or `Chain`. |
 | `curve` | text | `linear`, `bezier` or `none`. |
 | `smoothing` | whole number | Render subdivisions per segment for `bezier`, 1 to 16. |
@@ -64,6 +64,16 @@ Set `enabled` under **Parameters**. Unticking the component's **Enabled** box do
 | `material` | text | `generated` (default) or `airHose` to borrow the car's air-hose material. |
 
 Every parameter except `start` and `end` is optional; the preset fills in the rest. [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#parameters) explains each one in more detail.
+
+### A part on an articulated locomotive's engine set
+
+**Unreleased.** This needs a development build after 0.3.1.
+
+The editor has no list to pick a connector's transform from. You type `car` and each name of `path` yourself. To reach a part on an additional engine set, add `@engineSet:<identifier>` as the first entry of `path`, then the transform names from that engine set's body. `<identifier>` is the engine set's **Identifier** on the locomotive, typed exactly.
+
+This is the text the game saves when you choose **EngineSet: …** in another component's **Parent Body** list. You can copy a path from such a component in `Definitions.json`.
+
+Typing `@engineSet:<identifier>` into `car` also works, for an engine set on the car that has the component. See [Parts on an articulated locomotive's engine set](/BellsAndWhistles-Docs/flexible-connectors/#parts-on-an-articulated-locomotives-engine-set).
 
 With Bells and Whistles installed, **Add Component** also lists **Flexible Connector**. That is the older component kind, with the same settings as fields instead of parameters. A pack that uses it can't load its cars without Bells and Whistles, so use the Script component instead.
 

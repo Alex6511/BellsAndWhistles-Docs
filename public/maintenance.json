@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-03",
+  "reviewedOn": "2026-12-09",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the flexible connector guide and the editor guide's connector section against the development connector code and Railroader 0.6.x articulated locomotives, whose additional engine sets have their own bodies beside the main body. Both pages now describe the unreleased `@engineSet:<identifier>` endpoint form, and the articulated example uses it. Its earlier path could not reach an engine set in any release; the archived pages are unchanged pending an erratum decision.",
     "Reviewed the auxiliary tender guide and its in-game editor section against the 0.3.0, 0.3.1 and development scripts. All three read the `load` parameter by its exact name, so a name in the wrong case leaves the car sharing `rr/water`. Both pages now say so, and the guide marks the development build's warning as unreleased. Checked the other auxiliary tender statements on both pages against the same scripts and changed nothing else.",
     "Verified the preview.1 developer kit contents, preview.3 companion, 0.6.3 game dependency, migration from older exports and updated startup lookup. Matched current qualification to the tested ADK while retaining the first-locomotive walkthrough.",
     "Reviewed the first-time valve gear preview route from the Blender starter through ordinary driver setup, separate fresh takes, clip assignment, Apply and the single-locomotive build before the articulated exercise.",
