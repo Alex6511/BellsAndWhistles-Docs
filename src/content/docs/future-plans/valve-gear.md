@@ -346,7 +346,7 @@ The window groups the problems by engine section and take. Each problem has thre
 
 Below each problem, a **Guide** link opens the matching heading on this page.
 
-Click **Copy report** to copy the full list as text. The text holds every part, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. Paste it into your message when you ask for help. It tells more than a screenshot.
+Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. Paste it into your message when you ask for help. It tells more than a screenshot.
 
 ### The take does not return to its starting pose
 
