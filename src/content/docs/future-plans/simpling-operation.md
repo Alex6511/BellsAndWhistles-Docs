@@ -29,7 +29,7 @@ To run down the fire, close the regulator and set firing to **Off**. Coal alread
 
 Supply the plant profile from the integration pack's data phase. Bind cylinder banks to driven groups, and map each group to the main engine set or to the exact identifier of an additional engine set. Give each receiver and chest its own volume identifier. Connections refer to these identifiers or the boundary names `boiler` and `stack`. Port areas are in square metres, cylinder and wheel dimensions in metres, and node pressures in absolute pascals. The reducing and automatic-valve thresholds use gauge pascals.
 
-The `simpling` object binds a Boolean car property. For the AE, `propertyKey` is `SimplingValve` and `simpleWhen` is `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host.
+The `simpling` object binds a Boolean car property. For example, `propertyKey` can be `SimplingValve` with `simpleWhen` set to `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host. [Script and property names](#script-and-property-names) lists the exact names.
 
 A data-only integration can keep its locomotive loadable with ordinary physics when the provider is absent. In `Scripts/Data.rl`, test the capability before applying the declaration. When `profile` contains your complete parameter set, the activation takes this form.
 
@@ -51,5 +51,71 @@ In this excerpt, `myLocomotiveProfile()` is the author's data function. For a Ma
 For a transition from another steam override, remove the old force and consumption bindings for this locomotive before enabling the plant. Keep the tender's native fuel and water slots. Check `fuelKgPerUnit` and `waterKgPerUnit` against those slots' units. Qualify each arrangement at a stated regulator, cutoff, wheel speed, boiler pressure and valve position. Compare published rated effort with rim effort, and measure adhesion-limited delivery and drawbar pull separately.
 
 Give each operating profile a revision. Keep that revision stable across cosmetic changes. A saved inventory depends on the profile's topology and volumes. Changing the revision needs a compatible migration before existing saves can resume. A conflicting steam provider or an incompatible saved profile generates a diagnostic.
+
+## Script and property names
+
+These names are for B&W 0.4.1 development after the 0.4.1-preview.1 and 0.4.1-preview.2 kits. They are unreleased. The steam plant prefix is `alex6511.bw.steam.`, following the mod's `alex6511.bw.<feature>.<name>` naming rule. Railroader compatibility is separate: the development integration targets Railroader 0.6.x.
+
+### Car property keys
+
+Every steam plant key starts with `alex6511.bw.steam.`. The preview.1 and preview.2 kits used `bw.steam.`; all six suffixes stay the same.
+
+| Key | Who writes it | Value |
+| --- | --- | --- |
+| `alex6511.bw.steam.firing` | Players | A level from 0 to 1, `"auto"` for **Assisted**, or `"cab"` for the cab controls. |
+| `alex6511.bw.steam.feed` | Players | The same. |
+| `alex6511.bw.steam.cocks` | Players | The same. |
+| `alex6511.bw.steam.aux` | Players | The same. |
+| `alex6511.bw.steam.state` | Host only | The saved boiler, fire and valve state. Don't write it. |
+| `alex6511.bw.steam.view` | Host only | The state the host sends to other players. Don't read it from a script. Use `BWSteamPlant.snapshot(car)`. |
+
+Your own keys, such as the simpling `propertyKey` and the cab switch keys in a profile, must not start with `alex6511.bw.steam.`. A profile that uses one is refused.
+
+**Development save reset — preview.1 and preview.2:**
+
+- A save made with **0.4.1-preview.1 or 0.4.1-preview.2 starts the steam plant fresh once**: the boiler, fire, steam inventories, valves and pending tender debits start from the profile's defaults. Old keys are ignored, left untouched and not migrated.
+- **Firing**, **Feedwater**, **Cylinder cocks** and **Auxiliaries** return to their defaults. The simpling handle keeps its position, because it uses the pack's own property. After you save with this development build, the new steam state key is used on subsequent loads, so normal persistence resumes.
+- If a script or a cab control of yours reads or writes a `bw.steam.` key, change it to the `alex6511.bw.steam.` key.
+
+Use a disposable test save. This reset is intentional for these unreleased tester kits.
+
+### `BWSteamPlant`
+
+| Function | Result |
+| --- | --- |
+| `capabilities()` | An unwrapped object with `apiVersion`, `packageVersion`, `worldLoaded`, `providerConflict`, `definitionMutation`, `localAudio` and `features`. Unchanged. |
+| `snapshot(car)` | `{ "ok": true, "value": snapshot }` or `{ "ok": false, "code": ..., "message": ... }`. The snapshot fields below are unchanged. |
+| `observe(car, callback)` | A disposable subscription. Calls `callback` immediately and when the snapshot changes, with the same result shape as `snapshot`. Unchanged. |
+| `setSimple(car, simple)` | Requests simple (`true`) or compound (`false`) working. |
+
+`setSimple` returns `{ "ok": true, "value": simple }` when the request was written. It returns `{ "ok": false, "code": ..., "message": ... }` when the car has no working steam plant or `simple` is not a Boolean. In the preview.1 and preview.2 kits it returned a bare `true` or `false` and raised an error for a value that was not a Boolean. A script that tested the result directly must now test `result["ok"]`. No function names change.
+
+`setSimple` writes the pack's own simpling property with the pack's polarity, so the game's permission checks for car properties apply. Denied property writes can still throw; handle Relay errors as well as the [result object](/BellsAndWhistles-Docs/relay-api/#results-and-observers).
+
+### Snapshot fields
+
+Inside a successful result's `value`, a car without a working plant gives `{ "supported": false }`. It can also carry `"error"` with a message, or `"waitingForHost": true` on a client that has not yet received the plant's state.
+
+A working plant gives exactly these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `supported` | `true`. |
+| `revision` | The profile's revision. |
+| `simplingKey`, `simpleWhen` | The simpling property and the value that means simple, from the profile. |
+| `requestedSimple` | Whether the manual request is for simple working. |
+| `valveTravel` | Simple valve travel, from 0 to 1. |
+| `automaticStart` | The automatic starting valve's state. |
+| `separateExhaustTravel` | Travel of the separate exhaust, from 0 to 1. |
+| `boilerPressureGauges`, `boilerSightGlasses` | Whether the plant drives the cab's boiler gauges and sight glasses. |
+| `weightOffsetLb` | Weight of the boiler's contents compared with the ready-to-work state, in pounds. |
+| `compressorAvailable` | Whether the air compressor has steam. |
+| `glassFraction` | The sight glass reading, from 0 to 1. It includes the effect of a grade. |
+| `boilerPa` | Boiler pressure in absolute pascals. |
+| `waterFraction` | Boiler water level as a fraction of the water space. |
+| `volumePressurePa` | An object with the absolute pressure of each volume, by the profile's volume identifier. |
+| `engineForceLbf` | A list with each engine set's rim force in pounds-force, main engine set first. |
+
+All 17 fields retain their names and values from preview.1 and preview.2. Future public additions will be documented explicitly; values kept only for replication are not automatically script API.
 
 This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. A single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving using Railroader's native mod system. A development benchmark at full regulator, 85% cutoff and 1 m/s produced 146,600 lbf compound and 175,481 lbf simple at the wheel rims. Actual train performance also depends on speed, adhesion, locomotive condition and train resistance.
