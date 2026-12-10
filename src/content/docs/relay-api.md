@@ -128,7 +128,7 @@ func onObjectUnload(car) {
 | Bells | `config`, `attached`, `sourceCar`, `routing`, `controlPropertyKey`, `controlEnabled`, `ringing`. Routing follows the coupled locomotive, including headlight direction. A null config does not mean a real tender bell is unsupported: default routing needs no carrier. |
 | Aux tender | `config` plus raw properties `equipped`, `enabled`, `start-below`, `rate`, `top-off`, `state`. Unset properties may be null even when the transfer script uses its defaults. |
 | Driven Animation | `config`, loaded model `instances` with clip/input/output/playing state, and `enabled`. An unloaded model has no instances; its declaration remains readable. |
-| Horn/Whistle | `supported`, `available`, `crossingSignals`, `config`, `selected`, `playing`, `propertyKey`, `controlPropertyKey`. Selection and the instrument currently available can differ. |
+| Horn/Whistle | `supported`, `available`, `crossingSignals`, `config`, `selected`, `playing`, `propertyKey`, `controlPropertyKey`. Selection and the instrument currently available can differ. In B&W 0.3.0 and 0.3.1 `propertyKey` is `alex6511.horn.selected`; in development builds after 0.3.1 it is `alex6511.bw.horn.selected` (and `BWAuxTender` controls use `alex6511.bw.aux.*`). |
 
 A successful read can contain `supported: false`. Check that flag before assuming a car has geared or firing support. Fuel rates use native load units per second; water rates use gallons per second. An unresolved slot index is `-1`.
 

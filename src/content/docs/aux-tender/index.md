@@ -14,6 +14,8 @@ Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabli
 
 After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
 
+Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`) instead of `alex6511.aux.*`. When a save from B&W 0.3.0 or 0.3.1 is loaded, the host migrates each old key to the new name (keeping any value already stored under the new name) and clears the old key, then replicates the change to multiplayer clients. If you go back to B&W 0.3.1 after updating and saving, 0.3.1 will not find the migrated settings and will fall back to defaults.
+
 ## What players see
 
 With Bells and Whistles installed, the aux car's **Customize** panel gains an **Auxiliary Tender** section:
@@ -155,8 +157,8 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 ## Limitations
 
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
-- The settings are saved on the aux car as `alex6511.aux.*` properties. They stay in a save if Bells and Whistles is removed later, and are simply ignored.
-- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property, which Bells and Whistles keeps up to date.
+- In B&W 0.3.0 and 0.3.1, the settings are saved on the aux car as `alex6511.aux.*` properties (in development builds after 0.3.1, `alex6511.bw.aux.*`). They stay in a save if Bells and Whistles is removed later, and are simply ignored.
+- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property in B&W 0.3.0 and 0.3.1 (`alex6511.bw.aux.state` in development builds after 0.3.1), which Bells and Whistles keeps up to date.
 
 ## Empty tenders in the development build
 
