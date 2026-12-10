@@ -670,7 +670,7 @@ After a successful **Apply**, the preview.7 companion lists what the game needs:
 
 | You find | It means | Do this |
 | --- | --- | --- |
-| No line beginning `Bells and Whistles <version> loaded.` in the current session's log | Runtime startup is not confirmed. The log may be from another session, or startup may have failed. | Check the session, earlier load errors, the installed kit runtime and **Allow Unsafe DLL Mods**. Restart after fixing installation or settings. |
+| No line beginning `Bells and Whistles <version> loaded.` in the current session's log | Runtime startup is not confirmed. The log may be from another session, or startup may have failed. | Check the session, earlier load errors, the installed kit runtime and **Preferences → Allow Unsafe DLL Mods**. Restart after fixing installation or settings. |
 | `Bells and Whistles <version> loaded.` | The runtime reached its startup message. This alone does not confirm valve gear is available. | Compare `Build.json` inside the `bells-and-whistles` folder in `Mods` with the kit, and check for the missing-feature message below. Public B&W 0.3.x does not provide valve gear. |
 | `Bells and Whistles is running without: valve gear` (the line may name other parts too) | The runtime loaded, but its valve gear part did not. An earlier line, `Could not load valve gear: ...`, gives the reason. | Send both lines to your preview contact. |
 | `Valve gear on <locomotive>, section '<name>': <error>` | The runtime found your valve gear and could not use it. The error names the clip or the section. `main` is the main engine. | Fix what the error names, run **Apply** again and build the pack again. |
