@@ -65,7 +65,7 @@ All eight runtime modules provide `capabilities()`. Car arguments below are game
 | `BWAnimation` | `snapshot(car)`, `observe(car, callback)` | `setEnabled(car, enabled)`: controls the car's driven animations together through a native property. |
 | `BWHornWhistle` | `snapshot(car)`, `observe(car, callback)` | `select(car, instrument)` chooses `horn` or `whistle`; `setControl(car, value)` writes the native horn control, 0–1. |
 
-For `setOptions`, `startBelow` is a fraction from 0 to 1, `rate` is greater than 0 and at most 100000 load units per simulated minute (gallons for water), and `topOff` is boolean. The normal aux-tender defaults are 0.95 and 1000. The top-off flag is a request that the transfer script clears when finished.
+For `setOptions`, `startBelow` is a fraction from 0 to 1, `rate` is greater than 0 and at most 100000 load units per simulated minute (gallons for water), and `topOff` is boolean. The normal aux-tender defaults are 0.95 and 1000. The top-off flag is a request that the transfer script clears when finished. See [Results and observers](#results-and-observers) for the result returned on success.
 
 Connector, bell and aux controls write normal car properties. They use the game's property permissions and synchronization; they do not bypass them. The aux transfer itself still runs only on the host. Gear volume is a separate local preference. Fuel-outlet commands are host-only runtime changes; see [their persistence rules](/BellsAndWhistles-Docs/fuel-services/#control-and-inspect-an-outlet).
 
@@ -85,7 +85,9 @@ or:
 { "ok": false, "code": "unavailable", "message": "world-unavailable" }
 ```
 
-`invalid-request` reports invalid arguments; `unsupported` reports controls the object does not support; `unavailable` covers missing worlds, objects and facilities; `host-required` identifies a host-only command attempted by a client. Inspect `ok` before reading `value`. Property helpers validate the target and value before writing native permission-aware properties. Some helpers omit `value` on success. Invalid calls and denied property writes can also **throw**, so handle Relay errors as well as result objects. Horn control rejects nonnumeric, nonfinite and out-of-range values. `setLocomotiveBell` requires a locomotive; use a tender snapshot's `sourceCar` to identify its controlling locomotive.
+`invalid-request` reports invalid arguments; `unsupported` reports controls the object does not support; `unavailable` covers missing worlds, objects and facilities; `host-required` identifies a host-only command attempted by a client. Inspect `ok` before reading `value`. Property helpers validate the target and value before writing native permission-aware properties. In B&W 0.3.0 and 0.3.1, some helpers omit `value` on success. Invalid calls and denied property writes can also **throw**, so handle Relay errors as well as result objects. Horn control rejects nonnumeric, nonfinite and out-of-range values. `setLocomotiveBell` requires a locomotive; use a tender snapshot's `sourceCar` to identify its controlling locomotive.
+
+**Unreleased.** In development builds after 0.3.1, every property helper returns `value` on success, and `BWAuxTender.setOptions` returns `{"startBelow", "rate", "topOff"}` with the values as passed.
 
 **Unreleased.** In development builds after 0.3.1, `invalid-request`, `unsupported` and `host-required` are returned only for the cases above. Every other failure is `unavailable`. That includes a fault inside Bells and Whistles or the game, and a definition that cannot be read, such as a car that declares the `TenderBell` or `AuxTender` carrier twice. B&W 0.3.0 and 0.3.1 can report such a failure as `invalid-request` or `unsupported`. The `message` is the same in every version.
 
