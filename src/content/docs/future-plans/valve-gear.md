@@ -607,16 +607,18 @@ These messages are about the prefab or `Definitions.json`, not about a take.
 
 ### Pack files cannot be read or written
 
-Preview.7 names the affected file when it is missing, in use or at a path that is too long.
+Preview.7 names the affected path when a file or folder is missing, in use or at a path that is too long. This also covers the pack list and saved profiles. Profiles live under `ProjectSettings/BellsAndWhistles/ValveGear/` in the Unity project, outside the pack folder.
 
 | The message says | Fix |
 | --- | --- |
-| The file or folder is missing | Choose **Refresh packs** and select the pack again. If you moved or renamed it, check its location first. |
-| Another program is using the file | Close the editor or sync client that holds the file, then try the button again. |
-| The path is too long | Move the pack to a shorter path, choose **Refresh packs**, then try again. |
+| The file or folder is missing | Check the path and restore any missing file or folder, then try the button again. |
+| Another program is using the file | Close the program that has this file open, such as a text editor or a sync client, then try the button again. |
+| The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
 | `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
 
 Other unexpected file errors still ask you to use **Copy report** when requesting help. The report keeps the error details.
+
+If **Apply** fails, the companion tries to restore every file it already changed. If a file cannot be restored, the message keeps the first error and lists every file still changed. Close the program that has those files open, such as a text editor or a sync client, then choose **Review and apply to pack** again. Review the pack before applying again; **Copy report** keeps both the first error and the restore errors.
 
 ## 5. Review the proposed exported configuration
 
