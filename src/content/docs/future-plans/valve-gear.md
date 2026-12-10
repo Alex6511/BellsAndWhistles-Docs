@@ -422,7 +422,7 @@ This section uses the words of the **0.4.0-preview.7** companion. Preview.6 give
 
 ### Read the list
 
-The window groups problems by engine section and take, by the affected path, under **Apply** for files left changed after a failed restore, or under **Authoring** when the problem applies to the pack as a whole. File, profile and setup problems use the same list as clip checks. Each problem has these parts when they apply:
+The window groups problems by engine section and take, by the affected path, under **Apply** for files left changed after a failed restore or a failed reload after Apply, or under **Authoring** when the problem applies to the pack as a whole. File, profile and setup problems use the same list as clip checks. Each problem has these parts when they apply:
 
 - **What is wrong**, with the measurement and the limit.
 - **Where**: up to three parts, each with its path below the section's AnimationMap object. `Mechanism/ValveSlide: position Z` means the Z position of the object `ValveSlide` inside `Mechanism`.
@@ -430,7 +430,7 @@ The window groups problems by engine section and take, by the affected path, und
 
 Below each problem, a **Guide** link opens the matching heading on this page.
 
-The summary says **Nothing was changed.** for validation and file-reading failures, and when a failed Apply restored the files. If files could not be restored, the **Apply** problem lists them instead.
+The summary says **Nothing was changed.** for validation and file-reading failures before Apply, and when a failed Apply restored the files. If files could not be restored, the **Apply** problem lists them instead. If Apply succeeded but the companion could not reload the pack, the message says that the pack **was applied**.
 
 Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. It also includes a **Details** block for the error. Keep that block when you paste the report into your message to ask for help. It tells more than a screenshot.
 
@@ -620,14 +620,19 @@ Preview.7 names the affected path when a file or folder cannot be read or writte
 | The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
 | `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
 | A saved profile is not valid JSON | Correct the file at the reported line, then choose **Restore profile**. |
+| The pack was applied, but the companion could not reload it | Resolve the file or setup problem shown here, then choose Refresh packs and select the locomotive again. |
+| The file no longer lists exactly one locomotive with the selected identifier | Restore one entry for that locomotive in Definitions.json, then choose Refresh packs. |
+| A named temporary file could not be removed after writing a pack file | Close the program that has the temporary file open, delete that temporary file, then choose Review and apply to pack again. |
 
-A JSON value of the wrong kind names the file, the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number, a finite number, or `true` or `false`. An array entry includes its field and index, such as `dependencies.required[1]` or `bodyTransform.path[0]`. Correct that field in the named JSON file. This includes saved profiles as well as pack files. Whole-number indices written as `0.0` or `1.0` are accepted; JSON numbers use a decimal point regardless of the Windows regional format.
+A JSON value of the wrong kind names the file, the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number without a decimal point, a number the game can read, or `true` or `false`. An array entry includes its field and index, such as `dependencies.required[1]` or `bodyTransform.path[0]`. Correct that field in the named JSON file. This includes saved profiles as well as pack files.
 
-If a profile holds no sections, **Restore profile** names the profile and says **No authoring assignments were restored.** Your assignments stay as they were. A shortened `names` or `clips` list restores the supplied entries and leaves the missing entries empty; check the take assignments before previewing or reviewing.
+Numeric fields follow the game's JSON reader. An index written as `0.0`, `1.0` or `1e2` gives a problem saying that the game requires a whole number without a decimal point; write `0`, `1` or `100`. Quoted integers such as `"1"` and a quoted phase such as `"0.25"` are accepted as the game reads them. JSON numbers use a decimal point regardless of the Windows regional format. Use a decimal point inside quotes too; the game can read a comma as a thousands separator. An absent index or phase uses zero; an explicit `null` is refused. Use a finite value for `phaseOffset`; the numeric reader also accepts non-finite values, but those do not describe a useful phase.
+
+If a profile holds no sections, **Restore profile** names the profile and says **No authoring assignments were restored. Save the profile again from the current assignments.** Your assignments stay as they were. A profile with an invalid field also leaves the current assignments in place. A shortened `names` or `clips` list restores the supplied entries and leaves the missing entries empty; check the take assignments before previewing or reviewing.
 
 Other unexpected file errors still ask you to use **Copy report** when requesting help. The report keeps the error details.
 
-If **Apply** fails, the companion tries to restore every file it already changed. If a file cannot be restored, the message keeps the first error and lists every file still changed. Close the program that has those files open, such as a text editor or a sync client, then choose **Review and apply to pack** again. Review the pack before applying again; **Copy report** keeps both the first error and the restore errors.
+If **Apply** fails, the companion compares every attempted write with its original bytes. It leaves unchanged files alone and tries to restore the others. If a file cannot be restored, the message keeps the first error and lists every file still changed. Close the program that has those files open, such as a text editor or a sync client, then choose **Review and apply to pack** again. Review the pack before applying again; **Copy report** keeps both the first error and the restore errors. If a temporary file could not be removed, the report names it.
 
 ## 5. Review the proposed exported configuration
 
