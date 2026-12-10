@@ -14,7 +14,9 @@ Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabli
 
 After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
 
-Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`) instead of `alex6511.aux.*`. When a save from B&W 0.3.0 or 0.3.1 is loaded, the host migrates each old key to the new name (keeping any value already stored under the new name) and clears the old key, then replicates the change to multiplayer clients. If you go back to B&W 0.3.1 after updating and saving, 0.3.1 will not find the migrated settings and will fall back to defaults.
+Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`). In older builds these keys began with `alex6511.aux.`. On load, the host copies each stored old value to its new key, replacing any value there, then clears the old key. Multiplayer clients receive the migrated values from the host.
+
+If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from defaults. The settings you then change and save in 0.3.1 carry over on your next update.
 
 ## What players see
 

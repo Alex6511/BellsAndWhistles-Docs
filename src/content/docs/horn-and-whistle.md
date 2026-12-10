@@ -14,7 +14,9 @@ With Bells and Whistles, players choose which instrument that control plays.
 
 ## Unreleased changes
 
-Development builds after 0.3.1 store the saved instrument choice on the locomotive as `alex6511.bw.horn.selected` instead of the `alex6511.horn.selected` key used by B&W 0.3.0 and 0.3.1. When a save from 0.3.0 or 0.3.1 is loaded, the host migrates the saved choice to `alex6511.bw.horn.selected` (keeping any value already stored under the new key) and clears the old key, then replicates the change to multiplayer clients. If you go back to B&W 0.3.1 after updating and saving, 0.3.1 will not find the migrated choice and will fall back to the locomotive's default instrument.
+Development builds after 0.3.1 store the saved instrument choice on the locomotive as `alex6511.bw.horn.selected`. B&W 0.3.0 and 0.3.1 use `alex6511.horn.selected`. On load, if the old key holds a choice, the host copies it to the new key, replacing any choice there, then clears the old key. Multiplayer clients receive the migrated choice from the host.
+
+If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from the locomotive's default instrument. If you then select an instrument and save in 0.3.1, that choice carries over on your next update.
 
 ## What players get
 
