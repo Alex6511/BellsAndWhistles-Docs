@@ -7,9 +7,9 @@ A compound locomotive uses steam twice. Its high-pressure cylinders take steam f
 
 ## Trying the development build
 
-Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the original Virginian AE pack and B&W 0.4.1 development. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
+Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the Virginian AE pack and B&W 0.4.1 development. From the 0.4.1-preview.3 combined kit on, the integration requires that pack under its corrected identifier, `eilelwen/vgn-ae-210102`. A copy of the pack with the earlier identifier `eilelwen/vng-ae-210102` no longer satisfies it. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
 
-The **standalone 0.4.1 simpling tester** contains the runtime and the AE integration. The **0.4.1-preview.1 combined developer kit** also supports valve gear and includes the Unity companion and practice locomotives. Choose one runtime per test profile. Both kits use the same AE integration and the same cab procedure. The [valve-gear walkthrough](../valve-gear/) covers the combined kit’s authoring tools.
+The **standalone 0.4.1 simpling tester** contains the runtime and the AE integration. The **0.4.1-preview.3 combined developer kit** also supports valve gear and includes the Unity companion and practice locomotives. It replaces the 0.4.1-preview.1 combined kit of December 3, 2026. Choose one runtime per test profile. Both kits use the same AE integration and the same cab procedure. The [valve-gear walkthrough](../valve-gear/) covers the combined kit’s authoring tools.
 
 Open the car inspector and expand **Steam plant**. On the AE, the simpling handle in the cab and the inspector's **Simpling valve** control request the same position. Select **Simple** and watch the travel rise toward 1. Select **Compound** to release the manual request. The automatic starting apparatus can still hold the valve open while its sensed pressure is low. Valve travel takes time, and steam still needs an open regulator and a reverser setting to produce sustained effort.
 
@@ -23,7 +23,7 @@ The AE's fireman-side stoker lever can take over firing. Its turret valve must a
 
 Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret affects compressor availability while the game's brake equipment continues to control the reservoirs.
 
-To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
+To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. In the 0.4.1-preview.3 combined kit, a boiler that has run dry refills slowly from the tender once the tender has water and feed is requested. An injector still needs steam to feed at its full rate. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
 
 ## Author bindings
 
