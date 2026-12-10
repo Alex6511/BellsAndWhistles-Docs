@@ -422,15 +422,15 @@ This section uses the words of the **0.4.0-preview.7** companion. Preview.6 give
 
 ### Read the list
 
-The window groups the problems by engine section and take. Each problem has three parts:
+The window groups problems by engine section and take, by the affected path, or under **Authoring** when the problem applies to the pack as a whole. File, profile and setup problems use the same list as clip checks. Each problem has these parts when they apply:
 
 - **What is wrong**, with the measurement and the limit.
 - **Where**: up to three parts, each with its path below the section's AnimationMap object. `Mechanism/ValveSlide: position Z` means the Z position of the object `ValveSlide` inside `Mechanism`.
-- **Fix**: the step to take in Blender or Unity.
+- **Fix**: the step to take in Blender, Unity or the named file.
 
 Below each problem, a **Guide** link opens the matching heading on this page.
 
-Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. Paste it into your message when you ask for help. It tells more than a screenshot.
+Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. It also includes a **Details** block for the error. Keep that block when you paste the report into your message to ask for help. It tells more than a screenshot.
 
 ### The take does not return to its starting pose
 
@@ -450,7 +450,7 @@ This take does not return to its starting pose. 3 of 3 moving parts end in a dif
 
 The take probably lacks its closing frame. A 60-frame revolution needs frames 0 to 60. Frame 60 shows the same pose as frame 0. A bake or export of frames 0 to 59 stops one frame short, so the wheels end 6° before a full turn.
 
-Fix: in Blender, bake and export a range whose last frame shows the same pose as the first, for example 0 to 60 for a 60-frame revolution. Use that range in **Bake Action** and as the scene range of the FBX export, with **Sampling Rate 1**, **Selected Objects** and **Simplify 0**, including their parents. See [Bake one wheel revolution at each reverser setting](#bake-one-wheel-revolution-at-each-reverser-setting) for the matching end pose.
+Fix: In Blender, bake and export a range whose last frame shows the same pose as the first, for example 0 to 60 for a 60-frame revolution. Use that range in **Bake Action** and as the scene range of the FBX export, with **Sampling Rate 1**, **Selected Objects** and **Simplify 0**, including their parents. See [Bake one wheel revolution at each reverser setting](#bake-one-wheel-revolution-at-each-reverser-setting) for the matching end pose.
 
 **Only a few parts differ.** The message names them:
 
@@ -459,7 +459,7 @@ Fix: in Blender, bake and export a range whose last frame shows the same pose as
   - Mechanism/ValveSlide: position Z ends 12.0 mm from its start (limit 0.5 mm)
 ```
 
-Fix: in Blender, look at each part listed. Check its constraint or driver on the first and the last frame. Then bake it again with **Bake Action** and **Visual Keying** over the same frames as the other parts, so it has a matching end pose.
+Fix: In Blender, look at each part listed. Check its constraint or driver on the first and the last frame. Then bake it again with **Bake Action** and **Visual Keying** over the same frames as the other parts, so it has a matching end pose.
 
 **The position limit.** Preview.5 measures the position gap on the model. Preview.3 and preview.4 compared the part's own position values with 0.0005, whatever the scale of its parent. Below a parent scaled by 100, that allowed a gap of 50 mm. Below a parent scaled by 0.01, it allowed only 0.005 mm. A model exported from Blender without **FBX Units Scale** can have such a parent. If your parts sit below an unscaled parent, the result is the same in all versions. Preview.6 also follows each parent's rotation, so the limit is right below a parent with a different scale on each axis. Where a take keys the scale or rotation of a parent, preview.6 uses the take's value at its first frame. A value just over a limit no longer prints as the limit itself.
 
@@ -476,7 +476,7 @@ Each line says which takes key the part and which do not. A rotation has four cu
 
 This often happens to a part that stays still at one reverser setting. The bake or the export leaves it out of that take.
 
-Fix: in Blender, bake the same parts in all three takes, including parts that stay still at this setting. Select the same bones and objects for every **Bake Action** and export every take with **Selected Objects** and **Simplify 0**, including their parents. A **Simplify** above 0 drops an object from a take in which it stands still. In Unity, set **Animation Compression** to **Off** on all three FBX files. Leave a part that should not follow the valve gear out of all three takes. See [Route 2](#keep-still-parts-out-of-the-takes).
+Fix: In Blender, bake the same parts in all three takes, including parts that stay still at this setting. Select the same bones and objects for every **Bake Action** and export every take with **Selected Objects** and **Simplify 0**, including their parents. A **Simplify** above 0 drops an object from a take in which it stands still. In Unity, set **Animation Compression** to **Off** on all three FBX files. Leave a part that should not follow the valve gear out of all three takes. See [Route 2](#keep-still-parts-out-of-the-takes).
 
 ### The take lacks parts of the ordinary driver clip
 
@@ -487,7 +487,7 @@ This take lacks 4 curves on 1 part that the ordinary driver clip "RearOrdinary" 
   - Mechanism/RearAxle: rotation. Keyed in the ordinary driver clip. Not keyed in Neutral.
 ```
 
-Fix: in Blender, select those parts too in **Bake Action**, then export with **Selected Objects** and **Simplify 0**, including their parents. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
+Fix: In Blender, select those parts too in **Bake Action**, then export with **Selected Objects** and **Simplify 0**, including their parents. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
 
 Preview.6 does not ask for a part that the ordinary driver clip only holds still where the model has it. An ordinary driver clip exported from the whole locomotive keys every part, and a take does not need the still ones. Preview.5 and earlier list them here. Preview.7 applies the same rule to the position, the rotation and the scale of a part separately. A take exported with **Simplify 0.1** leaves out, for example, the position of a part that only turns.
 
@@ -497,13 +497,13 @@ For a held scale, preview.7 compares each axis with the model's scale on that ax
 
 The clip does not have **Loop Time** enabled.
 
-Fix: in Unity, select the FBX and open the **Animation** tab. Under **Clips**, select the clip, enable **Loop Time** and click **Apply**. The message names the FBX and the clip. For a clip that is its own `.anim` file, select it in the Project window and enable **Loop Time** in the Inspector.
+Fix: In Unity, select the FBX and open the **Animation** tab. Under **Clips**, select the clip, enable **Loop Time** and click **Apply**. The message names the FBX and the clip. For a clip that is its own `.anim` file, select it in the Project window and enable **Loop Time** in the Inspector.
 
 ### The rig is not Generic
 
 The FBX imports its rig as Humanoid, Legacy or None. The companion needs **Generic**.
 
-Fix: in Unity, select that FBX. Open the **Rig** tab, set **Animation Type** to **Generic** and click **Apply**. Do the same for the other takes.
+Fix: In Unity, select that FBX. Open the **Rig** tab, set **Animation Type** to **Generic** and click **Apply**. Do the same for the other takes.
 
 ### Another animation moves the same part
 
@@ -515,7 +515,7 @@ The animation "CabLever" of this locomotive and this take both move 2 parts. Two
   - Mechanism/ValveSlide: position
 ```
 
-Fix: decide which animation owns each part listed. Either leave the part out of the bake and export of all three takes, or remove it from the other animation. Cab controls, brakes and other wheelsets keep their own animations. See [Keep control animations separate](#keep-control-animations-separate).
+Fix: Decide which animation owns each part listed. Either leave the part out of the bake and export of all three takes, or remove it from the other animation. Cab controls, brakes and other wheelsets keep their own animations. See [Keep control animations separate](#keep-control-animations-separate).
 
 **Parts you never animated.** Preview.6 marks a part that one side keys but never moves:
 
@@ -526,11 +526,11 @@ The animation "PilotWheels" of this locomotive and this take both key 1 part. Tw
 
 **Still in all three takes** means your takes hold keys for the part but never move it. The takes came from an export that included the part.
 
-Fix: if every part the reverser holds still is a bone and no separate animation moves bones of an exported armature, export each take from the whole locomotive with **Simplify 0.1** and **Key All Bones** on. This removes constant object channels but keeps the bones. Do not use **Simplify 1.0**. If a plain object is held in a different pose by each take, stands still in only one take, or another animation moves bones of an exported armature, use **Selected Objects** with **Simplify 0** instead. Select all parts the valve gear moves or holds, together with the parents that carry them. Leave out armatures used only by other animations. Keep **Animation Compression Off** in Unity.
+Fix: If every part the reverser holds still is a bone and no separate animation moves bones of an exported armature, export each take from the whole locomotive with **Simplify 0.1** and **Key All Bones** on. This removes constant object channels but keeps the bones. Do not use **Simplify 1.0**. If a plain object is held in a different pose by each take, stands still in only one take, or another animation moves bones of an exported armature, use **Selected Objects** with **Simplify 0** instead. Select all parts the valve gear moves or holds, together with the parents that carry them. Leave out armatures used only by other animations. Keep **Animation Compression Off** in Unity.
 
 **Still in "PilotWheels"** means the other animation holds keys for the part but never moves it. This is common for bones: Blender keys every bone of an exported armature.
 
-Fix: in Blender, export that animation with **Simplify 0.1** and **Key All Bones** off. If it must hold a part still, export with **Selected Objects** and **Simplify 0** instead, including only its own parts and their parents. Leave out armatures it does not move.
+Fix: In Blender, export that animation with **Simplify 0.1** and **Key All Bones** off. If it must hold a part still, export with **Selected Objects** and **Simplify 0** instead, including only its own parts and their parents. Leave out armatures it does not move.
 
 See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). Preview.5 lists the same parts without these notes.
 
@@ -589,11 +589,11 @@ A take may only key the position, rotation and scale of parts that the model has
 
 The companion stores each take in the model's AnimationMap under a name. The three names must differ. None may be the name of the ordinary driver clip or a name that another clip already uses.
 
-Fix: open **AnimationMap names (optional)** in the window and give each take its own name. Leave the ordinary driver entry as it is, so the locomotive still animates without B&W.
+Fix: Open **AnimationMap names (optional)** in the window and give each take its own name. Leave the ordinary driver entry as it is, so the locomotive still animates without B&W.
 
 ### The model or section setup
 
-These messages are about the prefab or `Definitions.json`, not about a take.
+These messages are about the prefab or `Definitions.json`, not about a take. The companion shows the first setup problem for a section. Fix it and check again; a later problem may then appear. For example, an earlier Animator is reported before a disabled Animator on the AnimationMap.
 
 | The message says | Fix |
 | --- | --- |
@@ -607,14 +607,17 @@ These messages are about the prefab or `Definitions.json`, not about a take.
 
 ### Pack files cannot be read or written
 
-Preview.7 names the affected path when a file or folder is missing, in use or at a path that is too long. This also covers the pack list and saved profiles. Profiles live under `ProjectSettings/BellsAndWhistles/ValveGear/` in the Unity project, outside the pack folder.
+Preview.7 names the affected path when a file or folder cannot be read or written, is missing, is in use or has a path that is too long. This also covers the pack list and saved profiles. Profiles live under `ProjectSettings/BellsAndWhistles/ValveGear/` in the Unity project, outside the pack folder.
 
 | The message says | Fix |
 | --- | --- |
+| The file or folder could not be read or written, with an access error | Clear the file’s Read-only setting, or check it out in your version control. Close any other program that has it open. Then choose the button again. |
 | The file or folder is missing | Check the path and restore any missing file or folder, then try the button again. |
 | Another program is using the file | Close the program that has this file open, such as a text editor or a sync client, then try the button again. |
 | The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
 | `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
+
+A JSON value of the wrong kind names the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number, a finite number, or `true` or `false`. Correct that field in the JSON file. This includes saved profiles as well as pack files.
 
 Other unexpected file errors still ask you to use **Copy report** when requesting help. The report keeps the error details.
 
