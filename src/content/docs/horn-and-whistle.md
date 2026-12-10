@@ -12,6 +12,12 @@ However, the game gives each locomotive only one **Whistle/Horn** control. Witho
 
 With Bells and Whistles, players choose which instrument that control plays.
 
+## Unreleased changes
+
+Development builds after 0.3.1 store the saved instrument choice on the locomotive as `alex6511.bw.horn.selected`. B&W 0.3.0 and 0.3.1 use `alex6511.horn.selected`. On load, if the old key holds a choice, the host copies it to the new key, replacing any choice there, then clears the old key. Multiplayer clients receive the migrated choice from the host.
+
+If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from the locomotive's default instrument. If you then select an instrument and save in 0.3.1, that choice carries over on your next update.
+
 ## What players get
 
 On a locomotive with both instruments, the **Customize** window gets a **Horn and Whistle** section. Its **Whistle/Horn Plays** setting is either **Whistle** or **Horn**.
