@@ -440,7 +440,7 @@ A take must loop. On its last frame, every part must be back where it was on the
 | --- | --- |
 | Position | 0.5 mm, measured on the model |
 | Rotation | 0.2° |
-| Scale | 0.0005 |
+| Scale | Absolute difference of 0.0005 on each keyed axis |
 
 **Most moving parts differ.** The message reads like this:
 
@@ -491,6 +491,8 @@ Fix: in Blender, select those parts too in **Bake Action**, then export with **S
 
 Preview.6 does not ask for a part that the ordinary driver clip only holds still where the model has it. An ordinary driver clip exported from the whole locomotive keys every part, and a take does not need the still ones. Preview.5 and earlier list them here. Preview.7 applies the same rule to the position, the rotation and the scale of a part separately. A take exported with **Simplify 0.1** leaves out, for example, the position of a part that only turns.
 
+For a held scale, preview.7 compares each axis with the model's scale on that axis. It accepts a ratio within 0.0005 of 1 (0.05%). For example, a model axis at 100 held at 100.001 counts as unchanged; an axis at 0.0001 held at 0.0002 does not. If the model axis has a magnitude below 0.000001, it compares the absolute difference with 0.0005 instead. An axis at 0 held at 1 is therefore a change; one held at 0 is unchanged. Keep a channel that shows or hides a part by changing its scale in every take that must hold it.
+
 ### Loop Time is off
 
 The clip does not have **Loop Time** enabled.
@@ -534,7 +536,7 @@ See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). Pre
 
 ### Still parts sit in a different pose than on the model
 
-Preview.6 adds this check. It looks at parts that the takes key but never move. If the takes hold such a part in a different place, rotation or size than the model has it, the part would jump when the valve gear plays. The limits are 0.5 mm, 0.2° and a scale difference of 0.0005.
+Preview.6 adds this check. It looks at parts that the takes key but never move. If the takes hold such a part in a different place, rotation or size than the model has it, the part would jump when the valve gear plays. The limits are 0.5 mm, 0.2° and, on each scale axis, a size ratio within 0.0005 of 1 (0.05%). The size report cannot form a ratio for a model axis whose magnitude is below 0.000001; that axis contributes a ratio of 1. It therefore does not report a size change on that axis alone. This report limitation does not exempt the channel from the [ordinary driver check](#the-take-lacks-parts-of-the-ordinary-driver-clip) above.
 
 ```text
 The three takes hold 4 still parts in a different pose than the model has them. The takes key these parts but never move them, so they would jump when the valve gear plays. The largest gap is at MainEmpty/Frame: held 2000 mm from its place on the model (limit 0.5 mm). Only the place differs. Size and rotation match. That points at an origin or a parent that changed in Blender after the model was exported. Blender's FBX export keys every exported object when Simplify is 0, and every bone of an exported armature while Key All Bones is on. So a file exported from the whole locomotive keys parts it never moves.
@@ -602,6 +604,21 @@ These messages are about the prefab or `Definitions.json`, not about a take.
 | The game animates the drivers through another Animator | Put the AnimationMap with the ordinary driver clip on the object that has that Animator, or remove the extra Animator. |
 | The AnimationMap has no clip under the ordinary driver's name, or the definition names none | Add the ordinary wheel clip to the AnimationMap under that name, or correct the animation `clipName` of the driver wheelset in `Definitions.json`. |
 | No engine section is selected | Tick **Configure** for at least one engine section. |
+
+### Pack files cannot be read or written
+
+Preview.7 names the affected path when a file or folder is missing, in use or at a path that is too long. This also covers the pack list and saved profiles. Profiles live under `ProjectSettings/BellsAndWhistles/ValveGear/` in the Unity project, outside the pack folder.
+
+| The message says | Fix |
+| --- | --- |
+| The file or folder is missing | Check the path and restore any missing file or folder, then try the button again. |
+| Another program is using the file | Close the program that has this file open, such as a text editor or a sync client, then try the button again. |
+| The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
+| `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
+
+Other unexpected file errors still ask you to use **Copy report** when requesting help. The report keeps the error details.
+
+If **Apply** fails, the companion tries to restore every file it already changed. If a file cannot be restored, the message keeps the first error and lists every file still changed. Close the program that has those files open, such as a text editor or a sync client, then choose **Review and apply to pack** again. Review the pack before applying again; **Copy report** keeps both the first error and the restore errors.
 
 ## 5. Review the proposed exported configuration
 
