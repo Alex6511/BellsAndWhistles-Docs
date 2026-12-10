@@ -422,13 +422,15 @@ This section uses the words of the **0.4.0-preview.7** companion. Preview.6 give
 
 ### Read the list
 
-The window groups problems by engine section and take, by the affected path, or under **Authoring** when the problem applies to the pack as a whole. File, profile and setup problems use the same list as clip checks. Each problem has these parts when they apply:
+The window groups problems by engine section and take, by the affected path, under **Apply** for files left changed after a failed restore, or under **Authoring** when the problem applies to the pack as a whole. File, profile and setup problems use the same list as clip checks. Each problem has these parts when they apply:
 
 - **What is wrong**, with the measurement and the limit.
 - **Where**: up to three parts, each with its path below the section's AnimationMap object. `Mechanism/ValveSlide: position Z` means the Z position of the object `ValveSlide` inside `Mechanism`.
 - **Fix**: the step to take in Blender, Unity or the named file.
 
 Below each problem, a **Guide** link opens the matching heading on this page.
+
+The summary says **Nothing was changed.** for validation and file-reading failures, and when a failed Apply restored the files. If files could not be restored, the **Apply** problem lists them instead.
 
 Click **Copy report** to copy the full list as text. The text holds up to 40 parts for each problem, not only the first three. It also names the companion version, the Unity version, your pack, your locomotive and each assigned clip with its length. It also includes a **Details** block for the error. Keep that block when you paste the report into your message to ask for help. It tells more than a screenshot.
 
@@ -611,13 +613,17 @@ Preview.7 names the affected path when a file or folder cannot be read or writte
 
 | The message says | Fix |
 | --- | --- |
-| The file or folder could not be read or written, with an access error | Clear the file’s Read-only setting, or check it out in your version control. Close any other program that has it open. Then choose the button again. |
+| The file or folder could not be read, with an access error | Check that your account has permission to read this file or folder, and close any program blocking access. Then choose the button again. |
+| The file or folder could not be written, with an access error | Clear the file’s Read-only setting, or check it out in your version control. Close any other program that has it open. Then choose the button again. |
 | The file or folder is missing | Check the path and restore any missing file or folder, then try the button again. |
 | Another program is using the file | Close the program that has this file open, such as a text editor or a sync client, then try the button again. |
 | The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
 | `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
+| A saved profile is not valid JSON | Correct the file at the reported line, then choose **Restore profile**. |
 
-A JSON value of the wrong kind names the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number, a finite number, or `true` or `false`. Correct that field in the JSON file. This includes saved profiles as well as pack files.
+A JSON value of the wrong kind names the file, the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number, a finite number, or `true` or `false`. An array entry includes its field and index, such as `dependencies.required[1]` or `bodyTransform.path[0]`. Correct that field in the named JSON file. This includes saved profiles as well as pack files. Whole-number indices written as `0.0` or `1.0` are accepted; JSON numbers use a decimal point regardless of the Windows regional format.
+
+If a profile holds no sections, **Restore profile** names the profile and says **No authoring assignments were restored.** Your assignments stay as they were. A shortened `names` or `clips` list restores the supplied entries and leaves the missing entries empty; check the take assignments before previewing or reviewing.
 
 Other unexpected file errors still ask you to use **Copy report** when requesting help. The report keeps the error details.
 
