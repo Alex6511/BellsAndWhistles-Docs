@@ -10,7 +10,9 @@ The feature is a Relay script that Bells and Whistles provides, `alex6511/AuxTen
 
 With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car ID to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
 
-Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies also disable the pump.
+Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies also disable the pump and report the car as not equipped in snapshots.
+
+After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
 
 ## What players see
 
@@ -81,7 +83,7 @@ It must stay `"enabled": false` here. The game never builds a disabled component
 
 `load` is optional and defaults to `rr/water`. The script can transfer another shared load, but its Customize panel labels rates in gallons per minute; the quantity arithmetic uses that load's native units. Both cars need compatible slots.
 
-**Unreleased.** The parameter name is matched exactly, in every version: `load`, not `Load`. A name in the wrong case is not read, so the car shares `rr/water`. Development builds after 0.3.1 log a warning that names the car and gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+**Unreleased.** The parameter name is matched exactly, in every version: `load`, not `Load`. A name in the wrong case is not read, so the car shares `rr/water`. Development builds after 0.3.1 log a warning once per definition in the mod's log that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
 The aux car itself needs a load slot for that load, for example:
 
@@ -154,7 +156,7 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
 - The settings are saved on the aux car as `alex6511.aux.*` properties. They stay in a save if Bells and Whistles is removed later, and are simply ignored.
-- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property, which the script keeps up to date.
+- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property, which Bells and Whistles keeps up to date.
 
 ## Empty tenders in the development build
 
