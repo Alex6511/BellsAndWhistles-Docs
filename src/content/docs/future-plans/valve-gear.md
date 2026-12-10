@@ -638,21 +638,7 @@ If **Apply** fails, the companion compares every attempted write with its origin
 
 ## 5. Review the proposed exported configuration
 
-Preview.7 checks valve gear declarations when opening a pack, reviewing assignments and applying them. A rejected declaration names `Definitions.json`, the locomotive and its component. The same declaration rules apply in the game.
-
-| The message says | What to check |
-| --- | --- |
-| `schemaVersion must be the integer 1.` | Write the JSON integer `1`, without quotes or a decimal point. `1.0` is not a schema version. |
-| `Set engineSetIdentifier to the exact engine-set identifier, or an empty string for the main body.` | Use `""` for the main engine, or the exact engine-set identifier. Leading or trailing spaces are reported rather than trimmed. Correct the engine-set identifier and the matching declaration together. |
-| `forward, neutral and reverse must each name an AnimationMap clip.` | Supply all three values as non-empty text in quotes. Use each clip's AnimationMap name. |
-| `forward, neutral and reverse must name three distinct AnimationMap clips.` | Give each take its own AnimationMap name. |
-| `Duplicate valve gear declarations for the same engine section: …` | Keep one valve gear component per engine section; the message lists the component names. |
-
-Fix: Correct the named valve gear entries and engine-set identifiers in Definitions.json, keeping one entry per engine section, then choose Refresh packs and review again.
-
-Parameter names are case-sensitive. For example, `Component "gear": key "Forward" is not read. Use "forward".` points out a misspelt key in a rejected declaration. An extra `Forward` key does not replace a valid `forward` key. Opening a pack does not silently rename identifiers or parameter keys.
-
-**Read-only example.** If you used **Apply**, you can skip this example. The companion writes the entries for you and keeps the ordinary driver assignment. The example shows what an articulated locomotive’s two engine sections look like inside `definition.components`. These fields are planned for 0.4.0 and may change.
+**Read-only example.** If you used **Apply**, you can skip this section. The companion writes the entries for you and keeps the ordinary driver assignment. The example shows what an articulated locomotive’s two engine sections look like inside `definition.components`. These fields are planned for 0.4.0 and may change.
 
 ```json
 {
