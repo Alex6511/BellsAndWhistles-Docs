@@ -14,6 +14,10 @@ Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabli
 
 After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
 
+Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`). In older builds these keys began with `alex6511.aux.`. On load, the host copies each stored old value to its new key, replacing any value there, then clears the old key. Multiplayer clients receive the migrated values from the host.
+
+If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from defaults. The settings you then change and save in 0.3.1 carry over on your next update.
+
 ## What players see
 
 With Bells and Whistles installed, the aux car's **Customize** panel gains an **Auxiliary Tender** section:
@@ -155,8 +159,8 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 ## Limitations
 
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
-- The settings are saved on the aux car as `alex6511.aux.*` properties. They stay in a save if Bells and Whistles is removed later, and are simply ignored.
-- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property, which Bells and Whistles keeps up to date.
+- In B&W 0.3.0 and 0.3.1, the settings are saved on the aux car as `alex6511.aux.*` properties (in development builds after 0.3.1, `alex6511.bw.aux.*`). They stay in a save if Bells and Whistles is removed later, and are simply ignored.
+- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property in B&W 0.3.0 and 0.3.1 (`alex6511.bw.aux.state` in development builds after 0.3.1), which Bells and Whistles keeps up to date.
 
 ## Empty tenders in the development build
 
