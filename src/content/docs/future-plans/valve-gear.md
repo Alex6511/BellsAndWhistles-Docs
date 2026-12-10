@@ -440,7 +440,7 @@ A take must loop. On its last frame, every part must be back where it was on the
 | --- | --- |
 | Position | 0.5 mm, measured on the model |
 | Rotation | 0.2° |
-| Scale | 0.0005 |
+| Scale | Absolute difference of 0.0005 on each keyed axis |
 
 **Most moving parts differ.** The message reads like this:
 
