@@ -9,7 +9,7 @@ This is an **author-review proposal for Bells and Whistles 0.4.0**. All future p
 
 The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.2 combined kit**, which includes the 0.4.0-preview.5 editor companion, starter 1.0.2 and practice locomotives 1.0.1. It replaces the 0.4.1-preview.1 combined kit, which included the preview.3 companion. Use the runtime packaged with your kit.
 
-**Editor companion 0.4.0-preview.5 replaces preview.3 and preview.4.** Preview.4 fixed one error in the Unity companion. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Preview.5 keeps that fix and explains each clip check: what is wrong, where, and how to fix it. See [Fix a check the companion reports](#fix-a-check-the-companion-reports). Every step on this page applies to all three versions. The older companions run the same checks with shorter messages.
+**Editor companion 0.4.0-preview.6 replaces preview.3, preview.4 and preview.5.** Preview.4 fixed one error in the Unity companion. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Preview.5 keeps that fix and explains each clip check: what is wrong, where, and how to fix it. See [Fix a check the companion reports](#fix-a-check-the-companion-reports). Preview.6 keeps both. It adds one check and says more about parts that a take keys but never moves. See [Still parts sit in a different pose than on the model](#still-parts-sit-in-a-different-pose-than-on-the-model) and [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). Every step on this page applies to all four versions. The older companions show shorter messages.
 
 :::
 
@@ -30,13 +30,13 @@ Ask your preview contact for `BellsAndWhistles-0.4.0-preview.1-Developer-Kit.zip
 
 | Task | File |
 | --- | --- |
-| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz`, or the preview.4 or preview.5 tarball if you were sent one |
+| Configure and preview your locomotive in the ADK | `com.alex6511.bells-and-whistles.valve-gear-0.4.0-preview.3.tgz`, or the preview.4, preview.5 or preview.6 tarball if you were sent one |
 | Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.2.zip` |
 | Try variable gear in Railroader with an equipped locomotive | `BellsAndWhistles-0.4.0-preview.1.zip` |
 
 For a ready-built conventional and articulated locomotive, extract `ValveGear-Practice-Locomotives-1.0.1.zip` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Allow Unsafe DLL Mods**, restart Railroader and enable the packs. The native manifest shows **0.4.0**. See the runtime's `Build.json` for the **preview.1** revision. Install the companion tarball only in Unity.
 
-**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3, preview.4 or preview.5** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
+**Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3, preview.4, preview.5 or preview.6** companion, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
 
 **Check existing packs before baking.** Open your pack's `Info.json` and look in `dependencies.required`. If it already requires `alex6511/bells-and-whistles`, the companion stops at **Review and apply to pack**. Keep the dependency when another feature or Relay import needs it. Use the included practice pack to try the workflow. Automatic export in this preview supports packs that can load with B&W absent.
 
@@ -100,6 +100,24 @@ The production animation driver and exported startup script checks above were no
 | The tester’s locomotive definition, authoring and Blender starter checks | Repeated with the same results as preview.4. |
 
 The window itself was not opened on screen in these tests. The test read the problem list and the **Copy report** text from the window’s data. The position limit was tested with scaled parents built in Unity, not with an FBX exported in centimetres. No author’s own takes were available. The production animation driver and exported startup script checks were not repeated; the runtime in the kit is unchanged.
+
+**Companion preview.6, December 9, 2026.** Automated batch tests ran the preview.6 companion on a practice locomotive exported from Blender **2.91**: several small armatures, root-level empties, plain mesh parts with their own origins, two other wheelsets and one control animation.
+
+| Check | Result |
+| --- | --- |
+| Takes exported from the whole locomotive with **Simplify 0** | Each take keyed 21 parts and moved 6. Nothing moved on the model. The companion reported each still part that another animation also keys, and said how to keep it out. |
+| The same takes after four origins were moved in Blender | On the model, the four parts sat 400 to 2,000 mm from their places, upright and at full size. The companion named all four with their distances and pointed at the origins. |
+| The same takes after the parent empty was moved | The parent sat 500 mm off. Reported as one still part. |
+| Takes exported with **Apply Scalings: All Local** against a model with **FBX Units Scale** | The still parts were 100 times larger. Reported with **Apply Scalings** as the setting to compare. |
+| Takes imported with **Bake Axis Conversion** on against a model with it off | The still parts were turned 90°. Reported with the axis settings to compare. |
+| Takes exported with **Apply Transform** on, with −Z Forward and Y Up, or with **FBX All**, against the same model | Nothing moved on the model, and the new check stayed silent. |
+| Takes exported with **Selected Objects** without the parent empty | The message names the missing parent. |
+| The repair route above | Passed with no problem reported. |
+| One FBX alone, 40 combinations of **Apply Transform**, **Apply Scalings**, axes, scene unit and **Bake Axis Conversion** | In every one, the first frame of the take matched the model in the same file. |
+| Position limit below a turned parent with a different scale on each axis, and below a parent whose scale the takes key | A 0.3 mm gap on the model passed and a 1 mm gap failed. |
+| Earlier clip, authoring and Blender starter checks | Repeated with the same results as preview.5. |
+
+These tests used one practice rig and Blender 2.91, not Blender 4.5. No author's own files were available. The window was not opened on screen. The production animation driver and exported startup script checks were not repeated; the runtime in the kit is unchanged.
 
 **Earlier authoring evidence (November 2026).** The following results used the preview.2 companion and the earlier ADK.
 
@@ -215,11 +233,32 @@ If that shaft needs a control, one Blender option for aligned local axes is a **
 
 For a rig with several armatures or separately animated objects, a simple route is **one animation FBX per setting**. In each export copy, use the baked actions for that setting across all its animated objects. Export the same section root, parent chain and output names using the same FBX axis and unit settings as the ordinary model. Set the scene range to the single revolution. In **File → Export → FBX → Animation**, enable animation and turn off **NLA Strips** and **All Actions** so the scene exports as one take. For an animation-only export, include the wheels, rods and gear for this section and their required parent hierarchy. Keep the same names and parent paths as the ordinary clip. In this copy, **Sampling Rate 1** and **Simplify 0** retain the held gear position as well as the wheel motion.
 
-If the cab, brakes or opposite engine share the same armature, **Selected Objects** includes that entire armature. With **Simplify 0**, the FBX can contain keys for every exported bone, including stationary cab controls. Exclude unrelated branches in the animation-only copy, then check the three clips in the ADK. Keep the original model intact. [Blender 4.5 FBX exporter](https://github.com/blender/blender/blob/v4.5.0/scripts/addons_core/io_scene_fbx/fbx_utils.py#L1175-L1204)
+#### Keep still parts out of the takes
+
+With **Simplify 0**, Blender's FBX export writes keys for **every exported object and every exported bone**. This includes parts you never animated, such as the boiler, the cab, a truck or a valve. With **Key All Bones** on, which is Blender's default, it also writes keys for every bone of an exported armature at any Simplify value. [Blender 4.5 FBX exporter](https://github.com/blender/blender/blob/v4.5.0/scripts/addons_core/io_scene_fbx/fbx_utils.py#L1175-L1204)
+
+So a take exported from the whole locomotive keys parts that it never moves. Two things can then go wrong:
+
+- Another animation of your locomotive moves one of those parts, for example a truck's wheels or a cab control. The companion reports [Another animation moves the same part](#another-animation-moves-the-same-part).
+- The take holds a still part in a different place than the model has it, for example after an origin was moved in Blender. The companion reports [Still parts sit in a different pose than on the model](#still-parts-sit-in-a-different-pose-than-on-the-model).
+
+This route avoids both. It passed in our test on a practice rig with several small armatures, root-level empties and plain mesh parts:
+
+1. In Blender, select only the parts the valve gear moves: the armatures and the animated empties or objects.
+2. Also select each parent that carries them, up to the top of the model, for example the main empty. The paths in the take then match the model.
+3. Do not select the boiler, cab, trucks or any other part that the valve gear does not move.
+4. Export each take with **Selected Objects** on and **Simplify 0**. Keep the other FBX settings the same as for the model.
+5. Export your other animations the same way: **Selected Objects** on, and only the parts that animation moves and their parents selected. Leave out armatures that the animation does not move.
+
+A selected parent that stays still is harmless. The take holds it where the model has it.
+
+If the cab, brakes or opposite engine share the same armature, **Selected Objects** includes that entire armature and every bone in it. Move such bones to their own armature in the animation-only copy, or exclude that branch. Then check the three clips in the ADK. Keep the original model intact.
 
 If your rig stores each complete setting in a single armature action, you can instead export one FBX with three named NLA strips. Use Railroader’s multi-clip settings and keep each strip to the same revolution. [Railroader’s Blender and FBX workflow](https://docs.railroadergame.com/modding/blender-workflow/)
 
-On import, check that each take plays on the **original prefab** as a Generic looping clip. Watch both sides and check the clip’s animated properties. FBX export can add keys to uninvolved bones. Resolve overlaps with cab or brake tracks in the export setup before mapping the clips. For an articulated locomotive, repeat the process for each independently driven section.
+On import, check that each take plays on the **original prefab** as a Generic looping clip. Watch both sides and check the clip’s animated properties. FBX export can add keys to uninvolved objects and bones.
+
+**A take exported with Selected Objects holds only part of the locomotive.** Its own FBX shows only those parts, which is expected. To judge a take on the whole locomotive, use **Validate and preview** in the companion. In our test with Blender 2.91, the first frame of a take always matched the model in the same FBX, whatever the axis, **Apply Transform** and **Apply Scalings** settings were. Still parts sat in wrong places only when a take played on a model from a different export. Resolve overlaps with cab or brake tracks in the export setup before mapping the clips. For an articulated locomotive, repeat the process for each independently driven section.
 
 ### Keep control animations separate
 
@@ -269,7 +308,7 @@ With B&W unavailable the rear should play `Back-Drivers` and the front should pl
 
 ## 3. Configure the ADK companion
 
-These steps use the **editor companion** from the developer kit: preview.3, preview.4 or preview.5.
+These steps use the **editor companion** from the developer kit: preview.3, preview.4, preview.5 or preview.6.
 
 ### If the companion stops on an empty setting
 
@@ -281,7 +320,7 @@ Cannot access child value on Newtonsoft.Json.Linq.JValue
 
 It happens when the locomotive’s definition holds an empty value (`null`) where the companion expects a group of settings. A component with `"parent": null` is one example. Your recordings and your pack are not at fault.
 
-1. Ask your preview contact for the **0.4.0-preview.5** companion tarball. Preview.4 has the same fix.
+1. Ask your preview contact for the **0.4.0-preview.6** companion tarball. Preview.4 and preview.5 have the same fix.
 2. In Unity, open the Package Manager, choose **+ → Install package from tarball** and select it. It replaces the companion you have.
 3. Reopen the valve gear window and click **Refresh packs**.
 
@@ -334,7 +373,7 @@ At intermediate reverser settings, blending the three clips can pull a rod end a
 
 **Validate and preview** and **Review and apply to pack** check your three takes first. If a check fails, the companion changes nothing and lists what to fix.
 
-This section uses the words of the **0.4.0-preview.5** companion. Preview.3 and preview.4 run the same checks and show shorter messages. One check differs: see [the position limit](#the-take-does-not-return-to-its-starting-pose).
+This section uses the words of the **0.4.0-preview.6** companion. Preview.5 shows the same messages except where a heading below says otherwise. Preview.3 and preview.4 show shorter messages. Two checks differ between versions: see [the position limit](#the-take-does-not-return-to-its-starting-pose) and [still parts](#still-parts-sit-in-a-different-pose-than-on-the-model).
 
 ### Read the list
 
@@ -377,7 +416,7 @@ Fix: in Blender, bake and export a range whose last frame shows the same pose as
 
 Fix: in Blender, look at each part listed. Check its constraint or driver on the first and the last frame. Then bake it again with **Bake Action** and **Visual Keying** over the same frames as the other parts, so it has a matching end pose.
 
-**The position limit.** Preview.5 measures the position gap on the model. Preview.3 and preview.4 compared the part's own position values with 0.0005, whatever the scale of its parent. Below a parent scaled by 100, that allowed a gap of 50 mm. Below a parent scaled by 0.01, it allowed only 0.005 mm. A model exported from Blender without **FBX Units Scale** can have such a parent. If your parts sit below an unscaled parent, the result is the same in all three versions.
+**The position limit.** Preview.5 measures the position gap on the model. Preview.3 and preview.4 compared the part's own position values with 0.0005, whatever the scale of its parent. Below a parent scaled by 100, that allowed a gap of 50 mm. Below a parent scaled by 0.01, it allowed only 0.005 mm. A model exported from Blender without **FBX Units Scale** can have such a parent. If your parts sit below an unscaled parent, the result is the same in all versions. Preview.6 also follows each parent's rotation, so the limit is right below a parent with a different scale on each axis. Where a take keys the scale or rotation of a parent, preview.6 uses the take's value at its first frame. A value just over a limit no longer prints as the limit itself.
 
 ### The takes do not key the same parts
 
@@ -405,6 +444,8 @@ This take lacks 4 curves on 1 part that the ordinary driver clip "RearOrdinary" 
 
 Fix: in Blender, select those parts too in **Bake Action**, then export with **Simplify 0**. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
 
+Preview.6 does not ask for a part that the ordinary driver clip only holds still where the model has it. An ordinary driver clip exported from the whole locomotive keys every part, and a take does not need the still ones. Preview.5 and earlier list them here.
+
 ### Loop Time is off
 
 The clip does not have **Loop Time** enabled.
@@ -429,13 +470,57 @@ The animation "CabLever" of this locomotive and this take both move 2 parts. Two
 
 Fix: decide which animation owns each part listed. Either leave the part out of the bake and export of all three takes, or remove it from the other animation. Cab controls, brakes and other wheelsets keep their own animations. See [Keep control animations separate](#keep-control-animations-separate).
 
+**Parts you never animated.** Preview.6 marks a part that one side keys but never moves:
+
+```text
+The animation "PilotWheels" of this locomotive and this take both key 1 part. Two animations cannot move the same part. The three takes never move it. Blender's FBX export keys every exported object when Simplify is 0, and every bone of an exported armature while Key All Bones is on. So a file exported from the whole locomotive keys parts it never moves.
+  - MainEmpty/PilotTruck: rotation. Still in all three takes.
+```
+
+**Still in all three takes** means your takes hold keys for the part but never move it. The takes came from an export that included the part.
+
+Fix: keep the still parts out of the takes. In Blender, select only the parts the valve gear moves and the parents that carry them. Then export each take with **Selected Objects** on and **Simplify 0**.
+
+**Still in "PilotWheels"** means the other animation holds keys for the part but never moves it. This is common for bones: Blender keys every bone of an exported armature.
+
+Fix: in Blender, export that animation with **Selected Objects** on and only its own parts selected. Leave out armatures it does not move.
+
+See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). Preview.5 lists the same parts without these notes.
+
+### Still parts sit in a different pose than on the model
+
+Preview.6 adds this check. It looks at parts that the takes key but never move. If the takes hold such a part in a different place, rotation or size than the model has it, the part would jump when the valve gear plays. The limits are 0.5 mm, 0.2° and a scale difference of 0.0005.
+
+```text
+The three takes hold 4 still parts in a different pose than the model has them. The takes key these parts but never move them, so they would jump when the valve gear plays. The largest gap is at MainEmpty/Frame: held 2000 mm from its place on the model (limit 0.5 mm). Only the place differs. Size and rotation match. That points at an origin or a parent that changed in Blender after the model was exported. Blender's FBX export keys every exported object when Simplify is 0, and every bone of an exported armature while Key All Bones is on. So a file exported from the whole locomotive keys parts it never moves.
+  - MainEmpty/Frame: held 2000 mm from its place on the model (limit 0.5 mm)
+  - MainEmpty/Boiler: held 1616 mm from its place on the model (limit 0.5 mm)
+  - MainEmpty/Cab: held 900 mm from its place on the model (limit 0.5 mm)
+  - MainEmpty/PilotTruck: held 400 mm from its place on the model (limit 0.5 mm)
+```
+
+Each distance is measured on the whole model, so a part that only follows a moved parent is not listed. Below a parent that the takes move, the line says **from its place on its parent**.
+
+The message is reported once for the engine section, not once for each take. Where the kind of difference shows a likely cause, the message names it:
+
+| The message says | Likely cause | Fix |
+| --- | --- | --- |
+| Only the place differs | An origin or a parent changed in Blender after the model was exported. | In Blender, compare the origin and the parent of each part listed with the file the model was exported from. Then either export the model and the takes again from one file, or [keep the still parts out of the takes](#keep-still-parts-out-of-the-takes). |
+| The parts are turned by a quarter turn or a half turn | The axis settings differ between the model and the takes. | In Unity, select the FBX of each take and the FBX of the model. On the **Model** tab, set **Bake Axis Conversion** the same on all of them. In Blender, export the takes with the same **Forward**, **Up** and **Apply Transform** settings as the model. |
+| The parts are 100 times larger, or 100 times smaller | **Apply Scalings** differs between the model and the takes. | In Blender, export the takes with the same **Apply Scalings** setting as the model. This guide uses **FBX Units Scale** for both. |
+| No cause named | The difference fits none of these patterns. | Export the model and the takes from one Blender file with the same FBX export settings, and import them in Unity with the same settings. Or [keep the still parts out of the takes](#keep-still-parts-out-of-the-takes). |
+
+The companion does not check a part that a take moves, a part held in a different pose in each take, or a part that the ordinary driver clip holds in the same pose as the takes.
+
+Preview.5 and earlier do not run this check. With those versions, the parts would sit in the wrong place in the preview without a message.
+
 ### The take holds more than part movement
 
 A take may only key the position, rotation and scale of parts that the model has. The companion reports four cases.
 
 | The message says | Fix |
 | --- | --- |
-| The take animates parts that the model does not have below the section's AnimationMap | In Blender, export each take with the same parent chain and the same object and bone names as the model. In Unity, enable **Preserve Hierarchy** on the FBX. Parts of another engine section belong in that section's own takes. |
+| The take animates parts that the model does not have below the section's AnimationMap | In Blender, export each take with the same parent chain and the same object and bone names as the model. In Unity, enable **Preserve Hierarchy** on the FBX. Parts of another engine section belong in that section's own takes. If the model has most of those parts below one parent, preview.6 names that parent: the take was probably exported with **Selected Objects** and without it. Select that parent together with the parts and export again. |
 | The take holds curves that do not move a part | Remove those tracks from the take, for example shape keys, visibility or material tracks. Then export it again. |
 | The take holds tracks that swap objects | Remove those tracks from the take and export it again. |
 | The take holds animation events | In Unity, select the FBX and open the **Animation** tab. Select the clip, open **Events**, delete each event and click **Apply**. |
