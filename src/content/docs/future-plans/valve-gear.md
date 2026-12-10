@@ -628,7 +628,7 @@ A JSON value of the wrong kind names the file, the field and the required kind: 
 
 Numeric fields follow the game's JSON reader. An index written as `0.0`, `1.0` or `1e2` gives a problem saying that the game requires a whole number without a decimal point; write `0`, `1` or `100`. Quoted integers such as `"1"` and a quoted phase such as `"0.25"` are accepted as the game reads them. JSON numbers use a decimal point regardless of the Windows regional format. Use a decimal point inside quotes too; the game can read a comma as a thousands separator. An absent index or phase uses zero; an explicit `null` is refused. Write plain decimal numbers: the game's reader wraps unsigned hexadecimal and octal literals above the integer range to negative numbers, but the companion does not follow that behaviour.
 
-A `phaseOffset` that becomes non-finite, including `NaN`, `Infinity` or a number too large for a phase such as `1e39`, stops **Validate and preview** and **Review and apply to pack**. The problem names `Definitions.json`, the locomotive and the section, shows the value as written, and says **This is not a finite number.** No preview starts and no file is changed. **Fix: Set phaseOffset in Definitions.json to a finite number between 0 and 1, such as 0 or 0.25.** Review checks unselected engine sections too, because their values would remain in the written definition.
+A `phaseOffset` that becomes non-finite, including `NaN`, `Infinity` or a number too large for a phase such as `1e39`, stops **Validate and preview** and **Review and apply to pack**. The problem names `Definitions.json`, the locomotive and the section, shows the value, and says **This is not a finite number.** No preview starts and no file is changed. **Fix: Set phaseOffset in Definitions.json to a finite number between 0 and 1, such as 0 or 0.25.** Review checks unselected engine sections too, because their values would remain in the written definition. When a file uses CR-only line endings, the report may show the parsed number (`1E+39`) instead of its original spelling (`1e39`).
 
 If a profile holds no sections, **Restore profile** names the profile and says **No authoring assignments were restored. Save the profile again from the current assignments.** Your assignments stay as they were. A profile with an invalid field also leaves the current assignments in place. A shortened `names` or `clips` list restores the supplied entries and leaves the missing entries empty; check the take assignments before previewing or reviewing.
 
@@ -638,7 +638,21 @@ If **Apply** fails, the companion compares every attempted write with its origin
 
 ## 5. Review the proposed exported configuration
 
-**Read-only example.** If you used **Apply**, you can skip this section. The companion writes the entries for you and keeps the ordinary driver assignment. The example shows what an articulated locomotive’s two engine sections look like inside `definition.components`. These fields are planned for 0.4.0 and may change.
+Preview.7 checks valve gear declarations when opening a pack, reviewing assignments and applying them. A rejected declaration names `Definitions.json`, the locomotive and its component. The same declaration rules apply in the game.
+
+| The message says | What to check |
+| --- | --- |
+| `schemaVersion must be the integer 1.` | Write the JSON integer `1`, without quotes or a decimal point. `1.0` is not a schema version. |
+| `Set engineSetIdentifier to the exact engine-set identifier, or an empty string for the main body.` | Use `""` for the main engine, or the exact engine-set identifier. Leading or trailing spaces are reported rather than trimmed. Correct the engine-set identifier and the matching declaration together. |
+| `forward, neutral and reverse must each name an AnimationMap clip.` | Supply all three values as non-empty text in quotes. Use each clip's AnimationMap name. |
+| `forward, neutral and reverse must name three distinct AnimationMap clips.` | Give each take its own AnimationMap name. |
+| `Duplicate valve gear declarations for the same engine section: …` | Keep one valve gear component per engine section; the message lists the component names. |
+
+Fix: Correct the named valve gear entries and engine-set identifiers in Definitions.json, keeping one entry per engine section, then choose Refresh packs and review again.
+
+Parameter names are case-sensitive. For example, `Component "gear": key "Forward" is not read. Use "forward".` points out a misspelt key in a rejected declaration. An extra `Forward` key does not replace a valid `forward` key. Opening a pack does not silently rename identifiers or parameter keys.
+
+**Read-only example.** If you used **Apply**, you can skip this example. The companion writes the entries for you and keeps the ordinary driver assignment. The example shows what an articulated locomotive’s two engine sections look like inside `definition.components`. These fields are planned for 0.4.0 and may change.
 
 ```json
 {
