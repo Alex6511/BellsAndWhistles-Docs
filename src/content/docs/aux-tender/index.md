@@ -10,7 +10,7 @@ The feature is a Relay script that Bells and Whistles provides, `alex6511/AuxTen
 
 With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car ID to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
 
-Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies also disable the pump and report the car as not equipped in snapshots.
+Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies are an error: Bells and Whistles logs a warning once per definition in the mod's log naming the duplicate components, `BWAuxTender.snapshot` fails with `unavailable` and the duplicate-declaration message, controls stay hidden, and the pump does not run.
 
 After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
 
