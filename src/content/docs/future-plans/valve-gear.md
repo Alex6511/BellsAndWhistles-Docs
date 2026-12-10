@@ -9,7 +9,7 @@ This is an **author-review proposal for Bells and Whistles 0.4.0**. All future p
 
 The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.1 combined kit**, which includes the same editor companion, starter 1.0.2 and practice locomotives 1.0.1. Use the runtime packaged with your kit.
 
-**Development editor companion 0.4.0-preview.7 replaces preview.3 to preview.6 when supplied.** It recommends **Simplify 0.1** from the whole locomotive when every part held by the reverser is a bone and **Key All Bones** remains on. Use **Selected Objects** with **Simplify 0** when 0.1 would drop a needed held object. See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). After **Apply**, the window lists the runtime requirements and links to [If the locomotive stays on ordinary gear](#if-the-locomotive-stays-on-ordinary-gear).
+**Development editor companion 0.4.0-preview.7 replaces preview.3 to preview.6 when supplied.** It recommends **Simplify 0.1** from the whole locomotive when every part held by the reverser is a bone, **Key All Bones** remains on, and no separate animation moves bones of an exported armature. Use **Selected Objects** with **Simplify 0** when 0.1 would drop a needed held object or when you must exclude another animation's armature. See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). After **Apply**, the window lists the runtime requirements and links to [If the locomotive stays on ordinary gear](#if-the-locomotive-stays-on-ordinary-gear).
 
 **Earlier companions.** Preview.4 fixed one error in the Unity companion. See [If the companion stops on an empty setting](#if-the-companion-stops-on-an-empty-setting). Preview.5 keeps that fix and explains each clip check: what is wrong, where, and how to fix it. See [Fix a check the companion reports](#fix-a-check-the-companion-reports). Preview.6 keeps both. It adds one check and says more about parts that a take keys but never moves. See [Still parts sit in a different pose than on the model](#still-parts-sit-in-a-different-pose-than-on-the-model). The general bake and setup steps still apply, but older companions can reject constant channels omitted by Simplify 0.1 and show different guidance.
 
@@ -36,7 +36,7 @@ Ask your preview contact for `BellsAndWhistles-0.4.0-preview.1-Developer-Kit.zip
 | Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.2.zip` |
 | Try variable gear in Railroader with an equipped locomotive | `BellsAndWhistles-0.4.0-preview.1.zip` |
 
-For a ready-built conventional and articulated locomotive, extract `ValveGear-Practice-Locomotives-1.0.1.zip` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Allow Unsafe DLL Mods**, restart Railroader and enable the packs. The native manifest shows **0.4.0**. See the runtime's `Build.json` for the **preview.1** revision. Install the companion tarball only in Unity.
+For a ready-built conventional and articulated locomotive, extract `ValveGear-Practice-Locomotives-1.0.1.zip` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Preferences → Allow Unsafe DLL Mods**, restart Railroader and enable the packs. The native manifest shows **0.4.0**. See the runtime's `Build.json` for the **preview.1** revision. Install the companion tarball only in Unity.
 
 **Already exported with preview.2 or earlier?** Railroader 0.6.3 removed the startup lookup used by older exports. Install the **preview.3** companion or a later one, up to **preview.7**, reopen the editable locomotive pack, and restore or reselect its clips. Run **Validate and preview → Review and apply to pack → Apply**, build the pack again, and distribute that new build. Apply writes the current lookup and updates the minimum game dependency to `rr/game >=0.6.3` or preserves a compatible stricter requirement. If Apply flags a conflicting game pin, review it before changing support for your pack. The recordings can be reused.
 
@@ -125,8 +125,8 @@ These tests used one practice rig and Blender 2.91, not Blender 4.5. No author's
 
 | Check | Result |
 | --- | --- |
-| Clip guidance | **34 cases passed**, up from 29 in preview.6. The additions include unchanged size, size changed only on X, Y or Z, and uniform size change. |
-| Whole-model exports | **15 cases and 40 single-FBX comparisons passed** for Blender 4.5.16, including the Simplify 0.1 route with unrelated animations excluded. The retained Blender 2.91 set repeated its **13 cases and 40 comparisons**. |
+| Clip guidance | **41 cases passed**, up from 29 in preview.6. The additions cover size on each axis, relative scale below a moving parent, and an ordinary driver that holds a channel at or away from the model pose. |
+| Whole-model exports | **15 cases and 40 single-FBX comparisons passed** for Blender 4.5.16, including the Simplify 0.1 route with valve-gear bones excluded from the other animations. The retained Blender 2.91 set repeated its **13 cases and 40 comparisons**. |
 | Simplify and compression | **9 cases**, sampled at **241 points per cycle** in Unity, checked retained motion, omitted parts, conflicts, complete rotation channels and loop closure. See the measured results under [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). |
 | Conventional and articulated authoring | **612 and 1,224 section poses passed**. Successful Apply also checked the new runtime requirements shown by the window. |
 | Delivered starter and loose FBXs | **366 poses passed in each suite**; each built bundle retained the ordinary, reverse, neutral and forward clips. |
@@ -256,33 +256,36 @@ So a take exported from the whole locomotive at **Simplify 0** keys parts that i
 - Another animation of your locomotive moves one of those parts, for example a truck's wheels or a cab control. The companion reports [Another animation moves the same part](#another-animation-moves-the-same-part).
 - The take holds a still part in a different place than the model has it, for example after an origin was moved in Blender. The companion reports [Still parts sit in a different pose than on the model](#still-parts-sit-in-a-different-pose-than-on-the-model).
 
-There are two routes that keep still parts out. Start with Route 1 **only if every part the reverser holds still is a bone**. A plain object that must stay in a particular pose, even during just one take, needs Route 2.
+There are two routes that keep still parts out. Start with Route 1 **only if every part the reverser holds still is a bone and no separate animation moves bones of an exported armature**. A plain object that must stay in a particular pose, even during just one take, needs Route 2. Another animation's armature must also be excluded with Route 2.
 
 **Route 1: the whole locomotive with Simplify 0.1.** This is the value that [Railroader’s Blender and FBX workflow](https://docs.railroadergame.com/modding/blender-workflow/) uses.
 
-1. Export each take from the whole locomotive with **Simplify 0.1**. Leave **Key All Bones** on.
+1. Check the two conditions above, then export each take from the whole locomotive with **Simplify 0.1**. Leave **Key All Bones** on.
 2. Export your other animations, such as truck wheels or a valve, with **Simplify 0.1** and **Key All Bones** off. If one must hold a part still, use **Selected Objects** with **Simplify 0**, including only its own parts and their parents.
 3. In Unity, set **Animation Compression** to **Off** on every FBX.
 
-Above 0, Blender leaves out constant object channels; **Key All Bones** keeps the bones. Plain boiler, cab and truck objects can therefore drop out of the takes. The exporter keeps the first and last sample of each retained channel, but that does not prove that the authored endpoints match. Run **Validate and preview** and watch the full turn at all three settings.
+Above 0, Blender leaves out constant object channels; **Key All Bones** keeps the bones. This works per channel: a plain object can keep its changing rotation while losing the constant position that the reverser holds away from the model's pose. Plain boiler, cab and truck objects can drop out altogether. The exporter keeps the first and last sample of each retained channel, but that does not prove that the authored endpoints match. Run **Validate and preview** and watch the full turn at all three settings.
 
 On our practice rig, Blender **4.5.16** exported keys for **7, 6 and 7 of 21 parts** in reverse, neutral and forward at Simplify 0.1. Blender readback at 61 samples differed from Simplify 0 by at most **0.001 mm**, with **0.000°** measured rotation difference. Unity **6000.3.28f1**, with compression off, checked **241 samples per cycle**: retained motion differed by at most **0.0003 mm** and **0.000°**. The loops closed within **0.5 mm and 0.2°**. These figures describe retained motion; they do not include the deliberately omitted held parts below.
 
 Do not use **Simplify 1.0**, Blender's default. Our Blender 4.5.16 readback at 61 samples found a 1.6434 mm crosshead error, a 0.2341° link error and a 4.2989 mm error in a separate control animation against Simplify 0. These errors occur **within the turn**. The loops still closed, so the companion's loop check alone cannot detect them.
 
-Route 1 drops a part in two cases. Check your rig for them:
+Route 1 drops a plain object in these two cases. Check your rig for them:
 
 | Your rig has | What Simplify 0.1 does | What you see |
 | --- | --- | --- |
 | An **object that is not a bone** and that the reverser holds in place: still during the turn, in a different place for each reverser setting. A reach rod or a lift arm built as an empty is an example. | It leaves the object out of all three takes. | **No message.** The object stays where the model has it at every reverser setting. |
-| The same kind of part as a **bone**, with **Key All Bones** on | It keeps the bone in every take. | Correct. With **Key All Bones** off, the bone is left out like the object above. |
 | An object that moves in forward and reverse and stands still in neutral | It leaves the object out of the neutral take only. | The companion reports [The takes do not key the same parts](#the-takes-do-not-key-the-same-parts). |
+
+A **bone** held in the same way is retained while **Key All Bones** is on. Turning that option off on the valve-gear takes can silently drop the held bone, just as with the first object case.
 
 Unity confirmed the silent loss: the held plain object was **120 mm** from its intended position in reverse and forward. With **Key All Bones off**, the held bone also lost **20°**. No message named either omitted part. A passing check cannot recover motion that was never exported.
 
-**Key All Bones** has two sides. It keeps the bones that the reverser holds, which the takes need. It also keys every bone of every exported armature. Other animations can then conflict with the takes even when they never move those bones. Turning it off is suitable only when that animation does not need those held poses; otherwise export only its own parts with Simplify 0.
+**Key All Bones** has two sides. It keeps the bones that the reverser holds, which the takes need. It also keys every bone of every exported armature. Other animations can then conflict with the takes even when they never move the valve-gear bones. Turning **Key All Bones off on another animation** is suitable only when that other animation does not need held poses; otherwise export only its own parts with **Selected Objects** and **Simplify 0**. Keep **Key All Bones on for the valve-gear takes** in Route 1.
 
-**Route 2: Selected Objects with Simplify 0.** Use it when one of the two cases applies. It keys everything you select, so nothing is dropped.
+The reverse conflict also occurs: whole-locomotive takes key a separate armature that another animation moves. A Blender **4.5.16** fixture with a separate cab-control armature keyed both cab bones in every take at Simplify 0.1 with Key All Bones on. Unity **6000.3.28f1** reported a cab-control conflict on each of the three takes. Exporting only the valve-gear parts and their parents with **Selected Objects and Simplify 0** excluded the cab armature and passed the check.
+
+**Route 2: Selected Objects with Simplify 0.** Use it for either plain-object case above or when another animation moves bones in an armature that Route 1 would include. It keys everything you select, so nothing is dropped.
 
 1. In Blender, select only the parts the valve gear moves or holds: the armatures and the animated empties or objects.
 2. Also select each parent that carries them, up to the top of the model, for example the main empty. The paths in the take then match the model.
@@ -447,7 +450,7 @@ This take does not return to its starting pose. 3 of 3 moving parts end in a dif
 
 The take probably lacks its closing frame. A 60-frame revolution needs frames 0 to 60. Frame 60 shows the same pose as frame 0. A bake or export of frames 0 to 59 stops one frame short, so the wheels end 6° before a full turn.
 
-Fix: in Blender, bake and export a range whose last frame shows the same pose as the first, for example 0 to 60 for a 60-frame revolution. Use that range in **Bake Action** and as the scene range of the FBX export, with **Sampling Rate 1** and **Simplify 0**. See [Bake one wheel revolution at each reverser setting](#bake-one-wheel-revolution-at-each-reverser-setting) for the matching end pose.
+Fix: in Blender, bake and export a range whose last frame shows the same pose as the first, for example 0 to 60 for a 60-frame revolution. Use that range in **Bake Action** and as the scene range of the FBX export, with **Sampling Rate 1**, **Selected Objects** and **Simplify 0**, including their parents. See [Bake one wheel revolution at each reverser setting](#bake-one-wheel-revolution-at-each-reverser-setting) for the matching end pose.
 
 **Only a few parts differ.** The message names them:
 
@@ -473,7 +476,7 @@ Each line says which takes key the part and which do not. A rotation has four cu
 
 This often happens to a part that stays still at one reverser setting. The bake or the export leaves it out of that take.
 
-Fix: in Blender, bake the same parts in all three takes, including parts that stay still at that setting. Select the same bones and objects for every **Bake Action** and export every take with **Simplify 0**. A **Simplify** above 0 drops an object from a take in which it stands still. To keep other still parts out at **Simplify 0**, use [Route 2](#keep-still-parts-out-of-the-takes). In Unity, set **Animation Compression** to **Off** on all three FBX files. Leave a part that should not follow the valve gear out of all three takes.
+Fix: in Blender, bake the same parts in all three takes, including parts that stay still at this setting. Select the same bones and objects for every **Bake Action** and export every take with **Selected Objects** and **Simplify 0**, including their parents. A **Simplify** above 0 drops an object from a take in which it stands still. In Unity, set **Animation Compression** to **Off** on all three FBX files. Leave a part that should not follow the valve gear out of all three takes. See [Route 2](#keep-still-parts-out-of-the-takes).
 
 ### The take lacks parts of the ordinary driver clip
 
@@ -484,7 +487,7 @@ This take lacks 4 curves on 1 part that the ordinary driver clip "RearOrdinary" 
   - Mechanism/RearAxle: rotation. Keyed in the ordinary driver clip. Not keyed in Neutral.
 ```
 
-Fix: in Blender, select those parts too in **Bake Action**, then export with **Simplify 0**. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
+Fix: in Blender, select those parts too in **Bake Action**, then export with **Selected Objects** and **Simplify 0**, including their parents. See [Bake drivers and valve gear together](#bake-drivers-and-valve-gear-together).
 
 Preview.6 does not ask for a part that the ordinary driver clip only holds still where the model has it. An ordinary driver clip exported from the whole locomotive keys every part, and a take does not need the still ones. Preview.5 and earlier list them here. Preview.7 applies the same rule to the position, the rotation and the scale of a part separately. A take exported with **Simplify 0.1** leaves out, for example, the position of a part that only turns.
 
@@ -521,7 +524,7 @@ The animation "PilotWheels" of this locomotive and this take both key 1 part. Tw
 
 **Still in all three takes** means your takes hold keys for the part but never move it. The takes came from an export that included the part.
 
-Fix: if every part the reverser holds still is a bone, export each take from the whole locomotive with **Simplify 0.1** and **Key All Bones** on. This removes constant object channels but keeps the bones. Do not use **Simplify 1.0**. If a plain object is held in a different pose by each take, or stands still in only one take, use **Selected Objects** with **Simplify 0** instead. Select all parts the valve gear moves or holds, together with the parents that carry them. Keep **Animation Compression Off** in Unity.
+Fix: if every part the reverser holds still is a bone and no separate animation moves bones of an exported armature, export each take from the whole locomotive with **Simplify 0.1** and **Key All Bones** on. This removes constant object channels but keeps the bones. Do not use **Simplify 1.0**. If a plain object is held in a different pose by each take, stands still in only one take, or another animation moves bones of an exported armature, use **Selected Objects** with **Simplify 0** instead. Select all parts the valve gear moves or holds, together with the parents that carry them. Leave out armatures used only by other animations. Keep **Animation Compression Off** in Unity.
 
 **Still in "PilotWheels"** means the other animation holds keys for the part but never moves it. This is common for bones: Blender keys every bone of an exported armature.
 
@@ -541,7 +544,7 @@ The three takes hold 4 still parts in a different pose than the model has them. 
   - MainEmpty/PilotTruck: held 400 mm from its place on the model (limit 0.5 mm)
 ```
 
-A size is compared on each axis. A part held at another size along one axis only is listed as, for example, `1, 2 and 1 times its size on the model along X, Y and Z`. Preview.6 compared the X axis only.
+A size is compared on each axis using the ratio of the held size to the model's size. A part held at another size along one axis only is listed as, for example, `1, 2 and 1 times its size on the model along X, Y and Z`. Below a moving parent, the same scale rule applies and the text says `on its parent`. Preview.6 compared the X axis only.
 
 Each distance is measured on the whole model, so a part that only follows a moved parent is not listed. Below a parent that the takes move, the line says **from its place on its parent**.
 
@@ -577,7 +580,7 @@ A take may only key the position, rotation and scale of parts that the model has
 | One clip is assigned to two settings | Assign a different take to each setting. Each take is baked with the reverser held at that setting. |
 | The clip is not saved in the project, is a Legacy or Humanoid clip, or is 0 frames long | Choose a clip imported from your FBX with **Rig** set to **Generic**. The take must cover one full wheel revolution, for example frames 0 to 60. |
 | The clip has no animation curves | In Blender, bake the moving parts with **Bake Action** and export the FBX with animation enabled. In Unity, enable **Import Animation** on the FBX's **Animation** tab. |
-| The rotation of a part lacks one or more of its four curves | In Blender, bake the **Rotation** channel of each part listed again and export with **Simplify 0**. In Unity, set **Animation Compression** to **Off**. |
+| The rotation of a part lacks one or more of its four curves | In Blender, bake the **Rotation** channel of each part listed again and export with **Selected Objects** and **Simplify 0**, including their parents. In Unity, set **Animation Compression** to **Off**. |
 | Unity cannot read some curves | In Unity, right-click the FBX and choose **Reimport**. If the message stays, bake and export the take again. |
 
 ### Animation map names
@@ -658,17 +661,18 @@ The preview in the companion window shows your takes. It does not show that the 
 After a successful **Apply**, the preview.7 companion lists what the game needs:
 
 1. Build the pack again in **Railroader → Asset Packs** and install that build. A build from before **Apply** has no valve gear in it.
-2. The game has the **Bells and Whistles runtime from the valve gear developer kit**. Public B&W 0.3.x does not provide valve gear. Match the runtime's `Build.json` to the kit you were sent; a `0.4` version prefix alone does not identify the right runtime.
+2. The game has the **Bells and Whistles runtime from the valve gear developer kit**. Public B&W 0.3.x does not provide valve gear. Match `Build.json`, inside the `bells-and-whistles` folder in the game's `Mods` folder, to the kit you were sent; a `0.4` version prefix alone does not identify the right runtime.
 3. The game's `Mods` folder holds **only one copy** of Bells and Whistles. Remove a public release before you install the kit runtime.
 4. In Railroader, **Preferences → Allow Unsafe DLL Mods** is on. Restart the game after you change it.
+5. Enable **Bells and Whistles** and the **locomotive pack** under **Mods** on the main menu.
 
-**Check `Player.log`.** Start the game, load a save, place the locomotive and close the game. Then open `Player.log` and search for `Bells and Whistles`.
+**Check `Player.log`.** Start the game, load a save, place the locomotive and close the game. On Windows, open `%USERPROFILE%\AppData\LocalLow\Giraffe Lab LLC\Railroader\Player.log` (you can paste that path into File Explorer). Search for both `Bells and Whistles` and `Valve gear`.
 
 | You find | It means | Do this |
 | --- | --- | --- |
 | No line beginning `Bells and Whistles <version> loaded.` in the current session's log | Runtime startup is not confirmed. The log may be from another session, or startup may have failed. | Check the session, earlier load errors, the installed kit runtime and **Allow Unsafe DLL Mods**. Restart after fixing installation or settings. |
-| `Bells and Whistles <version> loaded.` | The runtime reached its startup message. This alone does not confirm valve gear is available. | Compare the installed runtime's `Build.json` with the kit, and check for the missing-feature message below. Public B&W 0.3.x does not provide valve gear. |
-| `Bells and Whistles is running without: valve gear` (the line may name other parts too) | The runtime loaded, but its valve gear part did not. The line above it, `Could not load valve gear: ...`, gives the reason. | Send both lines to your preview contact. |
+| `Bells and Whistles <version> loaded.` | The runtime reached its startup message. This alone does not confirm valve gear is available. | Compare `Build.json` inside the `bells-and-whistles` folder in `Mods` with the kit, and check for the missing-feature message below. Public B&W 0.3.x does not provide valve gear. |
+| `Bells and Whistles is running without: valve gear` (the line may name other parts too) | The runtime loaded, but its valve gear part did not. An earlier line, `Could not load valve gear: ...`, gives the reason. | Send both lines to your preview contact. |
 | `Valve gear on <locomotive>, section '<name>': <error>` | The runtime found your valve gear and could not use it. The error names the clip or the section. `main` is the main engine. | Fix what the error names, run **Apply** again and build the pack again. |
 | `Valve gear on <locomotive>, component '<id>': unknown engine section '<name>'` | The component names an engine section that the locomotive does not have. | Open the locomotive in the companion, run **Apply** again and build the pack again. |
 | The kit runtime loaded, and there is **no line with `Valve gear`** | There is no valve gear diagnostic. Working gear, a disabled component and a locomotive whose model has not been loaded can all be silent. | If the gear does not move, check the three files below from the installed pack. Then use the runtime query below to distinguish waiting, invalid and active sections. |
