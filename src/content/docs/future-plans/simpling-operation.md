@@ -21,9 +21,9 @@ Open the car inspector and expand **Steam plant**. On the AE, the simpling handl
 
 The AE's fireman-side stoker lever can take over firing. Its turret valve must admit steam. Each injector has a starter, local valves and a turret cutoff. Open the supply path on the side you intend to use. A closed isolation valve blocks feed even when the inspector requests full feed. Moving a bound cab command selects **Cab** for that subsystem. Choose **Assisted** to hand it back. The fireman's stoker lever and the engineer's injector starter have different authored switch polarities.
 
-Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret affects compressor availability while the game's brake equipment continues to control the reservoirs.
+Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret and boiler pressure govern compressor availability while the game's brake equipment continues to control the reservoirs. In development builds after 0.4.1-preview.3, the game's fuel and water warning follows the tender's fuel and water independently of the compressor: closing the air-pump turret or losing boiler pressure stops the compressor without reporting missing fuel or water, and emptying either fuel or water updates the warning even while boiler pressure remains.
 
-To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. In the 0.4.1-preview.3 combined kit, a boiler that has run dry refills slowly from the tender once the tender has water and feed is requested. An injector still needs steam to feed at its full rate. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
+To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. In development builds after 0.4.1-preview.3, a cooled oil-fired (Bunker-C) boiler can also be lit from cold once fuel and water are present: it fires at a slow cold-start rate without drawing boiler steam until pressure builds, then hands atomizing over to boiler steam as pressure rises. In the 0.4.1-preview.3 combined kit, a boiler that has run dry refills slowly from the tender once the tender has water and feed is requested. An injector still needs steam to feed at its full rate. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
 
 ## Author bindings
 
@@ -109,7 +109,7 @@ A working plant gives exactly these fields:
 | `separateExhaustTravel` | Travel of the separate exhaust, from 0 to 1. |
 | `boilerPressureGauges`, `boilerSightGlasses` | Whether the plant drives the cab's boiler gauges and sight glasses. |
 | `weightOffsetLb` | Weight of the boiler's contents compared with the ready-to-work state, in pounds. |
-| `compressorAvailable` | Whether the air compressor has steam. |
+| `compressorAvailable` | Whether the air compressor has boiler steam and its switch is on. |
 | `glassFraction` | The sight glass reading, from 0 to 1. It includes the effect of a grade. |
 | `boilerPa` | Boiler pressure in absolute pascals. |
 | `waterFraction` | Boiler water level as a fraction of the water space. |
