@@ -7,7 +7,7 @@ description: Review the proposed three-cycle valve gear workflow and Railroader 
 
 This is an **author-review proposal for Bells and Whistles 0.4.0**. All future plans are subject to change, including the target version, scope, field names, menu names, and timing.
 
-The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.3 combined kit**, which includes the 0.4.0-preview.7 editor companion, starter 1.0.2 and practice locomotives 1.0.1. It replaces the 0.4.1-preview.1 combined kit, which included the preview.3 companion. Use the runtime packaged with your kit.
+The valve-gear developer kit pairs **B&W 0.4.0-preview.1** with the **0.4.0-preview.3 editor companion**. The walkthrough below also applies to the **0.4.1-preview.4 combined kit**, which includes the 0.4.0-preview.7 editor companion, starter 1.0.2 and practice locomotives 1.0.1. It replaces the 0.4.1-preview.3 combined kit and the earlier 0.4.1-preview.1 combined kit, which included the preview.3 companion. Use the runtime packaged with your kit.
 
 **Development editor companion 0.4.0-preview.7 replaces preview.3 to preview.6.** It recommends **Simplify 0.1** from the whole locomotive when every part held by the reverser is a bone, **Key All Bones** remains on, and no separate animation moves bones of an exported armature. Use **Selected Objects** with **Simplify 0** when 0.1 would drop a needed held object or when you must exclude another animation's armature. See [Keep still parts out of the takes](#keep-still-parts-out-of-the-takes). After **Apply**, the window lists the runtime requirements and links to [If the locomotive stays on ordinary gear](#if-the-locomotive-stays-on-ordinary-gear).
 
@@ -638,7 +638,7 @@ If **Apply** fails, the companion compares every attempted write with its origin
 
 ## 5. Review the proposed exported configuration
 
-Preview.7 checks valve gear declarations when opening a pack, reviewing assignments and applying them. A rejected declaration names `Definitions.json`, the locomotive and its component. With the 0.4.1-preview.3 combined kit, the game applies the same declaration rules.
+Preview.7 checks valve gear declarations when opening a pack, reviewing assignments and applying them. A rejected declaration names `Definitions.json`, the locomotive and its component. From the 0.4.1-preview.3 combined kit on, including the 0.4.1-preview.4 combined kit, the game applies the same declaration rules.
 
 | The message says | What to check |
 | --- | --- |
