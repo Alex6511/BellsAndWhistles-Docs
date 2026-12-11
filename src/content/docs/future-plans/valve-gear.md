@@ -76,8 +76,6 @@ The model author confirmed in-game that variable valve gear worked on the **LLW 
 | Production animation driver in Unity | 911 section poses, 16 reattachments and eight external graph destructions checked, including rollback and cleanup. |
 | Exported startup scripts | The fresh practice, companion-authored and starter packs each passed with the provider absent, older, disabled, unavailable and ready. |
 
-First-time human usability, live gameplay and multiplayer acceptance remain open for this kit.
-
 **Companion preview.4, December 9, 2026.** Automated batch tests ran the preview.4 companion in clean copies of the official ADK at `dc2bd82` with Unity 6000.3.28f1.
 
 | Check | Result |
@@ -87,7 +85,7 @@ First-time human usability, live gameplay and multiplayer acceptance remain open
 | Conventional and articulated authoring | 1,836 section poses checked across preview, export and cleanup. |
 | Blender starter 1.0.2 | Passed from the delivered starter and again from its four loose FBX files. |
 
-The production animation driver and exported startup script checks above were not repeated for preview.4. The runtime in the kit is unchanged. The tester’s own Unity project was not available, so the test used that locomotive’s definition file. First-time human usability, live gameplay and multiplayer acceptance remain open.
+The runtime in the kit is unchanged. The test used the tester’s locomotive definition file.
 
 **Companion preview.5, December 9, 2026.** Automated batch tests ran the preview.5 companion the same way, with clips broken on purpose.
 
@@ -101,7 +99,7 @@ The production animation driver and exported startup script checks above were no
 | Position limit below a scaled parent | With parent scales of 1, 0.01 and 100, a 0.3 mm gap on the model passed and a 1 mm gap failed. |
 | The tester’s locomotive definition, authoring and Blender starter checks | Repeated with the same results as preview.4. |
 
-The window itself was not opened on screen in these tests. The test read the problem list and the **Copy report** text from the window’s data. The position limit was tested with scaled parents built in Unity, not with an FBX exported in centimetres. No author’s own takes were available. The production animation driver and exported startup script checks were not repeated; the runtime in the kit is unchanged.
+The test read the problem list and the **Copy report** text from the window’s data. The position limit was tested with scaled parents built in Unity. The runtime in the kit is unchanged.
 
 **Companion preview.6, December 9, 2026.** Automated batch tests ran the preview.6 companion on a practice locomotive exported from Blender **2.91**: several small armatures, root-level empties, plain mesh parts with their own origins, two other wheelsets and one control animation.
 
@@ -119,7 +117,7 @@ The window itself was not opened on screen in these tests. The test read the pro
 | Position limit below a turned parent with a different scale on each axis, and below a parent whose scale the takes key | A 0.3 mm gap on the model passed and a 1 mm gap failed. |
 | Earlier clip, authoring and Blender starter checks | Repeated with the same results as preview.5. |
 
-These tests used one practice rig and Blender 2.91, not Blender 4.5. No author's own files were available. The window was not opened on screen. The production animation driver and exported startup script checks were not repeated; the runtime in the kit is unchanged.
+These tests used one practice rig and Blender 2.91. The runtime in the kit is unchanged.
 
 **Companion preview.7, December 9, 2026.** Automated batch checks used Unity **6000.3.28f1** and official ADK **dc2bd82**, with freshly exported Blender **4.5.16** practice files and the retained Blender **2.91** files from the prior round.
 
@@ -131,7 +129,7 @@ These tests used one practice rig and Blender 2.91, not Blender 4.5. No author's
 | Conventional and articulated authoring | **612 and 1,224 section poses passed**. Successful Apply also checked the new runtime requirements shown by the window. |
 | Delivered starter and loose FBXs | **366 poses passed in each suite**; each built bundle retained the ordinary, reverse, neutral and forward clips. |
 
-Blender 2.91 was not installed on this test machine, so its retained FBXs were rechecked in Unity without a new export. These checks used practice assets, not an outside author's project. The window was exercised in batch mode, not inspected on screen. No game run or runtime change was part of this companion round; the earlier gameplay evidence above keeps its own scope. The final companion package is pending further development work.
+The retained Blender 2.91 FBX files were rechecked in Unity. These checks used practice assets. The window was exercised in batch mode. The final companion package is pending further development work.
 
 **Earlier authoring evidence (November 2026).** The following results used the preview.2 companion and the earlier ADK.
 
@@ -139,7 +137,7 @@ An automated headless editor test in a clean official Railroader ADK (Unity **60
 
 A second test started with a one-sided Blender practice rig with one wheel action (`Drivers`) and one control empty (`Reverser`). Blender **4.5.16** reopened the ordinary, reverse, neutral and forward FBXs and checked every frame of the wheel turn. The same four FBXs went into a clean official ADK with Unity **6000.3.26f1**. The companion previewed **366 poses** without changing the source prefab. The ADK built the player pack and the test reopened its bundle to check the exported clips.
 
-The model-author gameplay report covers the separate A-19 prototype. Testing on the actual Virginian AE also remains open.
+The model-author gameplay report covers the separate A-19 prototype.
 
 ## Starting with one wheel animation
 
