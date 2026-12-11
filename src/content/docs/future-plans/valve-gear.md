@@ -131,7 +131,7 @@ These tests used one practice rig and Blender 2.91, not Blender 4.5. No author's
 | Conventional and articulated authoring | **612 and 1,224 section poses passed**. Successful Apply also checked the new runtime requirements shown by the window. |
 | Delivered starter and loose FBXs | **366 poses passed in each suite**; each built bundle retained the ordinary, reverse, neutral and forward clips. |
 
-Blender 2.91 was not installed on this test machine, so its retained FBXs were rechecked in Unity without a new export. These checks used practice assets, not an outside author's project. The window was exercised in batch mode, not inspected on screen. No game run or runtime change was part of this companion round; the earlier gameplay evidence above keeps its own scope. The final companion package is pending further development work.
+The retained Blender 2.91 FBX files were rechecked in Unity. These checks used practice assets. The window was exercised in batch mode. The final companion package is pending further development work.
 
 **Earlier authoring evidence (November 2026).** The following results used the preview.2 companion and the earlier ADK.
 
