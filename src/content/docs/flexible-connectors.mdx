@@ -15,7 +15,7 @@ When the car model loads, Bells and Whistles generates the connector between its
 **Unreleased.** In B&W 0.3.1 and earlier, every connector in view is simulated and redrawn in every frame. Development builds after 0.3.1 simulate a connector only while it moves:
 
 - A connector whose two ends have stopped moving against each other, and whose shape has settled, is neither simulated nor redrawn. It wakes as soon as an end moves by more than half a millimetre or the car tilts.
-- A connector looks for its two transforms when it comes into view, and again only when a car model loads, a coupling opens or closes, or a car is turned around. While a transform is missing, it looks again after a growing wait, up to every 8 seconds.
+- A connector looks for its two transforms when it comes into view, and again only when a car model loads, a coupling opens or closes, or a car is turned around. While a transform is missing, it looks again after about half a second, then after 1, 2 and 4 seconds, and then every 8 seconds.
 - Farther away a connector is simulated less often and drawn with fewer faces. See [detail by distance](#detail-by-distance).
 
 The [0.3.1 coupling fix](/BellsAndWhistles-Docs/runtime-validation/) removes a cross-car connector when its coupling chain opens, even while the cars are still touching. Recoupling rebuilds the attachment.
