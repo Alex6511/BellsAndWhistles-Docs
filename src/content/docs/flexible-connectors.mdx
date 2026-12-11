@@ -15,7 +15,8 @@ When the car model loads, Bells and Whistles generates the connector between its
 **Unreleased.** In B&W 0.3.1 and earlier, every connector in view is simulated and redrawn in every frame. Development builds after 0.3.1 simulate a connector only while it moves:
 
 - A connector whose two ends have stopped moving against each other, and whose shape has settled, is neither simulated nor redrawn. It wakes as soon as an end moves by more than half a millimetre or the car tilts.
-- A connector looks for its two transforms when it comes into view, and again only when a car model loads, a coupling opens or closes, or a car is turned around. While a transform is missing, it looks again after about half a second, then after 1, 2 and 4 seconds, and then every 8 seconds.
+- A connector looks for its two transforms when it comes into view, and again only when a car model loads or a coupling opens or closes, on the host or on a multiplayer client. While a transform is missing, it looks again after about half a second, then after 1, 2 and 4 seconds, and then every 8 seconds.
+- A connector now hangs the same at every frame rate, as it did at 60 frames a second. Before, it hung lower at low frame rates and higher at high ones. Its simulation always steps 1/60 of a second at a time, so above 60 frames a second its sag moves 60 times a second, and its ends follow their transforms in every frame.
 - Farther away a connector is simulated less often and drawn with fewer faces. See [detail by distance](#detail-by-distance).
 
 The [0.3.1 coupling fix](/BellsAndWhistles-Docs/runtime-validation/) removes a cross-car connector when its coupling chain opens, even while the cars are still touching. Recoupling rebuilds the attachment.
@@ -24,18 +25,20 @@ Connectors use the game's air-hose culling. Bells and Whistles doesn't simulate 
 
 ### Detail by distance
 
-**Unreleased.** Development builds after 0.3.1 use these levels. The first and last distances are the game's own air-hose bands, so a connector changes level about where the stock air hoses on the same car do.
+**Unreleased.** Development builds after 0.3.1 use these levels. The 25 m and 100 m distances are the game's own air-hose bands, so a connector changes level about where the stock air hoses on the same car do.
 
 | Distance from the camera | Mesh | Simulation |
 |---|---|---|
-| Up to about 25 m | As authored: `axialSegments` faces, `bezier` smoothing | In every frame while it moves |
-| About 25 m to 60 m | At most 4 faces, one ring per simulated point | In every third frame while it moves |
-| About 60 m to 100 m | 3 faces, one ring per simulated point | None: the last shape is kept |
-| Off screen or beyond about 100 m | Not drawn | None |
+| Up to 25 m | As authored: `axialSegments` faces, `bezier` smoothing | 60 steps a second while it moves |
+| 25 m to the far level | At most 4 faces, one ring per simulated point | 20 steps a second while it moves: it swings and settles three times slower, and hangs the same |
+| Far level, up to 100 m | 3 faces, one ring per simulated point | None: the last shape is kept |
+| Off screen or beyond 100 m | Not drawn | None |
 
-The thinner meshes keep the tube's average width on screen, so it doesn't look thinner when it changes level. At every level the ends of the tube stay on their transforms in every frame.
+A connector moves to the far level when it is more than 65 m away, and back when it comes closer than 55 m. A far connector that has no shape yet, or whose ends moved more than a fifth closer or farther apart, shows a plain sag instead of the simulated one.
 
-When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per frame. The nearest ones get their turns first. A connector that waits for its turn keeps its shape, and its ends still follow their transforms.
+The thinner meshes keep the tube's average width: their faces sit farther out, so the outline is as long as the round tube's. Seen from some angles a four-sided tube still looks up to a fifth narrower or a tenth wider than the round one. At every level the ends of the tube stay on their transforms in every frame.
+
+When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per frame. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later.
 
 With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom path through the simulated points. This makes the tube look smooth. The rigid presets use this curve by default.
 
@@ -201,12 +204,12 @@ These also go in `parameters`, next to `start` and `end`.
 | `name` | Display name. Defaults to the component's `name`, then its id. |
 | `preset` | Base tuning: `Hose`, `AirLine`, `Cable`, `RigidPipe`, `RigidSteamPipe` or `Chain`. Bells and Whistles uses `Hose` when you leave `preset` out or give a name it doesn't know. |
 | `curve` | `linear` (faceted), `bezier`/`catmull` (smooth), or `none` (no mesh). Rigid presets default to `bezier`, the rest to `linear`. |
-| `smoothing` | Render subdivisions per simulated segment for `bezier`, from `1` to `16`. Unreleased: used only up to about 25 m from the camera; see [detail by distance](#detail-by-distance). |
+| `smoothing` | Render subdivisions per simulated segment for `bezier`, from `1` to `16`. Unreleased: used only up to 25 m from the camera; see [detail by distance](#detail-by-distance). |
 | `radius` | Tube radius in metres. |
 | `length` | Fixed length. Without it, the length is the distance between the endpoints times `slack`. |
 | `slack` | Length multiplier when you leave out `length`, at least `1.0`. |
 | `segments` | Number of simulated segments along the connector. |
-| `axialSegments` | Number of faces around the tube's circumference. Unreleased: used up to about 25 m from the camera; farther away the tube has at most 4 faces. |
+| `axialSegments` | Number of faces around the tube's circumference. Unreleased: used up to 25 m from the camera; farther away the tube has at most 4 faces. |
 | `stiffness` | Constraint strength, from `0.0` to `1.0`. |
 | `damping` | Motion damping, from `0.0` to `1.0`. A lower value settles faster. |
 | `gravity` | Downward pull. Use low values for rigid steam pipes. |
