@@ -38,7 +38,7 @@ A connector moves to the far level when it is more than 65 m away, and back when
 
 The thinner meshes keep the tube's average width: their faces sit farther out, so the outline is as long as the round tube's. Seen from some angles a four-sided tube still looks up to a fifth narrower or a tenth wider than the round one. At every level the ends of the tube stay on their transforms in every frame.
 
-When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per frame. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later.
+When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per frame. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later. The shared amount is per frame, not per second, so at low frame rates a large crowd of moving connectors swings more slowly and settles later.
 
 With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom path through the simulated points. This makes the tube look smooth. The rigid presets use this curve by default.
 
