@@ -153,7 +153,7 @@ The window lists the takes that it found in your pack. Click **Use these 3 takes
 
 ### 15. Set the import settings
 
-Check **Ordinary driver** and all three takes. No changes listed? Go to step 16. Otherwise click **Set import settings** and check the files. These changes can affect other clips in the same FBX. **Undo won’t put them back.** Click **Set**, let Unity reimport and check the list again.
+Stay in **Edit Mode**. Check **Ordinary driver** and all three takes. No changes listed? Go to step 16. Otherwise click **Set import settings** and check the files. These changes can affect other clips in the same FBX. **Undo won’t put them back.** Click **Set**, let Unity reimport and check the list again.
 
 [Picture · Check the import changes](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#sort-out-the-import-settings)
 
@@ -165,13 +165,15 @@ Click **Validate and preview**. The window says that the check passed, and a pre
 
 ### 17. Watch it move
 
-Click **Play**, then drag **Reverser** from one end to the other. The wheels keep turning, and the valve gear changes its stroke. Drag in the preview to turn it, and use the mouse wheel to zoom.
+Click **Play** inside **Valve Gear**. Leave Unity’s big Play button alone. Drag **Reverser** from one end to the other. The wheels keep turning, and the valve gear changes its stroke. Drag in the preview to turn it, and use the mouse wheel to zoom.
 
 [Picture · Compare reverse and forward](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin)
 
 ### 18. Write it into your pack
 
 Click **Review and apply valve gear**. Check the locomotive and the list of files in the window, then click **Apply**. The window then says **Applied to the ADK source pack**.
+
+File changed since you opened the review? Click **Refresh packs**, pick your loco and check the new values before you try again. If you hit Unity’s Play button, go back to Edit Mode and open a fresh review.
 
 [Picture · Review the files before you hit Apply](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#write-it-to-the-pack)
 

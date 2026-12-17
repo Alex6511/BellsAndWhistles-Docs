@@ -74,7 +74,7 @@ For a ready-built conventional and articulated locomotive, extract the file that
 
 ## What worked on the A-19
 
-In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **LLW 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The moving GIFs show the Unity preview.
+In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **LLW 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The two clips in **Give it a spin** come from Unity. The last clip shows No. 22 rolling in Railroader.
 
 **Earlier prototype.** The model author confirmed in-game that variable valve gear worked on the **LLW 440-19 American** with a separate prototype for Railroader **0.6.2**, LLW Volume 2 **0.5.3** and B&W **0.3.0**. The add-on supplied the three baked clips and blended them at the locomotive’s existing driver animation input. Wheel position selected the point in each cycle. The reverser selected the blend. The ordinary driver clip remained available for fallback.
 
@@ -816,6 +816,8 @@ Other unexpected file errors still ask you to use **Copy report** when requestin
 2. Compare each kept copy with the current file. Save a separate copy of anything already at the original path before replacing it.
 3. If the original is missing, put the kept copy you chose back under the original name.
 4. Check the pack and your latest edits. Follow the retry step in the report. If it calls for **Review and apply valve gear**, check the list again before clicking **Apply**.
+
+**Changed a file while the review was open?** Click **Refresh packs**, pick the loco again and check the changes. Open a fresh review before you hit **Apply**. Switching to Play Mode also clears the review. Switch back to **Edit Mode** to import or apply. Use **Play** in the Valve Gear window to spin the wheels.
 
 **Applied, but couldn’t reload?** The changes are already on disk. Fix the problem in the report, click **Refresh packs** and pick your loco again.
 

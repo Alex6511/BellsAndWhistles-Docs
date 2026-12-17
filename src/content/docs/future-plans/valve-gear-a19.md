@@ -91,13 +91,15 @@ The old clip gets the cab lever. The takes get the outside rods. **Both changes 
 
 </details>
 
-White boiler in Unity? The A-19 gets its paint, stack and headlight in Railroader.
+White boiler in Unity? The A-19 gets its paint, stack and headlight in Railroader. The little wheels up front load separately, too.
 
 Try halfway, too. We saw the little lubricator arm miss its pin by up to **2.2 mm** there. It stayed within **0.019 mm** at the three saved stops.
 
 ## Write it to the pack
 
 [![Choose Review and apply valve gear. Check the loco and the files before clicking Apply. Cancel backs out.](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)
+
+Stay in **Edit Mode**. If a file changed, hit **Refresh packs**, pick your loco and check the new numbers before you hit **Apply** again.
 
 ## Build your pack
 
@@ -115,12 +117,23 @@ The game picks up your pack from **ModDev**. This A-19 also needs **LLW Volume 2
 
 Place your loco and keep it still. On the A-19, zoom in just ahead of the first big wheel.
 
-[![The A-19 in Railroader. Check the stack, headlight and paint, then zoom in on the rods by the big wheels.](/BellsAndWhistles-Docs/valve-gear/a19/daylight.webp)](/BellsAndWhistles-Docs/valve-gear/a19/daylight.webp)
+[![The A-19 in Railroader. Check the paint and both pairs of wheels on the lead truck, then zoom in on the rods.](/BellsAndWhistles-Docs/valve-gear/a19/daylight.webp)](/BellsAndWhistles-Docs/valve-gear/a19/daylight.webp)
+
+**Missing the little wheels up front?** Check the wheelsets on the lead truck. In this A-19 export, the scale on PilotTruck went from 100 to 1. The wheels kept their old scale. They came out a hundred times too small. Match the wheel size to your original pack.
 
 [![Find the short arm ahead of the wheel. Follow the top pin marked 1 and use the lower pin marked 2 as a reference.](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)
 
 Go **reverse → neutral → forward**. Watch the top pin move while the bottom one stays put.
 
 [![Three close-ups from the same spot. The top pin shifts right as the short arm straightens up. The lower pin stays put.](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)
+
+Now ease ahead. Follow the pin on the big wheel for a full turn. Watch where the rods meet it.
+
+<details>
+<summary>Watch No. 22 roll in Railroader</summary>
+
+![The A-19 creeps ahead. The rods ride around with the crankpin while both small wheels stay on the rail.](/BellsAndWhistles-Docs/valve-gear/a19/rolling.gif)
+
+</details>
 
 We brightened the shadows in these game shots. [Still getting the old motion?](/BellsAndWhistles-Docs/future-plans/valve-gear/#if-the-locomotive-stays-on-ordinary-gear)
