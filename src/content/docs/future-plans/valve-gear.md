@@ -974,6 +974,8 @@ If you change the valve gear in the game's editor, bring the edits into Unity wi
 
 ### Optional activation and ordinary fallback
 
+This fallback works for packs that can run without B&W. For an oil or wood burner, go straight to [B&W parts in this pack](#bw-parts-in-this-pack).
+
 `Scripts/Data.rl` is a file Railroader reads as it loads your pack. **Apply** creates it if needed. If the pack already has a startup function, the companion adds a check there for compatible B&W support and keeps the pack’s other instructions. Players without that support get the ordinary driver animation. **Unreleased:** the companion adds one call there to its generated block, which switches each part on only when Bells and Whistles has loaded that part's feature.
 
 If **Apply** stops with a message about `Data.rl`, keep the original file. Send the exact message, the pack name and the locomotive name to whoever maintains your pack’s script or to the companion maintainer. The review stops before changing the pack when it cannot safely add the check.
@@ -990,21 +992,28 @@ The intended results are:
 
 **Unreleased.** Under the selected pack, the companion says whether the pack loads without Bells and Whistles. It lists each B&W part in `Definitions.json` with its state, under **Parts**. This section is for the whole pack, not only for valve gear. If it reports nothing, you can leave it alone.
 
-To change it, choose one of the two, then **Review and apply**. The review lists every change before anything is written.
+**Burning oil or wood?** When the companion spots the burner, it shows **Requires Bells and Whistles**. Without B&W the game looks for coal. Put one burner on the engine. Check the slots on its tender. If the engine carries its own fuel, give it exactly two slots.
 
-- **Also loads without Bells and Whistles.** Each part is switched off in `Definitions.json`. A component kind such as `alex6511.DrivenAnimation` becomes a Script component with the same settings under `parameters`. One generated block in `Scripts/Data.rl` switches each part on when Bells and Whistles has loaded its feature. `alex6511/bells-and-whistles` leaves `dependencies.required` in `Info.json`.
+- **Oil** needs `toolshed/bunker-c` in gallons. **Wood** needs `rr/pulpwood` in pounds in Railroader 0.6.3.
+- Give **water** its own `rr/water` slot in gallons.
+- The companion flags a missing, duplicate or mismatched slot. Fix it in [the fuel car's definition](/BellsAndWhistles-Docs/alternative-firing/#configure-the-fuel-car), then choose **Refresh packs**. Check tenders in other packs and changes made by scripts yourself. Apply leaves the slots alone.
+
+Choose **Review pack changes**. If you see changes, read the list and choose **Apply**.
+
+- **Also loads without Bells and Whistles** is available for packs without oil or wood firing. Each part is switched off in `Definitions.json`. A component kind such as `alex6511.DrivenAnimation` becomes a Script component with the same settings under `parameters`. One generated block in `Scripts/Data.rl` switches each part on when Bells and Whistles has loaded its feature. `alex6511/bells-and-whistles` leaves `dependencies.required` in `Info.json`.
 - **Requires Bells and Whistles.** The parts are switched on, the generated block is removed, and `alex6511/bells-and-whistles` is added to `dependencies.required`.
 
 Good to know:
 
 - The horn selector stays switched off in both: Bells and Whistles reads it while it is off.
-- Parts that your own `Data.rl` adds are listed and left as they are. A line inside `if definitions._getDefinition("<marker>") != null { }` for its own feature runs only when Bells and Whistles has loaded that feature. For a line without it, the companion shows the `if` line to put around it.
+- Check your own `Data.rl` by hand. The companion can spot a quoted `scriptAsset` name or simple strings joined with `+`. If your script builds the name some other way, check the line the companion flags. Use a quoted name to get the optional choice back if the pack has no burner.
+- The companion leaves your own script outside the generated block alone. A line inside `if definitions._getDefinition("<marker>") != null { }` for its own feature runs only when Bells and Whistles has loaded that feature. For a line without it, the companion shows the `if` line to put around it.
 - Lines you write inside the generated block go when the companion writes the block again. The review names them first, here and in the valve gear step.
 - Changing from **Requires** to **Also loads without** and back does not give the same bytes: parts keep `"enabled": true`, converted components keep the Script form, and `load.after` keeps its entry. The pack reads the same in the game.
 
-**The review of valve gear begins with "This pack does not load without Bells and Whistles"?** A component in `Definitions.json` uses a component kind that only Bells and Whistles provides, such as `alex6511.DrivenAnimation`. Without Bells and Whistles the game cannot read that file, even when the component is switched off, so none of the pack's cars load. The message names each such component. Choose **Cancel**, come to this section and choose one of the two above: the first writes the component as a Script component with the same settings, the second makes the pack ask for Bells and Whistles.
+**Seeing “This pack does not load without Bells and Whistles”?** Choose **Cancel** and check the named parts. For example, the game needs B&W to read `alex6511.DrivenAnimation` even when the part is off. If your pack can run without B&W, choose **Also loads without Bells and Whistles** to convert that part. Otherwise choose **Requires Bells and Whistles**.
 
-After it, build the pack again in **Railroader → Asset Packs**.
+Build the pack again in **Railroader → Asset Packs**.
 
 ### If the locomotive stays on ordinary gear
 
@@ -1036,12 +1045,12 @@ The runtime does not write a line when valve gear works. So an empty search for 
 
 #### Valve gear is off on a locomotive
 
-**Unreleased.** A pack ships its valve gear component switched off, and its `Scripts/Data.rl` switches it on when Bells and Whistles is there. When it stays off, the development runtime writes the line `Valve gear is off on …`. If you only installed the pack, tell its author. The line can name more than one cause; correct each of them.
+**Unreleased.** An optional pack ships its valve gear component switched off, and its `Scripts/Data.rl` switches it on when Bells and Whistles is there. When it stays off, the development runtime writes the line `Valve gear is off on …`. If you only installed the pack, tell its author. The line can name more than one cause; correct each of them.
 
 | After "For the author:" the line says | What to do |
 | --- | --- |
-| `nothing in the pack's Scripts/Data.rl switches component "<id>" on`, or `the pack has no Scripts/Data.rl, so nothing switches component "<id>" on` | In Unity, open **Railroader → Bells and Whistles → Valve Gear** and choose **Review and apply** under **B&W parts in this pack**. Then build the pack again and install that build. |
-| `the game loads this pack before Bells and Whistles, so its script finds no valve gear support`, or `…, which is too early for valve gear` | The same. The companion adds Bells and Whistles to `load.after` in `Info.json`. |
+| `nothing in the pack's Scripts/Data.rl switches component "<id>" on`, or `the pack has no Scripts/Data.rl, so nothing switches component "<id>" on` | In Unity, open **Railroader → Bells and Whistles → Valve Gear** and choose **Review pack changes** under **B&W parts in this pack**. Read the changes and choose **Apply** if offered. Then build the pack again and install that build. |
+| `the game loads this pack before Bells and Whistles, so its script finds no valve gear support`, or `…, which is too early for valve gear` | Follow the same steps. For optional packs, the companion adds Bells and Whistles to `load.after` in `Info.json`. |
 | `the game stopped the pack's Scripts/Data.rl with the error …, which may be the reason` | Correct the script at the line that the error names. Did the companion write that line? Then do the same as above instead. |
 | `the game also stopped the pack's Scripts/Data.rl with the error …` | Correct the script, and do the same as above. |
 | `a script of this pack or of another one added component "<id>" or switched it off` | Search the `Scripts/Data.rl` of this pack, and of your other packs that change this locomotive, for the component's name. |
@@ -1051,9 +1060,9 @@ The **Log** window opens by itself only for a warning or an error. When a pack's
 
 Did you switch the component off on purpose? Then ignore the line. The game's editor does not write it.
 
-**Inspect the built locomotive pack.** In `Definitions.json` the valve gear Script starts with `enabled: false`. In `Info.json`, **Apply** adds `alex6511/bells-and-whistles` to `load.after`. In `Scripts/Data.rl`, the generated startup hook checks `definitions._getDefinition("alex6511/valve-gear-api-v1")` and enables the selected component IDs only when that marker exists. Check all three files from the same build. A missing provider or marker leaves the ordinary driver in use. Keep unconditional B&W imports out of an optional pack's startup script. Do not set `"enabled": true` by hand on a component that the startup script switches on: in a game without Bells and Whistles, the pack then logs an error for that component.
+**If B&W is optional**, check the built pack. In `Definitions.json` the valve gear Script starts with `enabled: false`. In `Info.json`, **Apply** adds `alex6511/bells-and-whistles` to `load.after`. In `Scripts/Data.rl`, the generated startup hook checks `definitions._getDefinition("alex6511/valve-gear-api-v1")` and enables the selected component IDs only when that marker exists. Check all three files from the same build. A missing provider or marker leaves the ordinary driver in use. Keep unconditional B&W imports out of an optional pack's startup script. Do not set `"enabled": true` by hand on a component that the startup script switches on: in a game without Bells and Whistles, the pack then logs an error for that component.
 
-**Unreleased.** The companion writes one block for all B&W parts of the pack, between `// BEGIN B&W generated parts v1` and `// END B&W generated parts v1`. The next **Apply** replaces the older valve gear block. In a pack that requires B&W, **Apply** writes the component with `enabled: true`, and there is no block.
+**Unreleased.** For an optional pack the companion writes one block for its B&W parts, between `// BEGIN B&W generated parts v1` and `// END B&W generated parts v1`. The next **Apply** replaces the older valve gear block. In a pack that requires B&W, **Apply** writes the component with `enabled: true`, and there is no block.
 
 **Unreleased.** The companion updates only the entries it writes in `Definitions.json` and `Info.json`. It leaves the rest of each file alone, including the layout, comments and line endings. If you apply the same assignments again, it leaves both files alone.
 

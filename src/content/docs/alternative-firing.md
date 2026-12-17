@@ -8,6 +8,10 @@ This page describes the 0.3.0 interface. Require `alex6511/bells-and-whistles >=
 
 B&W 0.3.1 adds native **Bunker-C interchange purchasing**, alongside diesel suppliers. Wood uses ordinary `rr/pulpwood` from any pulpwood provider. Haul either fuel to a finite receiving facility, then refuel through its authored outlet. See [fuel supply and loader examples](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-unreleased-follow-up); the published 0.3.0 ZIP does not include the new oil sellers.
 
+**Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
+
+**Unreleased Unity companion.** In the [companion window](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and look for **Requires Bells and Whistles**. Choose **Review pack changes**, then **Apply** if you see changes. Check the version in `Info.json` yourself. The companion adds the mod ID without a minimum version. Check the slots below before you build.
+
 ## Declare the firing type
 
 Add one enabled carrier to the **locomotive**, not its tender:
@@ -35,14 +39,14 @@ For wood, change `fuel` to `wood` and supply the appropriate fuel-car ID. This i
 
 ## Configure the fuel car
 
-The game resolves the fuel car, including a tender or a locomotive carrying its own fuel. If `fuelCarDefinition` is present it must match that resolved car.
+The game resolves the fuel car, including a tender or a locomotive carrying its own fuel. If you set `fuelCarDefinition`, use the full ID, such as `example/oil-tender`. Leave it out if the engine can use several tenders. Check the slots on each one.
 
-The car needs **separate fuel and water slots**:
+Give the car separate slots for fuel and water. If the engine carries its own fuel, keep just these two slots.
 
 | Fuel | Required load ID | Slot units |
 | --- | --- | --- |
 | Bunker-C | `toolshed/bunker-c` | `Gallons` |
-| Wood | `rr/pulpwood` | Match the native load's units |
+| Wood | `rr/pulpwood` | `Pounds` in Railroader 0.6.3. Check the load definition if you use another version. |
 | Water | `rr/water` | `Gallons` |
 
 An oil tender's slots could be:
