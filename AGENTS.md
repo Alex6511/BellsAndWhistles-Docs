@@ -10,3 +10,5 @@ This is the public documentation repository for Bells and Whistles. Keep impleme
 - Run `npm run check:audit` and `npm run build`. Maintain a substantive review record in `public/maintenance.json` at least every 30 days; do not merely advance the date to silence CI.
 - Preserve archived versions. Use the documented snapshot or erratum command; do not silently overwrite a prior release.
 - Publish only through the GitHub Pages workflow after a normal ready-for-review PR. Review failed weekly audit runs and fix or explicitly track the problem; a tracking issue alone is not completion.
+
+- The maintainer has settled the rights in [LICENSE.md](LICENSE.md). Keep “All rights reserved” in the guides and release documents. Preserve CC0 1.0 for the listed teaching rigs and existing CC0 practice assets. Keep third-party notices intact. Use only maintainer-approved release and preview numbers.

@@ -15,7 +15,10 @@ These pages describe proposals for modders to review. Their examples are not ins
 
 | Proposal | Planned B&W version | What modders can review |
 | --- | --- | --- |
-| [Valve gear authoring and ADK preview](/BellsAndWhistles-Docs/future-plans/valve-gear/) | **0.4.0**, subject to change | Blender parenting and three-cycle baking on a conventional locomotive, plus proposed articulated setup, ADK preview, export and fallback. |
+| [Valve gear: from your locomotive to the game](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) | **0.4.1**, subject to change | A quick start for locomotive authors, one action in each step. |
+| [Set up valve gear in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) | **0.4.1**, subject to change | Numbered screenshots of the companion and GIFs of the A-19. |
+| [Valve gear: rig it in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-rig/) | **0.4.1**, subject to change | Making the valve gear follow one part in Blender, with a practice model as the example. |
+| [Valve gear reference](/BellsAndWhistles-Docs/future-plans/valve-gear/) | **0.4.1**, subject to change | Blender parenting and recording three takes on a conventional locomotive, plus proposed articulated setup, ADK preview, export and fallback. |
 | [Steam plants and realistic simpling](/BellsAndWhistles-Docs/future-plans/steam-plants/) | **0.4.1**, subject to change | Describing compound circuits and cylinder banks, binding cab controls, supplying physical data, and calibrating a locomotive with the AE as the first test bed. |
 
 The target B&W version is separate from the Railroader and Unity versions a proposal expects to support. Each proposal states those targets and its validation limits.

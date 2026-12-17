@@ -129,7 +129,7 @@ func onObjectUnload(car) {
 | Connectors | `config`, `attachedCount`, `attachments`, `enabled`. |
 | Bells | `config`, `attached`, `sourceCar`, `routing`, `controlPropertyKey`, `controlEnabled`, `ringing`. Routing follows the coupled locomotive, including headlight direction. A null config does not mean a real tender bell is unsupported: default routing needs no carrier. |
 | Aux tender | `config` plus raw properties `equipped`, `enabled`, `start-below`, `rate`, `top-off`, `state`. Unset properties may be null even when the transfer script uses its defaults. `BWAuxTender` controls use `alex6511.bw.aux.*` in development builds after 0.3.1. |
-| Driven Animation | `config`, loaded model `instances` with clip/input/output/playing state, and `enabled`. An unloaded model has no instances; its declaration remains readable. |
+| Driven Animation | `config`, loaded model `instances` with clip/input/output/playing state, and `enabled`. An unloaded model has no instances; its declaration remains readable. Unreleased: for input `reverser` on a steam locomotive, an instance's input is the value the cab reverser lever shows. |
 | Horn/Whistle | `supported`, `available`, `crossingSignals`, `config`, `selected`, `playing`, `propertyKey`, `controlPropertyKey`. Selection and the instrument currently available can differ. In B&W 0.3.0 and 0.3.1 `propertyKey` is `alex6511.horn.selected`. In development builds after 0.3.1 it is `alex6511.bw.horn.selected`. Scripts should take the key from a successful response at `snapshot(car).value.propertyKey` so they work with either spelling. |
 
 A successful read can contain `supported: false`. Check that flag before assuming a car has geared or firing support. Fuel rates use native load units per second; water rates use gallons per second. An unresolved slot index is `-1`.
@@ -174,4 +174,4 @@ The members that development builds no longer return are:
 
 For bells, `controlEnabled` reports the locomotive control and `ringing` reports the bell playing on the queried car. A tender that opts out stays silent even with that control on. Rear-only headlights on a directionally routed consist can therefore give different ringing values on the locomotive and tender.
 
-For driven animations, `playing` becomes false while a time-driven clip holds its target or a speed-driven clip has zero playback speed. Time mode lands on targets between frame positions when moving in either direction.
+For driven animations, `playing` becomes false while a time-driven clip holds its target or a speed-driven clip has zero playback speed. Unreleased: a Time mode part with input `reverser` on a steam locomotive is at its point in every frame, so its `playing` stays false. Time mode lands on targets between frame positions when moving in either direction.

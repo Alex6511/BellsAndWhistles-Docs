@@ -10,6 +10,8 @@ These development guides document **0.3.1**. This version keeps the 0.3.0 author
 
 ## Pick a feature
 
+**B&W 0.4.1 preview** · [Hook up your loco’s valve gear in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) with the illustrated A-19 walkthrough.
+
 - [Tender Bells](/BellsAndWhistles-Docs/tender-bells/): ring the `Bell` component on a steam locomotive's tender together with the locomotive's bell. Optionally, the locomotive's headlights pick one bell to ring.
 - [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/): draw simulated hoses, cables and semi-rigid pipes between named transforms on one car or on coupled cars.
 - [Driven Animation](/BellsAndWhistles-Docs/driven-animation/): play an animation clip driven by a car's speed or a locomotive's throttle, reverser, fuel use or water use.
@@ -38,7 +40,7 @@ Add `alex6511/bells-and-whistles` to your pack's `Info.json`. The entry you need
 | Tender Bells (with or without a carrier) or Flexible Connectors | `optional` (recommended) | Your cars still load. Each car with a carrier logs a script-resolution error. |
 | Horn and Whistle (with or without a carrier) | `optional` (recommended) | Your locomotive still loads, but only one of its two instruments sounds. A `HornSelector` carrier shipped disabled logs nothing. |
 | The legacy `"kind": "FlexibleConnector"` | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
-| Driven Animation | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
+| Driven Animation, as the `alex6511.DrivenAnimation` kind | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
 | Your own component kinds | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. [Before you choose this](/BellsAndWhistles-Docs/component-kinds/#before-you-choose-this) lists the costs. |
 | Geared Steam, Alternative Firing, fuel facilities or B&W Relay module imports | `required` | The intended gameplay behavior or imported module is unavailable. |
 | An aux tender using only the optional marker pattern | No B&W dependency. Add a load-order hint instead. | The car loads as a plain water car, with no warnings. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) shows the full setup. |
@@ -90,6 +92,43 @@ Copy the entry that matches your pack:
 </TabItem>
 
 </Tabs>
+
+## Make B&W parts optional
+
+A pack can load cleanly both with and without Bells and Whistles. For that, write each B&W part in the `Script` form, switch it off in `Definitions.json`, and switch it on from the pack's `Scripts/Data.rl` only when Bells and Whistles is there.
+
+1. In `Definitions.json`, write the part as a `Script` component and put `"enabled": false` on the component, not inside `parameters`. Without Bells and Whistles, the game never builds a switched-off component. It never looks for the missing script, so it logs nothing about it.
+2. In `Scripts/Data.rl`, switch each part on behind a check for a marker, a definition that only Bells and Whistles adds. Use the component's key from `Definitions.json`:
+
+    ```text title="Scripts/Data.rl"
+    func modifyDefinitions(definitions) {
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
+        definitions.merge("yourname/your-locomotive", {
+            "definition": { "components": { "oil-line-front": { "enabled": true } } }
+        })
+    }
+    ```
+
+    If your pack already has a `modifyDefinitions`, put the check around your new lines instead of at the top. Its `return` would skip everything after it. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl) shows that form.
+3. In `Info.json`, add the load-order hint from the tab above, so your pack loads after Bells and Whistles and the check can see the marker. Without it, a pack whose identifier sorts before `alex6511` can load first and never see the marker.
+
+| Marker | When it exists | Check it before switching on |
+| --- | --- | --- |
+| `alex6511/aux-tender-api-v1` | Up to 0.3.1: whenever Bells and Whistles is installed. Unreleased: in development builds, only after the aux tender part has loaded. | An aux tender or a flexible connector, as [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) and [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#make-connectors-optional-with-no-warnings) show. |
+| `alex6511/flexible-connector-api-v1` | Unreleased: in development builds, only after flexible connectors have loaded. | A flexible connector. With B&W 0.3.1 and earlier, check the aux tender marker instead. |
+| `alex6511/driven-animation-api-v1` | Unreleased: in development builds, only after driven animation has loaded. | A driven animation in the `Script` form. |
+| `alex6511/tender-bell-api-v1` | Unreleased: in development builds, only after tender bells have loaded. | A TenderBell carrier. |
+| `alex6511/valve-gear-api-v1` | Unreleased: in development builds, only after the valve gear part of Bells and Whistles has loaded. | Valve gear. The editor companion's **Apply** writes this check for you; see [the valve gear proposal](/BellsAndWhistles-Docs/future-plans/valve-gear/#optional-activation-and-ordinary-fallback). |
+| `alex6511/steam-plant-api-v1` | Unreleased: in development builds with the steam plant. | A steam plant; see [Operating the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/). |
+
+**Unreleased.** In the Unity project, the development editor companion does these steps for you: see [B&W parts in this pack](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack).
+
+Keep these points in mind:
+
+- **A component kind of Bells and Whistles can't be optional.** Only Bells and Whistles registers the `alex6511.DrivenAnimation` kind and the legacy `FlexibleConnector` kind. Without it, the game can't read a `Definitions.json` that uses either one, even when the component is switched off, so none of the pack's definitions load. For a part that must be optional, use the `Script` form with Script Asset `alex6511/DrivenAnimation` or `alex6511/FlexibleConnector` instead.
+- **Don't switch the part on by hand.** If you set `"enabled": true` in `Definitions.json` on a part that `Data.rl` switches on, players without Bells and Whistles get an error for that component, because the game then builds it and can't find its script.
+- **The game's editor doesn't run `Data.rl`.** A part that `Data.rl` adds as a whole component isn't in the editor, so you can't see or edit it there. A part written switched off in `Definitions.json` is in the editor. Unreleased: in development builds after 0.3.1, the editor's preview shows it, and saving keeps it off. See [Optional parts in the editor's preview](/BellsAndWhistles-Docs/editor-authoring/#optional-parts-in-the-editors-preview).
+- **Keep the valve gear component where Apply writes it.** If you move it into `Data.rl` as a whole component and then run **Apply** again, Apply writes it into `Definitions.json` again. With Bells and Whistles, the section then has two valve gear declarations, and the runtime rejects them as duplicates.
 
 ## Object and array forms of components
 

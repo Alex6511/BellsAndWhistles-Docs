@@ -94,6 +94,8 @@ Here is the proposed AE-style mapping. The empty physical inputs are intentional
 
 `example/compound-locomotive` is a placeholder. The AE test-bed integration would target `eilelwen/vgn-ae-ls` and verify its additional engine identifier `low_pressure`. Names such as `hp`, `lp`, `front`, and `rear` are author-chosen references inside this example; the simulation must not infer physics from those names.
 
+An `engineSet` identifier must match the engine set's `identifier` in the locomotive definition exactly, letter case included. **Unreleased:** in the development build, a binding that names an engine set the locomotive does not have gives `No engine set Low_Pressure for this binding.` When the name differs from one engine set only in letter case, the message goes on with a sentence that names that engine set and the spelling to write. Binding one engine set twice gives `Engine set low_pressure is bound twice`, and binding the main engine twice gives `The main engine is bound twice`.
+
 The 215 psi value is a starting point from the AE's authored boiler setting, not a calibrated receiver pressure. A fixed pressure value already present in an additional native engine definition would not replace the receiver model. Pressure field names distinguish gauge pressure from absolute pressure; dimensions and energy fields carry their units. The final field layout and supported input units remain open for review.
 
 Additional valve, feed, auxiliary, water-level, resource-binding, initial-state, and calibration information would be required for a complete plant. The profile above is not a minimum working configuration.
@@ -178,6 +180,8 @@ func modifyDefinitions(definitions) {
     // Keep the pack's unrelated definition changes here.
 }
 ```
+
+**Unreleased.** A steam plant Script component that is off in `Definitions.json` stays off in the in-game editor, even when your `Data.rl` switches it on.
 
 The marker name and schema contract need final agreement. A package-version check alone should not turn an incompatible schema on. The intended fallback is silent ordinary operation when support is absent; a malformed explicitly activated plant should instead produce an actionable error, not quietly simulate a different locomotive.
 

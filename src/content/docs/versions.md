@@ -55,3 +55,17 @@ For a compatibility or testing correction, append `--railroader "corrected compa
 ## Publication boundary
 
 The docs site is built entirely from this public repository. Release gates in the private code repository read the public manifest and deployed archive; the public workflow has no private repository token. Keep private code PR links and implementation evidence in the private code PR. Public documentation should describe supported behavior and public validation limits.
+
+
+## Rights and practice files
+
+**Bells and Whistles. All rights reserved.** This includes the mod, Blender add-on, Unity companion and original guides and illustrations.
+
+The following practice assets are dedicated under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- The two teaching rigs, `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend`.
+- The original bench model, `ValveGearPractice.blend`, and its four matching exports, `Ordinary.fbx`, `Reverse.fbx`, `Neutral.fbx` and `Forward.fbx`.
+
+Existing practice packs and starter assets marked CC0 1.0 keep that dedication. It excludes the tools that create them and other models or exports with the same filenames.
+
+Third-party works retain their own terms and notices. The A-19 and other LLW assets belong to their respective owners. Showing them in the tutorial grants no rights to those assets.

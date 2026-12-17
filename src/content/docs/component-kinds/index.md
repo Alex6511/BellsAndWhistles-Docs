@@ -162,7 +162,7 @@ The kind can be used in any pack, not only in the one that declares it. A pack t
 
 ## When something is wrong
 
-Bells and Whistles reads `ComponentKinds.json` from every enabled pack each time the game loads the mod set. Mistakes appear in the game's **Messages** panel under the declaring pack. A kind with a mistake is not registered. If any of your cars use that kind, your `Definitions.json` then fails to load as well, so fix the first message first.
+Bells and Whistles reads `ComponentKinds.json` from every enabled pack each time the game loads the mod set. Mistakes appear in the game's **Log** window under the declaring pack. A kind with a mistake is not registered. If any of your cars use that kind, your `Definitions.json` then fails to load as well, so fix the first message first.
 
 A kind is refused when:
 

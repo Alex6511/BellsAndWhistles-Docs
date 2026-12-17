@@ -8,7 +8,7 @@ Use it for parts that move with the locomotive, such as a mechanical lubricator'
 
 The component is built into Bells and Whistles; its kind is `alex6511.DrivenAnimation`.
 
-Without Bells and Whistles, the game can't read a `Definitions.json` that uses this kind. So none of that pack's definitions load. List `alex6511/bells-and-whistles` under `dependencies.required` in your `Info.json`.
+Without Bells and Whistles, the game can't read a `Definitions.json` that uses this kind, even when the component is switched off. So none of that pack's definitions load. List `alex6511/bells-and-whistles` under `dependencies.required` in your `Info.json`. For a pack that must also load without Bells and Whistles, use the `Script` form described below, switched off, and switch it on from the pack's `Data.rl`. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional). **Unreleased:** in development builds after 0.3.1, check `alex6511/driven-animation-api-v1` there. It exists only while driven animation has loaded.
 
 ## What the model needs
 
@@ -17,9 +17,15 @@ The standard Script authoring surface is also available: use `"kind": "Script"`,
 - The clip must be in the **AnimationMap** of the model part the component is on, the same as for the game's PropertyAnimation and ToggleAnimation components.
 - For continuous motion (Speed mode), set the clip to loop in Unity. Bells and Whistles only sets how fast the clip plays; a clip that doesn't loop stops at its last frame.
 
+**Unreleased.** In the in-game editor of development builds after 0.3.1, a Script component with Script Asset `alex6511/DrivenAnimation` shows the settings below as fields, the same as the component kind. See [Fields for the B&W Script Assets](/BellsAndWhistles-Docs/editor-authoring/#fields-for-the-bw-script-assets).
+
+The **Animation** field lists the clips of the model. If the clip named in `Definitions.json` isn't one of them, the field shows `<None>`, or `Loading...` until the model's clips are loaded, but the file keeps the name you wrote until you choose an entry. Check that the name matches a clip in the model's AnimationMap.
+
+A driven animation that is off in `Definitions.json` is built in the editor's preview when your pack has a `Data.rl`, and it follows its input there. A line above its **Enabled** box says so, and saving keeps it off.
+
 ## Add a Driven Animation component
 
-In the editor, choose **Add Component → Driven Animation**. In `Definitions.json`, add a component with `"kind": "alex6511.DrivenAnimation"`.
+In the editor, choose **Add Component → Driven Animation**. In development builds after 0.3.1, the entry is called **Driven Animation (pack needs B&W)**. In `Definitions.json`, add a component with `"kind": "alex6511.DrivenAnimation"`. A pack that uses this kind does not load without Bells and Whistles, even when the component is switched off. For a pack that must also load without it, use the Script form above, and see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 ```json
 "lubricator": {
@@ -52,7 +58,7 @@ Moving the reverser at the same speed leaves this example’s stroke unchanged. 
 | `keyframes` | none | A list of `{ "input": ..., "output": ... }` pairs. |
 | `extrapolate` | `false` | Below the first keyframe or above the last, `false` keeps that keyframe's output. `true` continues the slope of the end segment. |
 | `mirrorNegative` | `false` | `true` reads a negative input as positive and negates the output, so reversing plays the same motion backwards. |
-| `timeTolerance` | `0.01` | Time mode only: how close, in seconds, the clip must get to its target before it stops. |
+| `timeTolerance` | `0.01` | Time mode only: how close, in seconds, the clip must get to its target before it stops. Unreleased: not used for input `reverser` on a steam locomotive. |
 
 `mode`, `input` and `source` can be written as names (`"fuelConsumption"`) or as numbers. The table above gives the numbers for `mode` and `source`, and the [Inputs](#inputs) table gives them for `input`. The editor saves all three as names.
 
@@ -63,7 +69,7 @@ Moving the reverser at the same speed leaves this example’s stroke unchanged. 
 | `speed` | 0 | Speed in mph. Never negative. |
 | `velocity` | 1 | Speed in mph, positive when the car moves toward its F end and negative toward its R end. |
 | `throttle` | 2 | Throttle from 0 to 1. On a steam engine this is the regulator; on a diesel, the notch divided by 8. |
-| `reverser` | 3 | Reverser from -1 to 1. |
+| `reverser` | 3 | Reverser from -1 to 1. Unreleased: on a steam locomotive, this is the value the cab reverser lever shows, so a part moves with the lever and the valve gear. |
 | `fuelConsumption` | 4 | The steam engine's coal-equivalent demand rate, or the diesel prime mover's fuel rate. This is not an oil/wood load debit. |
 | `waterConsumption` | 5 | How fast a steam engine is using water. |
 
@@ -79,6 +85,8 @@ Start with a keyframe at input 0, such as `{ "input": 0, "output": 0 }`. Then ad
 2. It finds the two keyframes on either side of that input and draws a straight line between them. Keyframes are sorted by input, so their order in the list doesn't matter. If two keyframes share an input, the later one wins.
 3. In Speed mode, the result is how fast the clip plays: `1` is normal speed, `2` is twice as fast, `0` is stopped, and a negative number plays it backwards.
 4. In Time mode, the result is a point in the clip, in seconds. The part plays at normal speed, forwards or backwards, until it's within `timeTolerance` of that point, then stops. Points before the start or after the end of the clip are moved to the start or end.
+
+**Unreleased.** In development builds after 0.3.1, a steam locomotive's `reverser` input is the value the cab reverser lever shows. The game eases the lever to a new setting over about a quarter of a second, and the input follows it. With input `reverser` on a steam locomotive, a Time mode part therefore goes to its point at once in every frame instead of playing toward it at normal speed. Time mode cannot make such a part move more slowly than the lever. In Speed mode, the playback speed follows the eased input, so it changes smoothly. Every other input, and the reverser of a diesel, is read as before.
 
 ## Performance and multiplayer
 
@@ -104,7 +112,7 @@ A stoker on a tender, driven by the locomotive's coal use:
 }
 ```
 
-A cab indicator that follows the reverser. Its clip is 2 seconds long: the start shows full reverse, the middle shows mid gear and the end shows full forward.
+A cab indicator that follows the reverser. Its clip is 2 seconds long: the start shows full reverse, the middle shows mid gear and the end shows full forward. Unreleased: on a steam locomotive, the indicator moves with the cab lever, so a full change takes about a quarter of a second.
 
 ```json
 "cutoff-indicator": {
@@ -174,4 +182,5 @@ A few things work differently:
 
 - `throttle` and `reverser` on a car that isn't a locomotive read 0 instead of failing.
 - In Time mode, targets outside the clip are moved to its start or end, so the clip never keeps running past them.
+- Unreleased: a Time mode part driven by a steam locomotive's `reverser` follows the cab lever instead of playing at normal speed. See [How the output is worked out](#how-the-output-is-worked-out).
 - `source: "locomotive"` is new. It lets a part on a tender follow the locomotive's throttle, reverser, fuel or water use.
