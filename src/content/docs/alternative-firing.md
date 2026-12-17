@@ -8,6 +8,10 @@ This page describes the 0.3.0 interface. Require `alex6511/bells-and-whistles >=
 
 B&W 0.3.1 adds native **Bunker-C interchange purchasing**, alongside diesel suppliers. Wood uses ordinary `rr/pulpwood` from any pulpwood provider. Haul either fuel to a finite receiving facility, then refuel through its authored outlet. See [fuel supply and loader examples](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-unreleased-follow-up); the published 0.3.0 ZIP does not include the new oil sellers.
 
+**Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
+
+If you're using the [Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and use **Requires Bells and Whistles**. Check the slots below before you build.
+
 ## Declare the firing type
 
 Add one enabled carrier to the **locomotive**, not its tender:
@@ -42,7 +46,7 @@ The car needs **separate fuel and water slots**:
 | Fuel | Required load ID | Slot units |
 | --- | --- | --- |
 | Bunker-C | `toolshed/bunker-c` | `Gallons` |
-| Wood | `rr/pulpwood` | Match the native load's units |
+| Wood | `rr/pulpwood` | `Pounds` in Railroader 0.6.3. Check the load definition if you use another version. |
 | Water | `rr/water` | `Gallons` |
 
 An oil tender's slots could be:

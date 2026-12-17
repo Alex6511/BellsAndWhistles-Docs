@@ -990,9 +990,15 @@ The intended results are:
 
 **Unreleased.** Under the selected pack, the companion says whether the pack loads without Bells and Whistles. It lists each B&W part in `Definitions.json` with its state, under **Parts**. This section is for the whole pack, not only for valve gear. If it reports nothing, you can leave it alone.
 
-To change it, choose one of the two, then **Review and apply**. The review lists every change before anything is written.
+**Burning oil or wood?** The only choice is **Requires Bells and Whistles**. Without B&W the game looks for coal. Check the slots on the tender, or on the engine if it carries its own fuel.
 
-- **Also loads without Bells and Whistles.** Each part is switched off in `Definitions.json`. A component kind such as `alex6511.DrivenAnimation` becomes a Script component with the same settings under `parameters`. One generated block in `Scripts/Data.rl` switches each part on when Bells and Whistles has loaded its feature. `alex6511/bells-and-whistles` leaves `dependencies.required` in `Info.json`.
+- **Oil** needs `toolshed/bunker-c` in gallons. **Wood** needs `rr/pulpwood` in pounds in Railroader 0.6.3.
+- Give **water** its own `rr/water` slot in gallons.
+- The companion flags a missing, duplicate or mismatched slot. Fix it in [the fuel car's definition](/BellsAndWhistles-Docs/alternative-firing/#configure-the-fuel-car), then choose **Refresh packs**. Check tenders in other packs and changes made by scripts yourself. Apply leaves the slots alone.
+
+Choose **Review pack changes**. Read the list, then choose **Apply**.
+
+- **Also loads without Bells and Whistles** is available for packs without oil or wood firing. Each part is switched off in `Definitions.json`. A component kind such as `alex6511.DrivenAnimation` becomes a Script component with the same settings under `parameters`. One generated block in `Scripts/Data.rl` switches each part on when Bells and Whistles has loaded its feature. `alex6511/bells-and-whistles` leaves `dependencies.required` in `Info.json`.
 - **Requires Bells and Whistles.** The parts are switched on, the generated block is removed, and `alex6511/bells-and-whistles` is added to `dependencies.required`.
 
 Good to know:
@@ -1002,9 +1008,9 @@ Good to know:
 - Lines you write inside the generated block go when the companion writes the block again. The review names them first, here and in the valve gear step.
 - Changing from **Requires** to **Also loads without** and back does not give the same bytes: parts keep `"enabled": true`, converted components keep the Script form, and `load.after` keeps its entry. The pack reads the same in the game.
 
-**The review of valve gear begins with "This pack does not load without Bells and Whistles"?** A component in `Definitions.json` uses a component kind that only Bells and Whistles provides, such as `alex6511.DrivenAnimation`. Without Bells and Whistles the game cannot read that file, even when the component is switched off, so none of the pack's cars load. The message names each such component. Choose **Cancel**, come to this section and choose one of the two above: the first writes the component as a Script component with the same settings, the second makes the pack ask for Bells and Whistles.
+**Seeing “This pack does not load without Bells and Whistles”?** Choose **Cancel** and check the named parts. For example, the game needs B&W to read `alex6511.DrivenAnimation` even when the part is off. If your pack can run without B&W, choose **Also loads without Bells and Whistles** to convert that part. Otherwise choose **Requires Bells and Whistles**.
 
-After it, build the pack again in **Railroader → Asset Packs**.
+Build the pack again in **Railroader → Asset Packs**.
 
 ### If the locomotive stays on ordinary gear
 
