@@ -10,7 +10,7 @@ B&W 0.3.1 adds native **Bunker-C interchange purchasing**, alongside diesel supp
 
 **Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
 
-If you're using the [Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and use **Requires Bells and Whistles**. Check the slots below before you build.
+If you're using the [Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and look for **Requires Bells and Whistles**. Choose **Review pack changes**, then **Apply** if you see changes. Check the version in `Info.json` yourself. The companion adds the mod ID without a minimum version. Check the slots below before you build.
 
 ## Declare the firing type
 
@@ -39,9 +39,9 @@ For wood, change `fuel` to `wood` and supply the appropriate fuel-car ID. This i
 
 ## Configure the fuel car
 
-The game resolves the fuel car, including a tender or a locomotive carrying its own fuel. If `fuelCarDefinition` is present it must match that resolved car.
+The game resolves the fuel car, including a tender or a locomotive carrying its own fuel. If you set `fuelCarDefinition`, use the full ID, such as `example/oil-tender`. Leave it out if the engine can use several tenders. Check the slots on each one.
 
-The car needs **separate fuel and water slots**:
+Give the car separate slots for fuel and water. If the engine carries its own fuel, keep just these two slots.
 
 | Fuel | Required load ID | Slot units |
 | --- | --- | --- |
