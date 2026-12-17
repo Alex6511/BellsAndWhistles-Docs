@@ -37,5 +37,5 @@ This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`
 
 ## Check the result
 
-1. Load a game without Bells and Whistles. The aux car should appear and work as a normal water car, with nothing new in the Messages panel.
+1. Load a game without Bells and Whistles. The aux car should appear and work as a normal water car, with nothing new in the game's **Log** window.
 2. Install Bells and Whistles. The Customize panel shows **Auxiliary Tender**. With the aux car coupled behind the AE's tender, the tender refills from it.

@@ -14,7 +14,7 @@ If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.
 
 - Native TenderBell and FlexibleConnector carriers keep their settings under `parameters`.
 - Legacy `kind: "FlexibleConnector"` still needs B&W as a required dependency; a carrier can be optional when the pack works without its visual effect.
-- Driven Animation and pack-defined component kinds require B&W.
+- The Driven Animation component kind and pack-defined component kinds require B&W.
 - The optional aux-water-car pattern still uses a disabled AuxTender carrier, a load-order hint and a marker check. That pattern does not make unconditional B&W module imports optional.
 - Tender bells with real Bell components and locomotives with both horn and whistle can receive their default behavior without an extra configuration carrier.
 
@@ -27,7 +27,7 @@ Use [the dependency table](/BellsAndWhistles-Docs/authors/#set-up-your-packs-inf
 3. Use [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) carriers for new definitions. Existing geared sidecars and configured legacy oil bindings remain migration inputs.
 4. Supply your own native mechanical AudioClip if you want gear-loop audio. B&W does not distribute the original gear-noise recording.
 5. Remove the superseded standalone geared/firing executable providers from the enabled mod set. B&W detects recognized overlapping providers, including ones loaded later, and disables its overlapping behavior rather than applying it twice.
-6. Check the Messages panel for duplicate declarations, invalid profiles, missing dependencies/assets and incompatible fuel loads.
+6. Check the game's **Log** window for duplicate declarations, invalid profiles, missing dependencies/assets and incompatible fuel loads.
 
 A Data.rl patch can add a native declaration to another pack's locomotive. Set the geared carrier's `assetPack` to the pack providing the audio, and require both the target content pack and any external audio provider.
 

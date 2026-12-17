@@ -101,6 +101,12 @@ Point the car's water `LoadTarget` and `LoadAnimation` components at that slot w
 
 Do not give the aux car a `carType` starting with `LT`; the game treats those as locomotive tenders.
 
+**To let players buy the car,** three things must be right in its definition, because the game offers a car for sale only then:
+
+- `basePrice` is above 0.
+- `visibleInPlacer` is not `false`. It is on when you leave it out.
+- `carType` does not start with `LT`. Use `AUX`, for example. A type that starts with `X`, `H`, `T`, `F` or `G` makes the game count the car as a freight car.
+
 :::tip[Use the in-game editor]
 
 You can make these changes in Railroader's in-game car editor instead of editing `Definitions.json`. Follow [Aux tender](/BellsAndWhistles-Docs/editor-authoring/#aux-tender) in the in-game editor guide.
@@ -146,9 +152,9 @@ if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
 
 Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `definitions.merge` call for each aux car or livery in your pack. If you use the block, put every call inside it.
 
-`alex6511/aux-tender-api-v1` is a marker that only Bells and Whistles defines, so the component turns on exactly when the script exists. It is an empty texture definition, so it never shows up in any in-game menu. Looking up a missing definition returns nothing and logs nothing.
+`alex6511/aux-tender-api-v1` is a marker that only Bells and Whistles defines, so the component turns on exactly when the script exists. It is an empty texture definition, so it never shows up in any in-game menu. Looking up a missing definition returns nothing and logs nothing. **Unreleased:** in development builds after 0.3.1, the marker exists only while the aux tender part of Bells and Whistles has loaded. Flexible connectors and driven animations have their own markers there; see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
-Write the lookup as `_getDefinition`, with the leading underscore. Railroader 0.6.3 has no `getDefinition`. A `Data.rl` that calls it stops with an error in the Messages panel, and the component stays off even when Bells and Whistles is installed. If you copied an earlier form of this example, change that one name.
+Write the lookup as `_getDefinition`, with the leading underscore. Railroader 0.6.3 has no `getDefinition`. A `Data.rl` that calls it stops with an error in the game's **Log** window, and the component stays off even when Bells and Whistles is installed. If you copied an earlier form of this example, change that one name.
 
 For a complete example for one car, see [the Virginian AE aux tender example](/BellsAndWhistles-Docs/aux-tender/example/).
 

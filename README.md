@@ -1,5 +1,7 @@
 # Bells and Whistles documentation
 
+**All rights reserved.** See [rights and practice files](LICENSE.md) for the CC0 1.0 exceptions and third-party notices.
+
 [Read the documentation](https://alex6511.github.io/BellsAndWhistles-Docs/).
 
 This public repository contains the versioned player and content-author guides, examples, and site configuration. The mod implementation is maintained in a separate private repository.

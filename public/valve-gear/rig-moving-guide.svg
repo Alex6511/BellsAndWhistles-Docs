@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 302" role="img" aria-labelledby="title">
+  <title id="title">The same wheel position with a moving guide at two reverser settings</title>
+  <rect width="960" height="302" rx="12" fill="#f3f6fa"/>
+  <path d="M480 22v258" stroke="#b9c6d4" stroke-width="2"/>
+  <defs>
+    <path d="M-20 -27h40v16h-40zm0 38h40v16h-40z" fill="#10766c" id="guide"/>
+    <g id="pin">
+      <circle r="18" fill="#fff" stroke="#813124" stroke-width="6"/>
+      <path d="M-27 0h54M0 -27v54" stroke="#152535" stroke-width="3"/>
+    </g>
+  </defs>
+  <g stroke="#bf5039" stroke-width="26" stroke-linecap="round">
+    <path d="M47 137L244 173M526 113L725 91"/>
+  </g>
+  <g stroke="#596878" stroke-width="14">
+    <path d="M244 173l172 30M725 91l172 -30"/>
+  </g>
+  <use href="#guide" transform="translate(364 194) rotate(10)"/>
+  <use href="#guide" transform="translate(876 64) rotate(-10)"/>
+  <use href="#pin" x="244" y="173"/>
+  <use href="#pin" x="725" y="91"/>
+  <path d="M244 203v32M725 121v114M364 226v9M876 97v138" stroke="#526073" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" fill="#152535" font-size="26" font-weight="bold">
+    <text x="28" y="45">−10°</text><text x="508" y="45">+10°</text>
+    <g text-anchor="middle">
+      <text x="244" y="268">Stem pin</text><text x="725" y="268">Stem pin</text>
+      <text x="364" y="268" fill="#12665f">Guide</text><text x="876" y="268" fill="#12665f">Guide</text>
+    </g>
+  </g>
+</svg>

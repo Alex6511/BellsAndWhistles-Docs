@@ -12,12 +12,13 @@ Connectors are visual only. They add no brake, steam, water or electrical simula
 
 When the car model loads, Bells and Whistles generates the connector between its two transforms. Then it simulates the connector as a chain of points while the connector is in view.
 
-**Unreleased.** In B&W 0.3.1 and earlier, every connector in view is simulated and redrawn in every frame. Development builds after 0.3.1 simulate a connector only while it moves:
+**Unreleased.** In B&W 0.3.1 and earlier, every connector in view is simulated and redrawn in every frame. Development builds after 0.3.1 simulate a connector only while its shape changes:
 
-- A connector whose two ends have stopped moving against each other, and whose shape has settled, is neither simulated nor redrawn. It wakes as soon as an end moves by more than half a millimetre or the car tilts.
+- A connector whose two ends have stopped moving against each other, and whose shape has settled, is neither simulated nor redrawn. It wakes as soon as an end moves by more than a millimetre or the car tilts.
+- On a moving train a connector swings with the cars. While it only swings, Bells and Whistles draws the swing without simulating the chain, whatever its length, set length or end directions. Slack, a coupling, a grade or a sharp curve brings the simulation back until the connector hangs evenly again. Four kinds of connector are simulated all the time, so use them only where you need them: one with `damping` above 0.93, one whose line between its ends is steeper than 45 degrees, one without `gravity`, and, near the camera, a rigid preset with a direction at an end.
 - Once its ends have held still for a while (at least one second up to 25 m, three seconds beyond, longer when many connectors move at once), a connector that is still creeping toward its settled shape usually comes to rest much sooner than with its `damping` alone. It rests in the same shape. This matters most with a low `gravity`: a slack hose with the `gravity` and `damping` of the steam pipe example below could otherwise creep for one to two minutes before it rests. While the ends move, and for at least that first while after they stop, `damping` works as you set it.
-- A connector whose ends have held still comes to rest after at most about a minute of its own simulation, even one that would otherwise keep moving. When many connectors move at once, at a low frame rate or in fast-forward, that can take several minutes. Its motion slows to a stop over its last half second of simulation (1.5 seconds beyond 25 m). Without this, a slack hose with a very low `gravity` whose end directions point at each other along its span could keep turning about the line between its ends. Such a hose does not move farther in its first minute than it would without this rule. A connector that is still creeping slowly when that minute ends is stopped short of its final shape. This shows mostly on connectors farther than 25 m from the camera.
-- A connector looks for its two transforms when it comes into view, and again only when a car model loads or a coupling opens or closes, on the host or on a multiplayer client. While a transform is missing, it looks again after about half a second, then after 1, 2 and 4 seconds, and then every 8 seconds.
+- A connector that is still settling after a minute keeps going until it hangs still. A few connectors can never settle: slack ones, about 1.8 m long or more, with a very low `gravity`, a small `maxBendDegrees` and end directions that point at each other. They keep turning about the line between their ends. **Avoid this in your pack: use more `gravity`, a larger `maxBendDegrees` or less `slack`.** The log names such a connector once for each preset. Until you change it, Bells and Whistles lets the connector hang down and stops it, usually after about five minutes up to 25 m from the camera and fifteen minutes beyond. Many of them together share a small amount of work, so that they don't slow the game down. Each then turns more slowly and is stopped later, after an hour or more with a hundred in view.
+- A connector looks for its two transforms when it comes into view, and again when a car model loads or a coupling opens or closes, on the host or on a multiplayer client. While a transform is missing, it also looks again when parts are added to or removed from the car that should hold it. With a `path` of two or more names, only parts directly under the last transform that it found count. If such changes follow each other quickly, it waits up to 8 seconds between two looks.
 - A connector now hangs the same at every frame rate, as it did at 60 frames a second. Before, it hung lower at low frame rates and higher at high ones. Its simulation always steps 1/60 of a second at a time, so above 60 frames a second its sag moves 60 times a second, and its ends follow their transforms in every frame.
 - Farther away a connector is simulated less often and drawn with fewer faces. See [detail by distance](#detail-by-distance).
 
@@ -31,8 +32,8 @@ Connectors use the game's air-hose culling. Bells and Whistles doesn't simulate 
 
 | Distance from the camera | Mesh | Simulation |
 |---|---|---|
-| Up to 25 m | As authored: `axialSegments` faces, `bezier` smoothing | 60 steps a second while it moves |
-| 25 m to the far level | At most 4 faces, one ring per simulated point | 20 steps a second while it moves: it swings and settles three times slower, and hangs the same |
+| Up to 25 m | As authored: `axialSegments` faces, `bezier` smoothing | 60 steps a second while its shape changes |
+| 25 m to the far level | At most 4 faces, one ring per simulated point | 20 steps a second while its shape changes: it swings and settles three times slower, and hangs the same |
 | Far level, up to 100 m | 3 faces, one ring per simulated point | None: the last shape is kept |
 | Off screen or beyond 100 m | Not drawn | None |
 
@@ -40,7 +41,7 @@ A connector moves to the far level when it is more than 65 m away, and back when
 
 The thinner meshes keep the tube's average width: their faces sit farther out, so the outline is as long as the round tube's. Seen from some angles a four-sided tube still looks up to a fifth narrower or a tenth wider than the round one. At every level the ends of the tube stay on their transforms in every frame.
 
-When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per frame. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later. The shared amount is per frame, not per second, so at low frame rates a large crowd of moving connectors swings more slowly and settles later.
+When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per second of game time. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later.
 
 With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom path through the simulated points. This makes the tube look smooth. The rigid presets use this curve by default.
 
@@ -52,7 +53,7 @@ With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom
 
 This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
 
-You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#flexible-connector) shows which type to choose for each parameter.
+You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#flexible-connector) shows which type to choose for each parameter. **Unreleased:** in development builds after 0.3.1, the editor shows the parameters of a `Script` carrier as fields, so you don't choose types. A flexible connector that is off in `Definitions.json` is shown in the preview when your pack has a `Data.rl`. A line above its **Enabled** box says so, and saving keeps it off.
 
 The examples on this page use the 0.6.0 object form of `components`. [Object and array forms of components](/BellsAndWhistles-Docs/authors/#object-and-array-forms-of-components) explains both.
 
@@ -126,7 +127,7 @@ To name a part on an engine set, start the `path` with `@engineSet:<identifier>`
 - The names after `@engineSet:<identifier>` start from that engine set's body. A single name is searched for anywhere under it.
 - It works with every `car`. A tender can reach the locomotive's engine set with `"car": "locomotive"` and a path that starts with `@engineSet:<identifier>`.
 - You can write `"car": "@engineSet:<identifier>"` instead. It means that engine set on the car that has the component, so it can't name another car.
-- If the car has no engine set with that identifier, the connector is not drawn. When the endpoint is on the car that has the component, Bells and Whistles logs a warning.
+- If the car has no engine set with that identifier, the connector is not drawn. When the endpoint is on the car that has the component, Bells and Whistles logs a warning. If the identifier differs from one of the car's engine sets only in letter case, the warning goes on with a sentence that names that engine set, for example `"Low_Pressure" differs from the engine set "low_pressure" only in letter case. Engine set names must match exactly: write "low_pressure".`
 
 The connector follows both bodies as they move apart on a curve, in the same way as a connector between two coupled cars.
 
@@ -197,6 +198,8 @@ A path string always names a transform on the car that has the component. To rea
 | `rotation` | Optional Euler angles, in degrees. The endpoint's local +Z is the direction in which the connector leaves it. For the end endpoint, +Z usually points back toward the connector. |
 | `useTransformRotation` | `true` honours the transform's own rotation: the connector leaves the endpoint along the transform's own +Z, turned by `rotation`. It is `true` by default when you set `rotation`, and `false` otherwise. With `false`, `rotation` has no effect. |
 
+**Unreleased.** In the in-game editor of development builds after 0.3.1, a rotation you change while **Use Transform Rotation** isn't ticked is saved, with the box saved unticked. It isn't used until you tick the box. Set it back to zero and it is taken out again.
+
 ### Other parameters
 
 These also go in `parameters`, next to `start` and `end`.
@@ -242,7 +245,7 @@ To use the preset's value, leave the parameter out. These values mean the same a
 - A negative number for `stiffness`, `damping`, `gravity` or `maxBendDegrees`. Zero is a real value for these four: it means no stiffness, no damping, no gravity or no bend limit.
 - An empty `preset`, `curve`, `material` or `color`.
 
-The legacy kind has always worked this way, because the in-game editor saves `-1` or `0` in every field you leave alone.
+The legacy kind has always worked this way, because the in-game editor saves `-1` or `0` in every field you leave alone. **Unreleased:** in development builds after 0.3.1, the editor shows the same fields for a `Script` carrier, but saves only the fields you change. A field that you change and then set back to `-1` is saved as `-1`, which means the same as leaving it out.
 
 **Unreleased change.** In B&W 0.3.0 and 0.3.1, a `Script` carrier uses a zero or a negative number as written, held to the range above. A legacy component copied into a carrier with its `-1` and `0` values therefore changes shape. Development builds after 0.3.1 read both forms by the rule above.
 
@@ -305,7 +308,7 @@ An enabled carrier logs a script-resolution error on each car when the player do
     }
     ```
 
-    `alex6511/aux-tender-api-v1` is a definition that only Bells and Whistles adds. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#opt-a-car-in) explains this check.
+    `alex6511/aux-tender-api-v1` is a definition that only Bells and Whistles adds. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#opt-a-car-in) explains this check. **Unreleased:** development builds after 0.3.1 also have `alex6511/flexible-connector-api-v1`, which exists only while flexible connectors have loaded. Check that one in a pack for those builds.
 
 3. In `Info.json`, make your pack load after Bells and Whistles, so the check can see it:
 
@@ -372,7 +375,9 @@ A pack that uses this kind can't load its cars without Bells and Whistles. List 
 
 Bells and Whistles registers this kind with the game's own component parser. These entries therefore also work from another pack's `Data.rl`. You don't need Library of Stuff or any other mod.
 
-The in-game editor lists **Flexible Connector** under **Add Component**. It can edit and save these entries.
+The in-game editor lists **Flexible Connector** under **Add Component**, in development builds after 0.3.1 as **Flexible Connector (pack needs B&W)**. It can edit and save these entries.
+
+**Unreleased.** In development builds after 0.3.1, for each end, the editor saves the rotation when **Use Transform Rotation** is ticked. It also saves the rotation when the box isn't ticked and the rotation isn't zero, so a rotation you set before ticking the box is kept; it isn't used until you tick the box. If the component also has the older `startRotation` or `endRotation`, a rotation with the box unticked isn't saved, so the older rotation still applies.
 
 If the game ever rejects the registration, Bells and Whistles uses a fallback. It removes these entries from the `Definitions.json` text before the game's own parser reads it. The connectors still draw, but the editor and `Data.rl` can't use them in that case.
 

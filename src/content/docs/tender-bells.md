@@ -54,6 +54,8 @@ List `alex6511/bells-and-whistles` under `dependencies.optional` in your pack's 
 
 Without the mod, your cars still load, but each car with a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is) logs a script-resolution error.
 
+**Unreleased.** To ship a TenderBell carrier that logs nothing without Bells and Whistles, ship it with `"enabled": false` on the Script component, and switch it on in `Data.rl` when `alex6511/tender-bell-api-v1` exists. Development builds after 0.3.1 have that marker.
+
 ## Routing with the TenderBell carrier
 
 You don't need a carrier. Without one, the tender bell mirrors the locomotive bell, unless a [legacy marker](#legacy-routing-markers) selects headlight routing.
