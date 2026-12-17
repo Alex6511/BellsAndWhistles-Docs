@@ -974,6 +974,8 @@ If you change the valve gear in the game's editor, bring the edits into Unity wi
 
 ### Optional activation and ordinary fallback
 
+This fallback works for packs that can run without B&W. For an oil or wood burner, go straight to [B&W parts in this pack](#bw-parts-in-this-pack).
+
 `Scripts/Data.rl` is a file Railroader reads as it loads your pack. **Apply** creates it if needed. If the pack already has a startup function, the companion adds a check there for compatible B&W support and keeps the pack’s other instructions. Players without that support get the ordinary driver animation. **Unreleased:** the companion adds one call there to its generated block, which switches each part on only when Bells and Whistles has loaded that part's feature.
 
 If **Apply** stops with a message about `Data.rl`, keep the original file. Send the exact message, the pack name and the locomotive name to whoever maintains your pack’s script or to the companion maintainer. The review stops before changing the pack when it cannot safely add the check.
@@ -1004,7 +1006,7 @@ Choose **Review pack changes**. If you see changes, read the list and choose **A
 Good to know:
 
 - The horn selector stays switched off in both: Bells and Whistles reads it while it is off.
-- Check your own `Data.rl` by hand. The companion can spot a quoted `scriptAsset` name or simple strings joined with `+`. If it flags a name worked out by the script, check that line. Use a quoted name to get the optional choice back if the pack has no burner.
+- Check your own `Data.rl` by hand. The companion can spot a quoted `scriptAsset` name or simple strings joined with `+`. If your script builds the name some other way, check the line the companion flags. Use a quoted name to get the optional choice back if the pack has no burner.
 - The companion leaves your own script outside the generated block alone. A line inside `if definitions._getDefinition("<marker>") != null { }` for its own feature runs only when Bells and Whistles has loaded that feature. For a line without it, the companion shows the `if` line to put around it.
 - Lines you write inside the generated block go when the companion writes the block again. The review names them first, here and in the valve gear step.
 - Changing from **Requires** to **Also loads without** and back does not give the same bytes: parts keep `"enabled": true`, converted components keep the Script form, and `load.after` keeps its entry. The pack reads the same in the game.

@@ -10,7 +10,7 @@ B&W 0.3.1 adds native **Bunker-C interchange purchasing**, alongside diesel supp
 
 **Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
 
-If you're using the [Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and look for **Requires Bells and Whistles**. Choose **Review pack changes**, then **Apply** if you see changes. Check the version in `Info.json` yourself. The companion adds the mod ID without a minimum version. Check the slots below before you build.
+**Unreleased Unity companion.** In the [companion window](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and look for **Requires Bells and Whistles**. Choose **Review pack changes**, then **Apply** if you see changes. Check the version in `Info.json` yourself. The companion adds the mod ID without a minimum version. Check the slots below before you build.
 
 ## Declare the firing type
 
