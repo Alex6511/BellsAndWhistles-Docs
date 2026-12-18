@@ -2,7 +2,7 @@
 title: "Set up Bells and Whistles features in the in-game editor"
 ---
 
-You can set up the bell, connector, horn and auxiliary-tender features below in Railroader's car editor, without editing `Definitions.json` by hand. The features in the table below use the game's own **Script** component. The editor can't create the small `Data.rl` file that the aux tender uses, so this page gives it below.
+Use Railroader’s car editor to add these Bells and Whistles (B&W) features without editing `Definitions.json` by hand. Each uses the game’s **Script** component. The auxiliary tender also needs the short `Data.rl` file shown below. The editor cannot create that file.
 
 | Feature | Goes on | Script Asset |
 | --- | --- | --- |
@@ -13,7 +13,9 @@ You can set up the bell, connector, horn and auxiliary-tender features below in 
 
 Driven Animation plays an animation clip driven by a car's speed or a locomotive's throttle, reverser, fuel use or water use. It has both an editor component kind and a standard Script carrier (`alex6511/DrivenAnimation`).
 
-Add Driven Animation with **Add Component → Driven Animation**. In development builds after 0.3.1, the entry is called **Driven Animation (pack needs B&W)**. [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) explains its settings. A pack that uses that component kind doesn't load without Bells and Whistles. For a pack that must also load without it, add a Script component with Script Asset `alex6511/DrivenAnimation` instead, and see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+For a pack that requires B&W, use **Add Component → Driven Animation**. Development builds after 0.3.1 label it **Driven Animation (pack needs B&W)**. See [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) for the settings.
+
+If your pack needs to load without B&W, use a **Script** component with Script Asset `alex6511/DrivenAnimation` and follow [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) on locomotives, and [FuelStorage/FuelOutlet](/BellsAndWhistles-Docs/fuel-services/) on props. Their guides give the nested parameters and prerequisites. [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) can construct these declarations in Data.rl.
 
@@ -27,7 +29,7 @@ The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam]
 
 1. Open **Editor**, pick your mod, and select the car.
 2. Choose **Add Component → Script**.
-3. Give it a clear **Name**. Renaming doesn't change the component's ID. The editor set the ID from the default name when you added the component, so it starts as `script` (or `script-2`, …). If something refers to the component by ID, as the aux tender's `Data.rl` does, set the ID yourself in the component's ID field.
+3. Give it a clear **Name**. Renaming preserves the component’s identifier (ID). The editor set the ID from the default name when you added the component, so it starts as `script` (or `script-2`, …). If something refers to the component by ID, as the aux tender's `Data.rl` does, set the ID yourself in the component's ID field.
 4. In **Script Asset**, type the asset from the table above exactly as shown. It is case-sensitive and needs the `alex6511/` part.
 5. Under **Parameters**, add an entry for each setting you want, set its key, and choose its type (text, whole number, decimal, true/false, list or group). Leave out any setting where the default suits you.
 6. Leave **Enabled** ticked, except for the horn selector and the aux tender (see below).
@@ -41,9 +43,11 @@ The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam]
 - When you save, the editor writes only the settings whose fields you changed. Every other key stays as it was written.
 - If you change **Script Asset** to or from one of these four, the fields change with it.
 
-If Bells and Whistles can't read a component's parameters as they are written, the editor shows its own list of keys, types and values for them. A line above the list says why. The line names the setting to fix and what it should be, for example `mode "bogus" is not one of speed, time.` Causes are, for example: a key in the wrong case, two keys that differ only in case, a value of the wrong type, a number written as `"NaN"` or `"Infinity"` (except in the valve gear's throw settings, below), or a spelling from before 0.3.0. Fix it in the list, and the fields come back.
+If B&W can’t read a parameter, the editor shows the raw keys, types and values. Read the message above the list. For example, `mode "bogus" is not one of speed, time.` tells you which setting failed and what it accepts.
 
-If Bells and Whistles reads a value but uses another one instead, for example a stiffness above 1, the fields stay. A line above them says what is used. The line follows your edits: when you leave a field, it appears or goes with its cause.
+Check the spelling and capitalization of each key. Look for duplicate keys that differ only in case, an old spelling from before 0.3.0 or a value of the wrong type. Also check for numbers written as `"NaN"` or `"Infinity"`. The valve gear throw settings below have a separate rule. Correct the value in the list to bring back the usual fields.
+
+If B&W can read a value but limits it, the fields stay visible. For example, when stiffness exceeds 1, the message shows the value B&W uses. The message updates when you leave the field.
 
 A value you type into a field never takes the fields away. If its reader refuses or corrects it, for example a driven animation's **Time Tolerance** below 0, the fields stay and a line above them gives the reason, so you can correct it in the same field. A number field doesn't take a value that isn't a finite number: when you leave the field, it shows the earlier value again.
 
@@ -51,7 +55,13 @@ A value you type into a field never takes the fields away. If its reader refuses
 
 The first time you change a field of a valve gear Script component, the editor also saves `schemaVersion` 1 and `engineSetIdentifier` if they are missing. Bells and Whistles needs both to read the valve gear. `engineSetIdentifier` is saved empty, which means the locomotive's own drivers. While the valve gear's settings can't be read as written, a line above its fields, or above the list, gives the reason. The line changes when you leave a field.
 
-A valve gear has three more fields, in degrees: **Take Throw**, **Neutral Offset** and **Throw Limit**. Each one is empty while `Definitions.json` doesn't have it, and emptying it takes it out of the file. Type the number with a point or a comma. Text that isn't a number isn't saved: when you leave the field, it shows the value the file keeps. A value that `Definitions.json` holds as text, such as `"30"` or `"NaN"`, is shown in quotes. The fields stay, and the line above them says which setting must be a number of degrees. Type the number to correct it.
+The three valve gear fields use degrees. Enter **Take Throw**, **Neutral Offset** and **Throw Limit** with a decimal point or comma.
+
+| What you see | What it means |
+| --- | --- |
+| Empty field | The setting is absent from `Definitions.json`. Clear a field to remove the setting. |
+| The old value returns when you leave a field | The editor could not save the text as a number. |
+| A quoted value such as `"30"` or `"NaN"` | The file contains text. Read the message above the fields, then enter a number of degrees. |
 
 Valve gear is a [future plan](/BellsAndWhistles-Docs/future-plans/valve-gear/). [Throw settings](/BellsAndWhistles-Docs/future-plans/valve-gear/#throw-settings) explains the three numbers.
 
@@ -97,7 +107,9 @@ Every parameter except `start` and `end` is optional; the preset fills in the re
 
 **Unreleased.** This needs a development build after 0.3.1.
 
-The editor has no list to pick a connector's transform from. You type `car` and each name of `path` yourself. To reach a part on an additional engine set, add `@engineSet:<identifier>` as the first entry of `path`, then the transform names from that engine set's body. `<identifier>` is the engine set's **Identifier** on the locomotive, typed exactly, with the same capital letters. If it differs from an engine set's identifier only in letter case, the warning that Bells and Whistles logs names the engine set and the spelling to write.
+Enter `car` and each name in `path` by hand. The editor has no transform picker.
+
+For a part on another engine set, start `path` with `@engineSet:<identifier>`. Replace `<identifier>` with the exact **Identifier** from the locomotive definition. Then add the transform names starting at that engine set’s body. If only the capitalization differs, the B&W log shows the spelling to use.
 
 This is the text the game saves when you choose **EngineSet: …** in another component's **Parent Body** list. You can copy a path from such a component in `Definitions.json`.
 
@@ -174,7 +186,9 @@ Do all three steps. They also keep the car loading cleanly for players without B
 
 The game doesn't run any pack's `Data.rl` in its editor. A part that your `Data.rl` switches on is therefore off in the editor, and a part that `Data.rl` adds as a whole component isn't in the editor at all.
 
-**Unreleased.** In development builds after 0.3.1, if your pack has a `Data.rl`, the editor's preview shows a valve gear, flexible connector, aux tender, driven animation or tender bell Script component that is off in `Definitions.json` as if it were on. It does so whether or not your `Data.rl` switches that part on, so check in the game that it switches on each part you expect. A line above the part's **Enabled** box reads: "Off in Definitions.json. The editor doesn't run this pack's Data.rl, which can switch it on, so the preview shows it. Saving keeps it off."
+**Unreleased change after 0.3.1.** If the pack contains `Data.rl`, the editor shows disabled valve gear, flexible connector, auxiliary tender, driven animation and tender bell scripts as active in the preview. Saving leaves them disabled in `Definitions.json`.
+
+The editor never runs `Data.rl`. Check in the game that the script enables the parts you intended. The message above **Enabled** reads "Off in Definitions.json. The editor doesn't run this pack's Data.rl, which can switch it on, so the preview shows it. Saving keeps it off."
 
 The part's **Enabled** box stays unticked, and saving keeps it off. Don't tick **Enabled** to see the part. If you save it ticked, players without Bells and Whistles get an error for it. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 

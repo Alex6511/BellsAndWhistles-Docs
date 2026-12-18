@@ -5,17 +5,20 @@ description: A proposed B&W 0.4.1 workflow for authoring compound steam locomoti
 
 :::caution[Future plan — 0.4.1 target, always subject to change]
 
-This proposal targets **Bells and Whistles 0.4.1**. The target, scope, interfaces, defaults, and examples are **subject to change**. It is not a release commitment or a supported authoring API.
+Use this proposal to review how a locomotive pack could describe its steam circuit and cab controls. Bells and Whistles (B&W) would simulate the steam flow.
 
-The 0.4.1 development build implements the steam-plant carrier and a separate Virginian AE integration. The examples on this page preserve the original design sketches. For the implemented controls and validation status, read [Operating the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/).
+| What you want to check | Where to look |
+| --- | --- |
+| Working controls and test results | [Operating the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/) covers the 0.4.1 development build and the separate Virginian Class AE integration. |
+| Proposed pack settings | The design sketches below show the intended structure. They are incomplete. |
 
-The intended platform is Railroader's native mod system. A supported Railroader version/build range for this feature has not yet been established.
+The target is **B&W 0.4.1**, using Railroader’s native mod system. The team has yet to establish the supported game builds. The target, scope, interfaces, defaults and examples **may change**. This proposal makes no release commitment.
 
 :::
 
-The aim is to let an author describe a locomotive's steam circuit and controls, while B&W supplies the simulation. The Virginian AE would be the first real test bed; the format must also describe other Mallets, triplex arrangements, multiple low-pressure groups, and compounds with several cylinder banks driving the same wheels.
+The Virginian AE is the first test case. The proposed format also needs to cover other Mallets, triplex locomotives, multiple low-pressure groups and several cylinder banks driving the same wheels.
 
-This is a review of the **authoring workflow**. The JSON below is a proposed data sketch, and the Relay examples illustrate intended integration. They are deliberately incomplete and must not be shipped as a working configuration.
+Use the JavaScript Object Notation (JSON) examples to review the data layout. The Relay examples show how scripts could use that data. **Do not ship these sketches as working pack files.**
 
 ## What you would supply
 
@@ -49,7 +52,16 @@ Keep a worksheet with the value, original units, source, confidence, and any con
 
 Missing historical data is expected. Mark an estimate as an estimate and test its sensitivity; do not disguise a tuning value as a measured specification. Proposed validation should identify missing required inputs rather than silently inventing locomotive-specific geometry.
 
-For the AE, contemporary material records **30 × 32-inch HP cylinders**, **48 × 32-inch LP cylinders**, and rated tractive efforts of **147,200 lbf compound** and **176,600 lbf simple**. Those are historical calibration references, not a complete plant specification or drawbar-pull guarantee. See the [historical 2-10-10-2 articles and tables](https://wx4.org/to/foam/past/less_traveled2017/pdfs/ATSF%26Virgn2-10-10-2s_opt.pdf), particularly PDF pages 12–14. The [AE specification-diagram catalog entry](https://www.nwhs.org/archivesdb/detail.php?ID=125037) is a further archival lead; the entry alone does not verify drawing dimensions.
+The [historical 2-10-10-2 articles and tables](https://wx4.org/to/foam/past/less_traveled2017/pdfs/ATSF%26Virgn2-10-10-2s_opt.pdf) give these reference values for the AE on pages 12–14.
+
+| Measurement | Historical value |
+| --- | --- |
+| High-pressure (HP) cylinders | 30 × 32 inches |
+| Low-pressure (LP) cylinders | 48 × 32 inches |
+| Rated tractive effort, compound | 147,200 pounds-force (lbf) |
+| Rated tractive effort, simple | 176,600 lbf |
+
+Use the values for calibration. They do not specify the entire plant or guarantee drawbar pull. The [AE diagram catalog](https://www.nwhs.org/archivesdb/detail.php?ID=125037) can help you find the drawing. Check the drawing itself before using its dimensions.
 
 ## 2. Describe cylinder banks separately from driven groups
 
@@ -94,7 +106,15 @@ Here is the proposed AE-style mapping. The empty physical inputs are intentional
 
 `example/compound-locomotive` is a placeholder. The AE test-bed integration would target `eilelwen/vgn-ae-ls` and verify its additional engine identifier `low_pressure`. Names such as `hp`, `lp`, `front`, and `rear` are author-chosen references inside this example; the simulation must not infer physics from those names.
 
-An `engineSet` identifier must match the engine set's `identifier` in the locomotive definition exactly, letter case included. **Unreleased:** in the development build, a binding that names an engine set the locomotive does not have gives `No engine set Low_Pressure for this binding.` When the name differs from one engine set only in letter case, the message goes on with a sentence that names that engine set and the spelling to write. Binding one engine set twice gives `Engine set low_pressure is bound twice`, and binding the main engine twice gives `The main engine is bound twice`.
+Match `engineSet` to the engine set’s `identifier` in the locomotive definition, including capitalization.
+
+**Unreleased diagnostic messages**
+
+| Message | What to do |
+| --- | --- |
+| `No engine set Low_Pressure for this binding.` | Check the name. If only capitalization differs, the next sentence gives the exact spelling. |
+| `Engine set low_pressure is bound twice` | Keep one binding for that engine set. |
+| `The main engine is bound twice` | Keep one main engine binding. |
 
 The 215 psi value is a starting point from the AE's authored boiler setting, not a calibrated receiver pressure. A fixed pressure value already present in an additional native engine definition would not replace the receiver model. Pressure field names distinguish gauge pressure from absolute pressure; dimensions and energy fields carry their units. The final field layout and supported input units remain open for review.
 
@@ -106,7 +126,7 @@ Additional valve, feed, auxiliary, water-level, resource-binding, initial-state,
 | --- | --- |
 | Two-engine Mallet | Bind HP and LP banks to two driven groups and connect them through the appropriate receiver. |
 | Triplex or multiple LP groups | Add banks and driven groups, then describe the actual split supply and exhaust paths. Do not duplicate steam inventory merely because two banks share a receiver. |
-| Shared-wheelgroup compound | Point multiple banks at the same driven-group ID while keeping their inlet/exhaust paths separate. |
+| Shared-wheelgroup compound | Point multiple banks at the same driven-group identifier (ID) while keeping their inlet/exhaust paths separate. |
 | Simple engine | Connect its bank or banks directly to the relevant supply/exhaust circuit, without inventing a receiver or simpling apparatus. |
 
 The model would use the supplied graph and bindings, not an AE/Mallet/triplex name switch.
@@ -187,7 +207,7 @@ The marker name and schema contract need final agreement. A package-version chec
 
 If your pack requires the future simulation, or unconditionally imports a future B&W helper/runtime module, declare the eventual compatible B&W dependency. **Do not use `>=0.3.0` as a requirement for this feature.** The 0.4.1 target does not establish a supported dependency range today. An unconditional import remains unconditional even if the function call is inside a marker check.
 
-For a required integration, `BWAuthoring.steamPlant(parameters)` is the proposed convenience constructor. It would produce the same declaration; it would not create the locomotive, supply missing geometry, or make an invalid circuit valid. The [current Relay API guide](/BellsAndWhistles-Docs/relay-api/) explains the existing separation between definition-time helpers and runtime modules.
+For a required integration, `BWAuthoring.steamPlant(parameters)` is the proposed convenience constructor. It would produce the same declaration; it would not create the locomotive, supply missing geometry, or make an invalid circuit valid. The [current Relay application programming interface (API) guide](/BellsAndWhistles-Docs/relay-api/) explains the existing separation between definition-time helpers and runtime modules.
 
 ## 5. Bind the cab and expose missing controls
 
@@ -220,7 +240,7 @@ The intended interaction rules are:
 - Auto Engineer uses the available plant performance and leaves the manual simpling request alone. Authored automatic-starting apparatus still works.
 - Unbound controls remain available through the generic plant panel. Do not invent a cab binding to satisfy the configuration.
 - Ready-to-work initialization applies only to a newly initialized plant. Save/load preserves the actual fire, water, energy, valve state, and assistance selections, including shutdown/cold conditions.
-- Read-only gauges and custom UI display simulated state. They do not write boiler pressure or inventory to create the desired result.
+- Read-only gauges and custom user interface (UI) elements display simulated state. They do not write boiler pressure or inventory to create the desired result.
 
 `BWSteamPlant` is the proposed runtime module for capability discovery, snapshots, observation, and authorized commands. Exact method signatures and snapshot fields are not frozen. Expected readouts include boiler/receiver conditions, requested and actual simpling state, per-bank work, resource rates, assistance modes, and diagnostics. The host would own the simulation; custom scripts would request control changes and dispose observers when their UI or owning object is unloaded.
 

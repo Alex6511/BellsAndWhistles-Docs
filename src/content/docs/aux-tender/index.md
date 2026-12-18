@@ -2,13 +2,18 @@
 title: "Auxiliary Tenders"
 ---
 
-Bells and Whistles can keep a locomotive's tender topped up from an auxiliary tender (an aux water car) coupled to it. Car authors opt their car in. Players who have Bells and Whistles get a working aux tender. For players who don't, the car still loads normally, with no warnings, and works as a plain water car.
+An auxiliary tender is a water car that can refill the locomotive’s tender while the two cars are coupled.
 
-The feature is a Relay script that Bells and Whistles provides, `alex6511/AuxTender`. Relay is Railroader's scripting language, used in `.rl` files.
+| Player setup | What the auxiliary car does |
+| --- | --- |
+| Bells and Whistles (B&W) installed and the feature enabled | Transfers water into the locomotive’s tender |
+| B&W absent and the pack uses the optional setup below | Loads as an ordinary water car without warnings |
+
+As the car author, use `alex6511/AuxTender` to enable the transfer. B&W supplies this script in Relay, the language Railroader uses for `.rl` files.
 
 ## Unreleased changes
 
-With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car ID to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
+With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car identifier (ID) to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
 
 Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies are an error: Bells and Whistles logs a warning once per definition in the mod's log naming the duplicate components, `BWAuxTender.snapshot` fails with `unavailable` and the duplicate-declaration message, controls stay hidden, and the pump does not run.
 
@@ -152,11 +157,13 @@ if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
 
 Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `definitions.merge` call for each aux car or livery in your pack. If you use the block, put every call inside it.
 
-`alex6511/aux-tender-api-v1` is a marker that only Bells and Whistles defines, so the component turns on exactly when the script exists. It is an empty texture definition, so it never shows up in any in-game menu. Looking up a missing definition returns nothing and logs nothing. **Unreleased:** in development builds after 0.3.1, the marker exists only while the aux tender part of Bells and Whistles has loaded. Flexible connectors and driven animations have their own markers there; see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+Use `alex6511/aux-tender-api-v1` to check whether the transfer script is available. Only B&W defines this marker. It’s an empty texture that never appears in the game menus. A missing marker returns no result and creates no log entry.
+
+**Unreleased change after 0.3.1.** The marker exists only when the auxiliary tender feature loads. Flexible connectors and driven animations have separate markers. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 Write the lookup as `_getDefinition`, with the leading underscore. Railroader 0.6.3 has no `getDefinition`. A `Data.rl` that calls it stops with an error in the game's **Log** window, and the component stays off even when Bells and Whistles is installed. If you copied an earlier form of this example, change that one name.
 
-For a complete example for one car, see [the Virginian AE aux tender example](/BellsAndWhistles-Docs/aux-tender/example/).
+For a complete example for one car, see [the Virginian Class AE auxiliary tender example](/BellsAndWhistles-Docs/aux-tender/example/).
 
 ## Version 1 contract
 
@@ -166,7 +173,7 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
 - In B&W 0.3.0 and 0.3.1, the settings are saved on the aux car as `alex6511.aux.*` properties (in development builds after 0.3.1, `alex6511.bw.aux.*`). They stay in a save if Bells and Whistles is removed later, and are simply ignored.
-- The Bells and Whistles DLL draws the train-strip tint from the `alex6511.aux.state` property in B&W 0.3.0 and 0.3.1 (`alex6511.bw.aux.state` in development builds after 0.3.1), which Bells and Whistles keeps up to date.
+- The Bells and Whistles dynamic-link library (DLL) draws the train-strip tint from the `alex6511.aux.state` property in B&W 0.3.0 and 0.3.1 (`alex6511.bw.aux.state` in development builds after 0.3.1), which Bells and Whistles keeps up to date.
 
 ## Empty tenders in the development build
 

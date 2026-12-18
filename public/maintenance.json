@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-17",
+  "reviewedOn": "2026-12-18",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed all 29 current guides and the site and example instructions. Checked dependency choices, fuel units and script examples. Clarified the three valve gear takes, their Unity settings and the limits of the tests. Kept Preview 4 marked unreleased and preserved the frozen versions.",
     "Checked the two Preview 4 valve gear pages against the add-on in the developer kit, the companion controls and the A-19 clips. Part 1 ends with the three exported takes. Part 2 covers assignments, conflicting clips, the fixed wheel position check, Apply and the in-game reverser test. Kept the teaching rigs as separate practice. Existing release snapshots and compatibility are unchanged.",
     "Checked the development connector guide against the Preview 4 model loading change. Added the fitting distance limit and a troubleshooting step for articulated engines. The camera distance and the pack settings are unchanged.",
     "Checked oil and wood firing against the current game load definitions and the development companion. Corrected the pack review button, explained why these packs require B&W, and listed slot units and the checks authors still need to make for external tenders and scripts.",

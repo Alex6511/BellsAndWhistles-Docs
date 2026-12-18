@@ -2,11 +2,17 @@
 title: "Installing Bells and Whistles"
 ---
 
-Bells and Whistles 0.3.1 is a native Railroader mod pack with the identifier `alex6511/bells-and-whistles`, for **Railroader 0.6.2 or later**.
+Install Bells and Whistles (B&W) 0.3.1 when a content pack needs its features.
+
+| Check | What you need |
+| --- | --- |
+| Game | **Railroader 0.6.2 or later** with the native mod system |
+| Mod | A B&W build with the identifier `alex6511/bells-and-whistles` |
+| Equipment | The content pack you want to use |
 
 :::note[About this version]
 
-B&W 0.3.1 has isolated native single-player, editor, reload and audio qualification on 0.6.3 experimental build 26740326. Real multiplayer remains unqualified. Follow the steps below for the matching build, and check its included manifest and release notes. This documentation repository does not distribute mod binaries.
+B&W 0.3.1 passed isolated single-player, editor, reload and audio checks on Railroader 0.6.3 experimental build 26740326. Testing with multiple players remains open. Check the manifest and release notes for your build. This site provides instructions and examples. Get the mod files from the release package.
 
 If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.3.0 has no Unity Mod Manager build.
 
@@ -14,16 +20,14 @@ If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.
 
 ## What you need
 
-- **Railroader 0.6.2 or later** for the combined package, matching its minimum game dependency.
-- A B&W build and any content packs whose features you want to use.
-
-B&W does not require Unity Mod Manager or Library of Stuff. A later Railroader version satisfying the minimum version constraint is not, by itself, evidence of compatibility with every future update; consult the matching release notes.
+Check your game build against the release notes. Meeting the minimum version alone does not guarantee support for a later update. B&W works without Unity Mod Manager or Library of Stuff.
 
 ## Install the mod
 
-1. **Allow DLL mods.** In Railroader, turn on **Preferences → Allow Unsafe DLL Mods**, then restart the game. B&W contains compiled code and needs this setting.
-2. **Copy the mod folder.** Back up the previous package, then extract the supplied `bells-and-whistles` folder into `Documents\Railroader\Mods\`, or the `Mods` folder of your relocated native game home. Replace the earlier copy of that package while preserving `ModSettings`. If an older native B&W folder uses a different name, remove that superseded copy so only one enabled pack has this identifier.
-3. **Enable the mod.** On the main menu, open **Mods** and enable **Bells and Whistles**.
+1. **Allow compiled mods.** B&W contains a dynamic-link library (DLL). Enable this only for mods you trust. In Railroader 0.6.3, open **Preferences → Features → Experimental → Allow DLL Mods**, choose **Allow** and restart. If your version labels the setting **Allow Unsafe DLL Mods**, use that option in **Preferences**.
+2. **Back up the old package.** Keep your `ModSettings` folder. If you have an earlier B&W folder under another name, move that old copy out of `Mods`.
+3. **Extract the supplied `bells-and-whistles` folder** into `Documents\Railroader\Mods\`. If you moved the game home, use its `Mods` folder instead. Keep only one enabled copy of this pack.
+4. **Enable the mod.** On the main menu, open **Mods**, enable **Bells and Whistles** and apply your changes.
 
 Railroader's [installing mods guide](https://docs.railroadergame.com/modding/installing-mods/) describes native mod installation.
 
@@ -31,7 +35,9 @@ Railroader's [installing mods guide](https://docs.railroadergame.com/modding/ins
 
 ## Replacing standalone geared or firing mods
 
-Use content packs updated for B&W's dependency ID. Remove the superseded executable providers from the enabled mod set; B&W detects recognized overlaps and disables its overlapping features. Merely copying B&W beside an old provider does not migrate the consumer pack or its saved loads.
+Check that your content packs now list B&W as their dependency. Disable the old standalone mods. If B&W detects another mod handling the same feature, B&W switches off its own copy of that feature.
+
+Installing B&W alone leaves older pack dependencies and saved loads unchanged.
 
 See [Migrating to 0.3.1](/BellsAndWhistles-Docs/migration/) for the steps. B&W includes no automatic coal-to-oil or coal-to-wood save conversion.
 

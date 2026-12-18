@@ -2,13 +2,20 @@
 title: "0.3.1 changes and native features"
 ---
 
-Bells and Whistles 0.3.1 continues the native mod support introduced in 0.3.0 for **Railroader 0.6.2 or later**. It adds compatibility with the relocated home-directory API in 0.6.3 experimental build 26740326, runtime fixes and fuel-supply integration. The maintainer's earlier in-game testing of 0.3.0 remains valid. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) separates final 0.3.1 qualification from historical results and still-open multiplayer acceptance.
+Bells and Whistles (B&W) 0.3.1 adds fuel supply options and fixes how the mod handles settings, scripts and reloaded models.
+
+| Check | Version |
+| --- | --- |
+| Minimum game version | Railroader 0.6.2, using the native mod system introduced for B&W in 0.3.0 |
+| Tested game build | Railroader 0.6.3 experimental build 26740326, including support for a relocated game home |
+
+The maintainer confirmed earlier in-game testing of 0.3.0. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) separates those results from the final 0.3.1 checks. Testing with multiple players remains open.
 
 If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.3.0 has no Unity Mod Manager build.
 
 ## Native authoring
 
-- **Native pack:** the package ID is `alex6511/bells-and-whistles`. B&W no longer uses Unity Mod Manager or requires Library of Stuff.
+- **Native pack:** the package identifier (ID) is `alex6511/bells-and-whistles`. B&W no longer uses Unity Mod Manager or requires Library of Stuff.
 - **Script carriers:** connectors, tender-bell settings and other feature declarations use the game's native Script component and its parameters.
 - **Legacy connector kind:** `kind: "FlexibleConnector"` remains supported, including older array-form component data. Packs using that custom kind must require B&W.
 - **Legacy bell routing:** the `[BellsAndWhistles:HeadlightDirection]` and `[TenderBells:HeadlightDirection]` tokens remain recognized.
@@ -25,13 +32,15 @@ If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.
 - [Geared Steam](/BellsAndWhistles-Docs/geared-steam/) adds definition-bound geared profiles, performance and response tuning, chuff timing, native mechanical-audio references and per-car local volume. Retained but inactive settings are identified in the guide.
 - [Oil and wood firing](/BellsAndWhistles-Docs/alternative-firing/) adds fixed Bunker-C or wood declarations, distinct fuel/water accounting and guarded migration of known compatible legacy load IDs.
 - [Fuel storage and outlets](/BellsAndWhistles-Docs/fuel-services/) connect authored props to finite industry stock or explicitly infinite supplies. They respect stock, target capacity, rate, reach, speed and ownership settings.
-- [Relay APIs](/BellsAndWhistles-Docs/relay-api/) provide definition helpers, state queries, disposable observers, local audio volume and supported car/facility controls.
+- [Relay application programming interfaces (APIs)](/BellsAndWhistles-Docs/relay-api/) provide definition helpers, state queries, disposable observers, local audio volume and supported car/facility controls.
 
-The mechanical loop uses an author-supplied AudioClip; the original Geared Steam recording is not bundled. Coal towers do not become oil or wood outlets. Runtime APIs do not switch profiles or firing types.
+The mechanical loop uses an author-supplied AudioClip; the original Geared Steam recording is not bundled. Coal towers do not become oil or wood outlets. Runtime application programming interfaces (APIs) do not switch profiles or firing types.
 
 ## Changes in 0.3.1
 
-Geared preferences follow Railroader 0.6.3's native home-directory API, with the earlier API retained as a compatibility fallback. The final 0.3.1 DLL passed 8,518 offline tests, 13 executable integration checks and 430 native assertions on build 26740326. Sixteen existing offline skips remain. Native coverage includes moving Climax audio, author clips, world/model reload, Relay, firing, finite facilities, fuel supply and the tested editor paths. Real multiplayer remains unqualified.
+B&W reads your gear preferences from the game home selected in Railroader 0.6.3. It falls back to the older way of locating the folder when necessary.
+
+The final 0.3.1 dynamic-link library (DLL) passed 8,518 offline tests, 13 executable integration checks and 430 in-game checks on build 26740326. The offline suite skipped 16 existing cases. In-game tests covered the moving Climax’s sound, custom clips, world and model reloads, Relay scripts, firing, finite facilities, fuel supply and the editor operations listed in the test record.
 
 The follow-up also adds Bunker-C purchase destinations alongside native diesel interchange suppliers, with a default $0.27/gallon price and native handling/return behavior. [Oil and wood loader examples](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-unreleased-follow-up) show freight receiving, finite storage and locomotive outlets. Wood uses existing `rr/pulpwood` providers. New data-only Relay helpers support receiving declarations and later-authored interchanges.
 

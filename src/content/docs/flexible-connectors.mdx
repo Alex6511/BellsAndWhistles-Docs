@@ -4,20 +4,33 @@ title: "Flexible Connectors"
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-Flexible Connectors draws hoses, cables and semi-rigid pipes as simulated tube meshes. Each connector runs between two named transforms, on the same car or on coupled cars. A transform is a named object in the car's model, such as `BranchPipeSocket_L` in the examples below.
+Use Flexible Connectors to draw a hose, cable or semi-rigid pipe between two points on a vehicle or between coupled vehicles. The connection is visual. It carries no air, steam, water or electricity.
 
-Connectors are visual only. They add no brake, steam, water or electrical simulation.
+| Choose | How Bells and Whistles (B&W) uses it |
+| --- | --- |
+| Start and end | Each points to a transform, a named object in the model such as `BranchPipeSocket_L`. |
+| Shape | B&W simulates a chain of points between the two ends and draws a tube along it. |
+| Movement | The tube follows both ends as the vehicles move. |
 
 ## How a connector works
 
-When the car model loads, Bells and Whistles generates the connector between its two transforms. Then it simulates the connector as a chain of points while the connector is in view.
+B&W creates each connector when the car model loads. In **0.3.1 and earlier**, the game simulates and redraws every visible connector on every frame.
 
-**Unreleased.** In B&W 0.3.1 and earlier, every connector in view is simulated and redrawn in every frame. Development builds after 0.3.1 simulate a connector only while its shape changes:
+**Unreleased changes after 0.3.1**
 
-- A connector whose two ends have stopped moving against each other, and whose shape has settled, is neither simulated nor redrawn. It wakes as soon as an end moves by more than a millimetre or the car tilts.
-- On a moving train a connector swings with the cars. While it only swings, Bells and Whistles draws the swing without simulating the chain, whatever its length, set length or end directions. Slack, a coupling, a grade or a sharp curve brings the simulation back until the connector hangs evenly again. Four kinds of connector are simulated all the time, so use them only where you need them: one with `damping` above 0.93, one whose line between its ends is steeper than 45 degrees, one without `gravity`, and, near the camera, a rigid preset with a direction at an end.
-- Once its ends have held still for a while (at least one second up to 25 m, three seconds beyond, longer when many connectors move at once), a connector that is still creeping toward its settled shape usually comes to rest much sooner than with its `damping` alone. It rests in the same shape. This matters most with a low `gravity`: a slack hose with the `gravity` and `damping` of the steam pipe example below could otherwise creep for one to two minutes before it rests. While the ends move, and for at least that first while after they stop, `damping` works as you set it.
-- A connector that is still settling after a minute keeps going until it hangs still. A few connectors can never settle: slack ones, about 1.8 m long or more, with a very low `gravity`, a small `maxBendDegrees` and end directions that point at each other. They keep turning about the line between their ends. **Avoid this in your pack: use more `gravity`, a larger `maxBendDegrees` or less `slack`.** The log names such a connector once for each preset. Until you change it, Bells and Whistles lets the connector hang down and stops it, usually after about five minutes up to 25 m from the camera and fifteen minutes beyond. Many of them together share a small amount of work, so that they don't slow the game down. Each then turns more slowly and is stopped later, after an hour or more with a hundred in view.
+| When the connector… | What B&W does |
+| --- | --- |
+| Has settled and the ends hold their relative positions | Stops calculating and redrawing the shape. A tilt or a change of more than one millimetre at an end wakes it. |
+| Swings with a train without changing shape | Draws the swing without recalculating the chain, regardless of length, set length or end direction. |
+| Changes shape because of slack, a coupling, a grade or a sharp curve | Resumes the simulation until the connector hangs evenly again. |
+
+Some connectors need continuous simulation. These include connectors with `damping` above 0.93, ends on a slope steeper than 45 degrees or no `gravity`. Near the camera, the same applies to a rigid preset with a direction set at either end.
+
+**If a hose takes a long time to settle**, keep watching its ends. The configured `damping` applies while they move and for at least one second after they stop within 25 m of the camera. Farther away, the wait is at least three seconds. Many moving connectors can extend both times. B&W can then settle the hose faster without changing its final shape. This matters for low `gravity`. A slack hose with the steam pipe settings below could otherwise take one to two minutes to settle.
+
+**If a connector keeps spinning**, increase `gravity` or `maxBendDegrees`, or reduce `slack`. The problem can affect slack connectors about 1.8 m or longer when gravity and the bend limit are low and the ends point at each other.
+
+B&W logs the connector once per preset. If it never settles, B&W lets it hang and stops the simulation. This usually takes about five minutes within 25 m of the camera or fifteen minutes farther away. Many spinning connectors share the work. With a hundred in view, each turns more slowly and can take an hour or more to stop.
 - A connector looks for its two transforms when it comes into view, and again when a car model loads or a coupling opens or closes, on the host or on a multiplayer client. While a transform is missing, it also looks again when parts are added to or removed from the car that should hold it. With a `path` of two or more names, only parts directly under the last transform that it found count. If such changes follow each other quickly, it waits up to 8 seconds between two looks.
 - A connector now hangs the same at every frame rate, as it did at 60 frames a second. Before, it hung lower at low frame rates and higher at high ones. Its simulation always steps 1/60 of a second at a time, so above 60 frames a second its sag moves 60 times a second, and its ends follow their transforms in every frame.
 - Farther away a connector is simulated less often and drawn with fewer faces. See [detail by distance](#detail-by-distance).
@@ -270,7 +283,7 @@ B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
 
 To leave a connector out of the definition, set `"enabled": false` on the `Script` component itself, not inside `parameters`.
 
-At runtime, `BWConnectors.setEnabled(car, enabled)` controls all attached B&W connectors on that car through the `alex6511.bw.connectors.enabled` property. It does not edit the declaration. See [Relay APIs](/BellsAndWhistles-Docs/relay-api/).
+At runtime, `BWConnectors.setEnabled(car, enabled)` controls all attached B&W connectors on that car through the `alex6511.bw.connectors.enabled` property. It does not edit the declaration. See [Relay application programming interfaces (APIs)](/BellsAndWhistles-Docs/relay-api/).
 
 ## Make connectors optional, with no warnings
 

@@ -2,11 +2,15 @@
 title: "Tender Bells"
 ---
 
-Tender Bells rings the `Bell` component on a steam locomotive's tender together with the locomotive's own bell.
+Tender Bells lets the locomotive’s bell control ring the tender’s `Bell` component. By default, both bells ring together.
 
-Optionally, the locomotive's headlights pick one bell to ring. With only the rear headlight on, the tender bell rings alone. Otherwise, the locomotive bell rings alone.
+| Routing | When you ring the bell | What you hear |
+| --- | --- | --- |
+| Default | Any headlight setting | Both bells |
+| Headlight selection | Only the rear headlight is on | Tender bell only |
+| Headlight selection | Any other headlight setting | Locomotive bell only |
 
-Railroader builds `Bell` components on any car. However, it wires only the locomotive's own body to the locomotive bell control. Tender Bells fills that gap.
+Railroader can put a `Bell` on any car. Bells and Whistles (B&W) connects the tender’s bell to the locomotive’s control.
 
 ## How Tender Bells works
 
@@ -82,7 +86,9 @@ The carrier takes these parameters:
 
 Put `enabled` inside `parameters`. If you set `"enabled": false` on the `Script` component itself, Bells and Whistles ignores the carrier. The tender bell then behaves as if there were no carrier.
 
-**Unreleased.** A value that cannot be used is ignored, in every version. A `routing` that names no routing leaves the choice to the next TenderBell carrier, then to the [legacy markers](#legacy-routing-markers), then to `mirror`. An `enabled` that is not `true` or `false` leaves the tender driven. Development builds after 0.3.1 log a warning that gives the value. B&W 0.3.0 and 0.3.1 ignore it without a warning.
+B&W ignores an invalid value in every version. If `routing` is invalid, B&W checks the next TenderBell carrier, then the [legacy markers](#legacy-routing-markers). If neither supplies a routing choice, it uses `mirror`. If `enabled` is neither `true` nor `false`, the tender bell still follows the locomotive.
+
+**Unreleased change after 0.3.1.** The log now warns you and shows the invalid value. Versions 0.3.0 and 0.3.1 ignore it silently.
 
 With `headlightDirection`, the locomotive's headlights choose which bell rings while its bell is on:
 

@@ -5,13 +5,20 @@ description: "Assign the three takes in the B&W companion, compare them at a fix
 
 <span id="get-the-three-takes-out-of-blender"></span>
 
-**B&W 0.4.1 Preview 4 · Unreleased** · [← Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/)
+**Bells and Whistles (B&W) 0.4.1 Preview 4 · Unreleased** · [← Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/)
 
-Start here with your pack’s **Reverse**, **Neutral** and **Forward** clips and its existing wheel animation. You can use the three finished takes in the kit’s `ValveGear-Author-Starter` to follow along. The example below uses the LLW 440-19 American (A-19).
+Use the Unity companion to make the outside valve gear follow the reverser while the wheels keep their normal timing.
+
+| In your pack | In the companion |
+| --- | --- |
+| Existing wheel animation | Keep it as **Ordinary driver**. It sets the wheel angle. |
+| **Reverse**, **Neutral** and **Forward** | Assign one clip to each slot. The reverser controls how the three blend. |
+
+Start with your locomotive’s pack in the Railroader Asset Development Kit (ADK). Look for a clip inside each exported animation file (FBX). For practice, the kit’s `ValveGear-Author-Starter` includes finished takes. The pictures use the Lunar Locomotive Works (LLW) 440-19 American (A-19).
 
 ## Open Valve Gear in Unity
 
-With Unity closed, copy **`com.alex6511.bells-and-whistles.valve-gear`** from the kit’s `Companion` folder into your [ADK project](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) under `Packages`. Replace the previous companion when upgrading. Check that `package.json` sits directly inside the copied folder.
+Close Unity. In the kit’s `Companion` folder, find `com.alex6511.bells-and-whistles.valve-gear`. Copy that entire folder into `Packages` in your [ADK project](https://github.com/giraffelab/railroader-adk/tree/dc2bd82). If you are upgrading, replace the old companion. Open the copied folder and check that `package.json` is directly inside it.
 
 [![The B&W companion folder goes directly under Packages in the ADK project.](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)
 
@@ -105,7 +112,13 @@ Click **Review and apply valve gear**. Check the locomotive, engine section, ass
 
 [![Confirm the target locomotive and affected files before applying the setup.](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)
 
-If the files changed during review, click **Refresh packs**, select the locomotive again and review the current values. If Apply reports a problem, read the result before retrying. **Nothing was changed** means the files are intact. Restore any files the **Apply** message lists as unrestored. If it says the pack **was applied** but could not reload, refresh and verify the saved setup first.
+If the files changed during review, click **Refresh packs**, select the locomotive and check the current values before trying again.
+
+| Result after Apply | What to do |
+| --- | --- |
+| **Nothing was changed** | The files are intact. Fix the reported problem before trying again. |
+| The **Apply** message lists files it could not restore | Restore those files from your backup first. |
+| The pack **was applied** but failed to reload | Refresh and verify the saved setup before making another change. |
 
 ## Build your pack
 
@@ -120,7 +133,7 @@ Click **Open Asset Packs**, select the pack you just changed and click **Build**
 
 Extract the kit’s `BellsAndWhistles-0.4.1-preview.4.zip`. Keep one `bells-and-whistles` folder in `Documents/Railroader/Mods`. Leave your own build in `ModDev`.
 
-Open **Preferences → Features → Experimental → Allow DLL Mods**. Only allow mods you trust. Choose **Allow**, restart Railroader, open **Mods**, enable **Bells and Whistles** and the locomotive pack, then click **Apply**. The A-19 example also uses LLW Volume 2.
+The runtime includes a dynamic-link library (DLL). Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**. Choose **Allow**, restart Railroader, open **Mods**, enable **Bells and Whistles** and the locomotive pack, then click **Apply**. The A-19 example also uses LLW Volume 2.
 
 [![Enable the runtime and your locomotive pack after restarting Railroader.](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)
 

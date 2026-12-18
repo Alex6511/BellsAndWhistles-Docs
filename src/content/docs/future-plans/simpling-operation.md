@@ -3,15 +3,35 @@ title: Operating the simpling valve in B&W 0.4.1 development
 description: How a compound locomotive routes steam, how to request simple operation, and how to inspect valve travel.
 ---
 
-A compound locomotive uses steam twice. Its high-pressure cylinders take steam from the boiler and exhaust into a receiver. Its low-pressure cylinders draw from that receiver. With a simpling valve, the driver can divert the high-pressure exhaust to the stack and admit reduced-pressure fresh steam to the low-pressure cylinders. This can help start a heavy train. Returning to compound operation lets the low-pressure group use the high-pressure group's exhaust again.
+Use the simpling valve to help start a heavy compound locomotive, then return to compound operation to use the steam twice.
+
+| Mode | High-pressure cylinders | Low-pressure cylinders |
+| --- | --- | --- |
+| Compound | Take boiler steam and exhaust into the receiver, the passage between cylinder groups | Use steam from the receiver |
+| Simple | Send exhaust to the stack | Take fresh steam at reduced pressure |
 
 ## Trying the development build
 
-Use a locomotive whose pack explicitly enables the steam plant. The Virginian AE development integration requires the Virginian AE pack and B&W 0.4.1 development. From the 0.4.1-preview.3 combined kit on, the integration requires that pack under its corrected identifier, `eilelwen/vgn-ae-210102`. A copy of the pack with the earlier identifier `eilelwen/vng-ae-210102` no longer satisfies it. The integration applies to the AE through a separate definition patch. Existing rolling stock keeps its authored setup unless a pack opts it in.
+Choose a locomotive whose pack enables the steam plant. The Virginian Class AE example uses a separate definition patch. Other locomotives keep their existing setup unless their packs opt in.
+
+For the AE you need the Virginian AE pack and a development build of Bells and Whistles (B&W) 0.4.1. Starting with `0.4.1-preview.3`, the pack identifier must be `eilelwen/vgn-ae-210102`. The older spelling `eilelwen/vng-ae-210102` won’t work.
 
 **B&W 0.4.1 Preview 4 is still in development.** The planned kit combines simpling and [valve gear](../valve-gear/) with the Unity companion and practice locomotives. If you have the standalone simpling tester, use one runtime at a time. The cab steps are the same.
 
-Open the car inspector and expand **Steam plant**. On the AE, the simpling handle in the cab and the inspector's **Simpling valve** control request the same position. Select **Simple** and watch the travel rise toward 1. Select **Compound** to release the manual request. The automatic starting apparatus can still hold the valve open while its sensed pressure is low. Valve travel takes time, and steam still needs an open regulator and a reverser setting to produce sustained effort. In the 0.4.1-preview.4 combined kit, the regulator port uses a two-stage opening: the first quarter of handle travel opens a small pilot valve (reaching about 4% of full effective port area when fully open), and the main valve follows linearly to full area at `1.0`. At low rolling speeds small openings give graded effort rather than jumping straight to near-full force, and from a standstill a small opening builds chest pressure over several seconds. At small openings, open cylinder cocks take a large share of the steam and noticeably reduce effort until the cocks close or the handle is opened further. At full regulator (`1.0`), the full effective port area is open (with wet-steam carryover scaling applied after the curve when priming).
+Open the car inspector and expand **Steam plant**. On the AE, the cab handle and the inspector’s **Simpling valve** request the same position.
+
+1. Select **Simple**. Watch valve travel rise toward 1.
+2. Set the reverser and open the regulator to sustain pulling force. Allow time for the valve to move.
+3. Select **Compound** to release your request. If the automatic starting system still senses low pressure, it can hold the valve open.
+
+**Regulator response in `0.4.1-preview.4`**
+
+| Handle travel | What happens |
+| --- | --- |
+| First quarter | A small pilot valve opens to about 4% of the full effective port area. At rest, chest pressure can take several seconds to build. |
+| Remaining travel | The main valve increases the opening linearly to full area at `1.0`. If the boiler is priming, the simulation adjusts for water carried with the steam after applying this curve. |
+
+Small openings let you increase pulling force gradually at low speeds. Open cylinder cocks use much of the steam at those settings. Close them or open the regulator further to increase effort.
 
 **Boiler (kPa absolute)** includes atmospheric pressure. A cab gauge reading zero psi corresponds to about 101 kPa absolute at the reference atmosphere. The two cylinder groups can develop different forces as their inlet and exhaust pressures change.
 
@@ -21,13 +41,57 @@ Open the car inspector and expand **Steam plant**. On the AE, the simpling handl
 
 The AE's fireman-side stoker lever can take over firing. Its turret valve must admit steam. Each injector has a starter, local valves and a turret cutoff. Open the supply path on the side you intend to use. A closed isolation valve blocks feed even when the inspector requests full feed. Moving a bound cab command selects **Cab** for that subsystem. Choose **Assisted** to hand it back. The fireman's stoker lever and the engineer's injector starter have different authored switch polarities.
 
-Open **Cylinder cocks** to drain the chests. Watch the boiler gauge for pressure and the glasses for water level. The rearward glass can show a different level on a grade. The air-pump turret and boiler pressure govern compressor steam availability while the game's brake equipment continues to control the reservoirs. In the 0.4.1-preview.4 combined kit, Auto Engineer's empty-tender warning follows tender fuel and water independently of compressor steam availability: closing the air-pump turret removes compressor steam availability without triggering an empty-tender warning and no longer stops stack smoke, cylinder-cock steam or the dynamo, while losing boiler pressure removes compressor steam availability without triggering an empty-tender warning, and emptying either fuel or water triggers Auto Engineer's warning even while boiler pressure remains. A steam plant fault also stops Auto Engineer with the same empty-tender message.
+Open **Cylinder cocks** to drain the steam chests. Read pressure on the boiler gauge and water level in the gauge glasses. On a grade, the rear glass can show a different level.
 
-To run down the fire, close the regulator and set firing to **Off**. Coal already on the grate continues to burn. Heat loss then lowers pressure. In a cooled solid-fuel locomotive, provide fuel, select a firing level, and wait for the boiler to regain pressure before working an injector or opening the regulator. In the 0.4.1-preview.4 combined kit, a cooled oil-fired (Bunker-C) boiler can also be lit from cold once fuel and water are present: **Assisted** firing requests fire automatically as soon as the plant runs, while manual levels and **Cab** control require an open feed or atomizing path where applicable and a firing request above zero. It fires at a slow cold-start rate without drawing boiler steam until pressure builds, then hands atomizing over to boiler steam as pressure rises. An oil burner never burns faster than its rated firing rate, so a fire built up while standing does not flare when the regulator opens. While a cold boiler warms up, fire and firebox glow appear first, the cab boiler gauge stays at zero until pressure approaches atmospheric (the inspector shows absolute kPa throughout), and steam effects and compressor steam availability follow once boiler pressure builds above its threshold. Warm-up duration depends on the boiler, firing setting, cab valves and steam demand; as one example, an 18 m³ oil-fired boiler warming at rest from 20 °C ambient in **Assisted** mode takes about 38 minutes of simulation time to reach working pressure, which is only an example for that boiler and not a fixed time across locomotives. From the 0.4.1-preview.3 combined kit on, a dry boiler refills slowly from the tender once tender water is present and feed is requested. In the 0.4.1-preview.4 combined kit, an oil burner fades and stays unlit while its boiler is dry, and it can light again after the refill. An injector still needs steam to feed at its full rate. The boiler and firebed are saved per locomotive. An empty tender cannot refill the boiler.
+In `0.4.1-preview.4`, the air-pump turret and boiler pressure control steam to the compressor. The game’s brake equipment controls the reservoirs. Use these clues to check Auto Engineer’s empty-tender warning.
+
+| Condition | What to expect |
+| --- | --- |
+| Air-pump turret closed | The compressor loses steam. Stack smoke, cylinder-cock steam and the dynamo can continue. Closing the turret alone won’t trigger the warning. |
+| Boiler loses pressure | The compressor loses steam. Pressure loss alone won’t trigger the warning. |
+| Tender runs out of fuel or water | Auto Engineer warns you even if the boiler still has pressure. |
+| Steam plant fault | Auto Engineer stops with the same message. If both supplies are present, check the plant. |
+
+**Shut down the fire.** Close the regulator and set firing to **Off**. Coal on the grate continues to burn. As the boiler loses heat, pressure falls.
+
+**Restart a cold locomotive.** Check for fuel and water first.
+
+| Firing setup | How to start |
+| --- | --- |
+| Solid fuel | Select a firing level. Wait for boiler pressure to recover before using the injector or opening the regulator. |
+| Bunker-C oil, **Assisted** in `0.4.1-preview.4` | Start the steam plant. It requests fire automatically. |
+| Bunker-C oil, manual levels or **Cab** in `0.4.1-preview.4` | Open the feed or atomizing path if fitted. Request a firing rate above zero. |
+
+The oil burner starts slowly without using boiler steam. As pressure rises, boiler steam takes over atomizing the oil. The burner stays within its rated firing rate, even when you open the regulator after standing.
+
+**Watch the warm-up in this order.**
+
+1. The fire appears and the firebox glows.
+2. The cab gauge stays at zero until pressure approaches atmospheric pressure. The inspector shows absolute pressure in kilopascals (kPa) throughout.
+3. Steam effects appear and the compressor can use steam once pressure passes the threshold.
+
+Warm-up time depends on the boiler, firing level, cab valves and steam demand. For example, an 18 m³ oil-fired boiler at rest in **Assisted** mode took about 38 minutes of simulation time to reach working pressure from 20 °C.
+
+**If the boiler runs dry**, put water in the tender and request feed. Starting with `0.4.1-preview.3`, the boiler refills slowly this way. An empty tender cannot refill it. The injector still needs steam to deliver its full rate. In `0.4.1-preview.4` the oil flame fades and stays out while the boiler is dry. It can relight after the refill. The game saves the boiler and firebed for each locomotive.
 
 ## Author bindings
 
-Supply the plant profile from the integration pack's data phase. Bind cylinder banks to driven groups, and map each group to the main engine set or to the exact identifier of an additional engine set. Give each receiver and chest its own volume identifier. Connections refer to these identifiers or the boundary names `boiler` and `stack`. Port areas are in square metres, cylinder and wheel dimensions in metres, and node pressures in absolute pascals. The reducing and automatic-valve thresholds use gauge pascals. For a connection with `"control": "regulator"`, `effectiveAreaM2` is the full-open effective area at regulator `1.0`. In the 0.4.1-preview.4 combined kit, partial handle positions apply a built-in two-stage characteristic (the pilot valve opens linearly to 4% of full area across the first 25% of handle travel, then the main valve opens linearly to 100% at `1.0`, with wet-steam carryover applied after the curve) with no profile schema change; direct boiler-to-cylinder admission without an intermediate chest scales the admission pressure linearly with the handle instead.
+Supply the plant profile when the integration pack loads its data.
+
+1. Bind each cylinder bank to a driven group. Map that group to the main engine set or the exact identifier of an additional engine set.
+2. Give each receiver and steam chest its own volume identifier. Connect the volumes using those identifiers and the boundary names `boiler` and `stack`.
+3. Check the units before you test the controls.
+
+| Quantity | Unit |
+| --- | --- |
+| Port area | Square metres |
+| Cylinder and wheel dimensions | Metres |
+| Pressure at a node | Absolute pascals |
+| Reducing and automatic valve thresholds | Gauge pascals |
+
+For `"control": "regulator"`, set `effectiveAreaM2` to the full opening at `1.0`. Preview 4 uses the same profile format. The first 25% of handle travel opens the pilot linearly to 4% of full area. The main valve then opens linearly to 100%. The simulation applies wet-steam carryover after that curve.
+
+If steam flows directly from boiler to cylinder without a chest, admission pressure scales linearly with the handle instead.
 
 The `simpling` object binds a Boolean car property. For example, `propertyKey` can be `SimplingValve` with `simpleWhen` set to `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host. [Script and property names](#script-and-property-names) lists the exact names.
 
@@ -116,6 +180,6 @@ A working plant gives exactly these fields:
 | `volumePressurePa` | An object with the absolute pressure of each volume, by the profile's volume identifier. |
 | `engineForceLbf` | A list with each engine set's rim force in pounds-force, main engine set first. |
 
-All 17 fields retain their names and values from preview.1 and preview.2. Future public additions will be documented explicitly; values kept only for replication are not automatically script API.
+The 17 fields keep the names and values used in preview.1 and preview.2. Use only fields documented for the script application programming interface (API). A value the game copies between players may be internal.
 
 This is development documentation. The historical AE rated-effort targets, operating range and multiplayer behavior have their own qualification checks. A single-player trial exercised the AE cab property, valve travel, engine-group binding and native saving using Railroader's native mod system. A development benchmark at full regulator, 85% cutoff and 1 m/s produced 146,608 lbf compound and 175,511 lbf simple at the wheel rims. Actual train performance also depends on speed, adhesion, locomotive condition and train resistance.

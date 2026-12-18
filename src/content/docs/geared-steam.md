@@ -2,7 +2,13 @@
 title: Geared Steam
 ---
 
-Geared Steam is included in **Bells and Whistles 0.3.0**. It gives opted-in steam locomotives a geared tractive-effort profile, response tuning, speed limits, chuff timing and author-supplied mechanical audio. Select the [frozen version](/BellsAndWhistles-Docs/versions/) matching your installed release.
+Geared Steam lets authors set how a steam locomotive pulls, responds to the controls and sounds. Bells and Whistles (B&W) introduced it in **0.3.0**. Use the [guide for your installed version](/BellsAndWhistles-Docs/versions/).
+
+| You want to change | Where to start |
+| --- | --- |
+| Pulling force, response or top speed | [Configure the locomotive profile](#profile-settings) |
+| Chuff timing or gear sound | [Compare the coal example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L4-L33) with the [custom audio example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L248-L280) |
+| How loud the gears sound for you | [Adjust the local volume](#supply-mechanical-audio) |
 
 This changes locomotive behavior. Require `alex6511/bells-and-whistles >=0.3.0` and `rr/game >=0.6.2` in your pack. See [migration](/BellsAndWhistles-Docs/migration/) before replacing a standalone Geared Steam provider.
 
@@ -39,9 +45,9 @@ Add one enabled `Script` component to the locomotive's `definition.components`:
 }
 ```
 
-The numbers are an authoring example, not a historical specification. Replace them with values appropriate to your locomotive. The profile is fixed by the definition; there is no runtime API for swapping its type or rewriting its tuning.
+The numbers are an authoring example, not a historical specification. Replace them with values appropriate to your locomotive. The profile is fixed by the definition; there is no runtime application programming interface (API) for swapping its type or rewriting its tuning.
 
-`profile` is required. A supplied `identity.definitionId` must match the locomotive receiving the component; when omitted, the carrier reader fills in that definition's ID. Types are `Shay`, `Heisler`, `Climax` and `OtherGeared`. Do not add several GearedSteam carriers to one definition.
+`profile` is required. A supplied `identity.definitionId` must match the locomotive receiving the component; when omitted, the carrier reader fills in that definition’s identifier (ID). Types are `Shay`, `Heisler`, `Climax` and `OtherGeared`. Do not add several GearedSteam carriers to one definition.
 
 **Unreleased.** The carrier's two parameter names, `profile` and `assetPack`, are matched exactly, in every version: `assetPack`, not `AssetPack`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
@@ -101,12 +107,15 @@ This is the `audio` section inside `profile`.
 - `./gear-loop` is relative to the pack named by the carrier's `assetPack`. Use your actual pack identifier, especially when your `Data.rl` modifies another pack's locomotive.
 - If `assetPack` is omitted, ownership is inferred from the locomotive definition.
 - A qualified reference such as `example/gear-loop` must resolve to exactly one provider among that owner and its **required** dependencies.
-- Use native asset identifiers. Filesystem paths, URLs and traversal paths are not supported.
+- Use native asset identifiers. Filesystem paths, web addresses (URLs) and traversal paths are not supported.
 - Omitted, missing or invalid audio disables the mechanical loop; it does not remove the geared profile or the chuff feature.
 
 Additional audio defaults are `chuffRateMultiplier: 1`, `chuffSmoothness: 1`, `chuffVolumeMultiplier: 1`, `gearResponsiveness: 1`, `gearFullVolumeSpeedFraction: 0.85`, `gearMatchStockChuffAudio: true`, `gearSpatialBlend: 1`, `gearMinDistance: 12`, `gearMaxDistance: 220`, `gearDopplerLevel: 0.2` and `gearRolloffMode: "Linear"`. Distances are metres; pitch, gain and volume values are multipliers. Rolloff also accepts `Logarithmic`.
 
-Players have a local gear-noise volume per car: **0–3**, default **1**, outside the multiplayer save. In the [0.3.1 settings fix](/BellsAndWhistles-Docs/runtime-validation/), it is stored in `ModSettings\bells-and-whistles-geared.json` under the selected native game home (normally `Documents\Railroader`). A relocated home uses its own settings and legacy import. When the new file does not yet exist, compatible preferences are imported from `geared-steam.json` in that home's ModSettings folder without rewriting the old file. Published 0.3.0 uses the normal Documents path; select its frozen guide for that behavior.
+Each player can set gear noise for each car from **0 to 3**. The default is **1**. The multiplayer save does not store this preference.
+
+- **0.3.1** stores the setting in `ModSettings\bells-and-whistles-geared.json` under your selected Railroader home. The usual home is `Documents\Railroader`. If the new file is missing, B&W imports compatible settings from `geared-steam.json` in that home’s `ModSettings` folder. It leaves the old file intact.
+- **0.3.0** always uses the normal Documents path. See the [0.3.1 settings fix](/BellsAndWhistles-Docs/runtime-validation/) for the change.
 
 ## Existing profiles
 

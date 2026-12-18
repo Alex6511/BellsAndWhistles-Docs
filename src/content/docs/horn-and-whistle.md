@@ -2,15 +2,23 @@
 title: "Horn and Whistle"
 ---
 
-Some locomotives carried both a steam whistle and an air horn. The Southern Pacific GS-4 is one example.
+Bells and Whistles (B&W) lets you choose which instrument the **Whistle/Horn** control plays on a locomotive with both a horn and a whistle, such as the Southern Pacific GS-4.
 
-Relay consumers can import `alex6511/BWHornWhistle`: `snapshot(car)` reports selected and currently playing instruments, `select(car, "horn")` or `select(car, "whistle")` uses the native selection property, and `setControl(car, value)` uses the native horn control (0–1). These property writes retain the game's permissions. Dispose observers returned by `observe(car, callback)` when finished.
+| On a locomotive with both `Horn` and `Whistle` | What you get |
+| --- | --- |
+| In **Customize** | A sound section for each instrument |
+| Using the control without B&W | The instrument that finished loading last |
+| Using the control with B&W | The instrument you selected |
 
-A Railroader locomotive's definition can have both a `Whistle` and a `Horn` component. The game's **Customize** window then shows a sound section for each.
+**For script authors**
 
-However, the game gives each locomotive only one **Whistle/Horn** control. Without Bells and Whistles, only one instrument ever sounds: whichever finished loading last.
+In Relay, Railroader’s scripting language, import `alex6511/BWHornWhistle`. The [inspector example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) shows the import and how to observe changes.
 
-With Bells and Whistles, players choose which instrument that control plays.
+- Call `snapshot(car)` to see which instrument is selected and which is playing.
+- Use `select(car, "horn")` or `select(car, "whistle")` to set the selection.
+- Use `setControl(car, value)` to operate the horn control with a value from 0 to 1.
+
+The game checks permissions for these writes. When you finish, dispose of each observer returned by `observe(car, callback)`.
 
 ## Unreleased changes
 

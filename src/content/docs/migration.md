@@ -2,11 +2,23 @@
 title: Migrating content to 0.3.1
 ---
 
-Version **0.3.1** targets Railroader **0.6.2 or later** and preserves the combined native authoring contract introduced in 0.3.0. It adds fuel-supply integration and runtime fixes; use the matching frozen snapshot for each release.
+Use this guide to update a Railroader pack to **Bells and Whistles (B&W) 0.3.1**. It requires **Railroader 0.6.2 or later** and keeps the authoring interfaces from B&W 0.3.0.
+
+| Starting point | What to check first |
+| --- | --- |
+| B&W 0.3.0 | [Update the package](#updating-native-030-packs) and keep the settings. |
+| Standalone Geared Steam or firing mod | [Replace the old dependency](#geared-steam-and-firing-providers) before enabling the combined mod. |
+| A save with fuel or water on board | [Check the load identifiers, units and slots](#preserve-loads-and-preferences). |
+
+Use the frozen guide for a specific release.
 
 ## Updating native 0.3.0 packs
 
-Replace the B&W package while preserving local settings. Existing definitions keep their declarations and saved fuel quantities. Require `alex6511/bells-and-whistles >=0.3.1` when using the new interchange/receiving helpers or relying on the runtime fixes described in [What's new](/BellsAndWhistles-Docs/whats-new/). Relocated native homes now use their own geared-volume preferences; a home with no new settings file imports compatible legacy settings from that same home's `ModSettings` without overwriting the legacy file. No save conversion is required.
+Replace the B&W package and keep your local settings. Existing declarations and saved fuel quantities stay intact. You don’t need to convert the save.
+
+Require `alex6511/bells-and-whistles >=0.3.1` if you use the new interchange or receiving helpers, or depend on the fixes in [What’s new](/BellsAndWhistles-Docs/whats-new/).
+
+If you moved the game home, B&W reads gear volume settings from that home’s `ModSettings`. When the new settings file is missing, B&W imports compatible preferences and leaves the old file in place.
 
 If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.3.0 has no Unity Mod Manager build.
 
@@ -23,7 +35,7 @@ Use [the dependency table](/BellsAndWhistles-Docs/authors/#set-up-your-packs-inf
 ## Geared Steam and firing providers
 
 1. Update consumer packs to require `alex6511/bells-and-whistles >=0.3.1` and `rr/game >=0.6.2` for the current examples and fixes.
-2. Replace obsolete provider dependencies when nothing else in the pack uses them. B&W does not publish replacement packages under the old providers' IDs, so an old required ID can still block loading.
+2. Replace obsolete provider dependencies when nothing else in the pack uses them. B&W does not publish replacement packages under the old providers’ identifiers (IDs), so an old required ID can still block loading.
 3. Use [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) carriers for new definitions. Existing geared sidecars and configured legacy oil bindings remain migration inputs.
 4. Supply your own native mechanical AudioClip if you want gear-loop audio. B&W does not distribute the original gear-noise recording.
 5. Remove the superseded standalone geared/firing executable providers from the enabled mod set. B&W detects recognized overlapping providers, including ones loaded later, and disables its overlapping behavior rather than applying it twice.

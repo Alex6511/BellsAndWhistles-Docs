@@ -2,7 +2,17 @@
 title: Feature examples
 ---
 
-These development templates following B&W 0.3.0 show native Script declarations, Relay imports, and oil/wood receiving facilities. Supply your own models, physical locomotive data, load targets, native industry definitions and audio assets before using them as equipment or scenery. They are **authoring templates**, not an installable equipment pack. The frozen 0.3.0 examples remain available in that version's guide.
+Use these Bells and Whistles (B&W) templates to add components or scripts to a pack you already own.
+
+| Task | Start with |
+| --- | --- |
+| Set the game and mod dependencies | [Required packages](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Info.json#L1-L10) |
+| Add wood firing with Relay, Railroader’s scripting language | [Data script](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Data.rl.example#L1-L5) |
+| Inspect a car in a running game | [Inspector script](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) |
+
+These examples follow 0.3.0. For that release, use the frozen guide. To make playable equipment or scenery, supply your own models, physical locomotive data, load targets, industries and audio.
+
+**Download the files**
 
 - [Pack manifest](/BellsAndWhistles-Docs/feature-examples/Info.json)
 - [Nine native definition templates](/BellsAndWhistles-Docs/feature-examples/Definitions.json)
@@ -13,10 +23,12 @@ These development templates following B&W 0.3.0 show native Script declarations,
 - [Receiving map Data.rl example](/BellsAndWhistles-Docs/feature-examples/Scripts/FuelLoaders.Data.rl.example)
 - [Template notes](/BellsAndWhistles-Docs/feature-examples/README.md)
 
-The definitions cover geared coal, geared oil with a separate tender, wood with a separate tender, an oil tank engine, finite oil and wood facilities, and author-supplied audio. The inspector covers geared, firing, connectors, bells, auxiliary tenders, Driven Animation and Horn/Whistle. Facility inspection uses `BWFuelService`; see the [complete settings/API coverage table](/BellsAndWhistles-Docs/settings-api-coverage/).
+The definitions cover geared coal, geared oil with a separate tender, wood with a separate tender, an oil tank engine, finite oil and wood facilities, and author-supplied audio. The inspector covers geared, firing, connectors, bells, auxiliary tenders, Driven Animation and Horn/Whistle. Facility inspection uses `BWFuelService`; see the [settings and application programming interface (API) coverage table](/BellsAndWhistles-Docs/settings-api-coverage/).
 
 The receiving examples connect interchange-bought `toolshed/bunker-c` and provider-sourced `rr/pulpwood` to finite native stock. The [adaptation notes](/BellsAndWhistles-Docs/feature-examples/README.md) cover track locations, freight waybills, separate prop placement, capacities, day-versus-second rates and outlet servicing. The new oil purchase path requires B&W 0.3.1 or later.
 
-The templates deserialize through the native definition reader, and their Relay scripts parse against the current interpreter. Separate consumer fixtures execute the exported APIs from Main, file and inline scripts and execute the authoring helpers in a data-only interpreter. These checks do not establish that an unfinished equipment template is playable.
+The game’s definition reader loaded the templates. Its Relay interpreter parsed the scripts. Separate tests called the exported functions from Main, file and inline scripts. They also ran the authoring helpers in an interpreter limited to data scripts.
 
-The combined artifact also passed native Unity curve-concurrency, immediate-reload and author-audio checks. Two generated author clips loaded concurrently, relative and declared cross-pack references resolved, invalid assets stayed bounded, and cache cleanup/cancellation/reload succeeded. No original locomotive recording was used. See [runtime validation](/BellsAndWhistles-Docs/runtime-validation/) for the subsequent isolated gameplay, editor and reload results and the remaining multiplayer limitation. Those results do not make these unfinished templates playable.
+Unity tests covered simultaneous curve updates, immediate reloads and custom audio. Two generated clips loaded together. Both relative and declared cross-pack references worked. The tests also checked limits on invalid assets, cache cleanup, cancellation and reload. They used no original locomotive recording.
+
+See [runtime validation](/BellsAndWhistles-Docs/runtime-validation/) for gameplay, editor and reload results and the remaining multiplayer limitation. These checks cover the tools and scripts. You still need to test the finished equipment.

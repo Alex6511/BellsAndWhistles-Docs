@@ -1,10 +1,16 @@
 # Bells and Whistles documentation
 
-**All rights reserved.** See [rights and practice files](LICENSE.md) for the CC0 1.0 exceptions and third-party notices.
+**All rights reserved.** See [rights and practice files](LICENSE.md) for the Creative Commons Zero (CC0) 1.0 exceptions and third-party notices.
 
 [Read the documentation](https://alex6511.github.io/BellsAndWhistles-Docs/).
 
-This public repository contains the versioned player and content-author guides, examples, and site configuration. The mod implementation is maintained in a separate private repository.
+This repository publishes the player guides, author guides and examples for Bells and Whistles (B&W). The mod itself lives in a separate private repository.
+
+| If you want to | Start here |
+| --- | --- |
+| Use the mod | [Installation](src/content/docs/installing.md) |
+| Build a content pack | [Author guide](src/content/docs/authors.mdx) |
+| Edit this site | [Contributor guide](src/content/docs/development.md) |
 
 The site uses **Astro and Starlight**, matching the framework used by the official Railroader documentation. Starlight Versions adds release-specific navigation and search.
 
@@ -24,11 +30,13 @@ npm run check:audit
 npm run build
 ```
 
-The build verifies frozen archive hashes, internal links and anchors, version navigation, and search assets. GitHub Actions builds every PR, publishes `main` to GitHub Pages, and audits the site weekly.
+The build verifies frozen archive hashes, internal links and anchors, version navigation, and search assets. GitHub Actions builds every pull request (PR), publishes `main` to GitHub Pages, and audits the site weekly.
 
 ## Versions and maintenance
 
-Current guides describe **0.3.0 development**, with the B&W version and Railroader compatibility identified separately. The maintainer has confirmed in-game testing of 0.3.0. The version selector includes B&W 0.2.1 and 0.2.0 prereleases and the legacy Tender Bells 1.0.0 predecessor. Archives were recovered from each release tag; their examples retain the APIs of that release.
+The development pages describe **B&W 0.3.1**. Check the game version separately. The [version manifest](public/versions.json) lists the minimum Railroader version and the build used for testing.
+
+Use the version selector for the frozen 0.3.1, 0.3.0, 0.2.1 and 0.2.0 guides or the earlier Tender Bells 1.0.0 guide. Each archive keeps that release’s examples and interfaces. The maintainer confirmed in-game testing of 0.3.0.
 
 - [Maintenance and versioning guide](src/content/docs/versions.md)
 - [Contributor guide](src/content/docs/development.md)
