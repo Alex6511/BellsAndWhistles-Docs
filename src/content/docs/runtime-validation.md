@@ -2,11 +2,20 @@
 title: Runtime validation
 ---
 
-This record distinguishes **B&W 0.3.1** qualification on **Railroader 0.6.3 experimental build 26740326 / Unity 6000.3.28f1** (2026-11-17) from earlier testing. The minimum declared game version remains 0.6.2. Later game builds need their own compatibility review. The maintainer's earlier in-game testing of 0.3.0 remains valid; its [frozen guides](/BellsAndWhistles-Docs/0.3.0/) describe that release.
+This page records what passed for **Bells and Whistles (B&W) 0.3.1** and what still needs testing.
+
+| Test context | Value |
+| --- | --- |
+| Date | 17 November 2026 |
+| Game | Railroader 0.6.3 experimental build 26740326 |
+| Engine | Unity 6000.3.28f1 |
+| Minimum game version in the manifest | Railroader 0.6.2 |
+
+Later game builds need a separate compatibility review. The maintainer confirmed earlier in-game tests for [0.3.0](/BellsAndWhistles-Docs/0.3.0/). The historical results below keep their original scope.
 
 ## Final 0.3.1 artifact
 
-The final DLL passed **7,962 core tests, 556 geared tests and 13 executable integration checks**, with 16 existing geared skips. Offline Unity adapters were applied only to copied test assemblies. The production DLL remained unchanged.
+The final dynamic-link library (DLL) passed **7,962 core tests, 556 geared tests and 13 executable integration checks**. The geared suite skipped 16 existing cases. Offline Unity adapters ran only on copies of the test assemblies. The production DLL stayed unchanged.
 
 Separate native player runs passed **430 assertions**:
 
@@ -26,7 +35,12 @@ All player jobs exited cleanly with no remaining owned processes and unchanged n
 
 The supply fixture verified all four native diesel suppliers also offer Bunker-C: a 100-gallon top-up cost $27 plus $30 handling, with native off-map waiting and return scheduling. Native pulpwood freight and oil freight filled finite depots and reached locomotive fuel slots without unintended delivery payout. Initial inventory was not recreated on facility reload.
 
-The curve fixture executed **240,000 native callbacks and 61,440,000 sample values**, peaking at **0.929472** with zero extreme samples and unchanged healthy synthesis. The Climax captured **4,802,560 sample values** across two moving runs above 7 mph, peaking at **0.705983** with zero extreme or nonfinite values. These are native sample measurements, not a subjective listening assessment.
+| Audio measurement | Samples | Peak | Result |
+| --- | ---: | ---: | --- |
+| Curve test with 240,000 native callbacks | 61,440,000 | 0.929472 | No extreme samples. Normal synthesis stayed unchanged. |
+| Climax on two moving runs above 7 mph | 4,802,560 | 0.705983 | No extreme or nonfinite samples. |
+
+The checks measured the game’s audio samples. They did not assess how the sound came across to a listener.
 
 Author audio used generated tones rather than a borrowed recording. The corrected editor fixture built and loaded both bundles; the current game player independently loaded them through the final provider. Omitted audio stayed silent, bad inputs disabled only their loops, and cleanup/cancellation could not repopulate stale cache entries.
 
@@ -40,7 +54,7 @@ The editor reported oil/wood fuel-slot validation for fixture definitions that a
 - The Driven Animation Script carrier is created with the model's animation map and rebuilt when that model reloads.
 - Tender-chain connectors and bell routing follow actual coupled cars. Opening a coupler ends that attachment even while the cars are touching; recoupling restores it.
 
-The package identity and API version remain unchanged in 0.3.1.
+The package identity and application programming interface (API) version remain unchanged in 0.3.1.
 
 ## Historical candidate checks — 2026-11-01
 

@@ -2,22 +2,22 @@
 title: "Your own component kinds"
 ---
 
-A content pack can add its own component kinds, such as `"kind": "acme.SignalLamp"`. They work like the game's built-in kinds:
+A component kind gives authors a named item in **Add Component**, with a field and a default value for each setting.
 
-- `Definitions.json` and `Data.rl` accept them.
-- The in-game car editor lists them under **Add Component**, with a field for each setting.
-- Saving in the editor keeps them.
+| Stage | What happens to a custom kind such as `"kind": "acme.SignalLamp"` |
+| --- | --- |
+| Register | Bells and Whistles (B&W) registers the kind for your pack. Railroader cannot register a pack’s custom kinds on its own. |
+| Configure | Authors use `Definitions.json`, `Data.rl` or the car editor. The editor saves the typed fields. |
+| Run | Each component runs the Relay script your pack exports. It receives the settings in `parameters`, just like a native `Script` component. |
 
-Behind the scenes, each component of your kind runs a Relay script that your pack exports. Relay is Railroader's scripting language, used in `.rl` files. The script gets the component's settings in `parameters`, exactly as if you had written a `Script` component with those parameters. A custom kind gives you named, typed fields with defaults, so authors don't have to type parameter names by hand.
-
-Bells and Whistles does the registering. The game itself has no way for a pack to add kinds.
+Relay is Railroader’s scripting language. It uses `.rl` files.
 
 ## Before you choose this
 
 A plain `Script` component can do everything a custom kind can do. Choose a custom kind only if the nicer editing is worth these costs:
 
 - **Your pack needs Bells and Whistles.** Without it, the game can't read your `Definitions.json`, so none of your pack's definitions load. A `Script` component, by contrast, loads anywhere and only logs a script error.
-- **Same script capabilities.** A custom kind runs a Relay script; registering it does not grant new engine access. Runtime scripts can use the [B&W Relay APIs](/BellsAndWhistles-Docs/relay-api/) for their supported controls, including connectors and locomotive bells.
+- **Same script capabilities.** A custom kind runs a Relay script; registering it does not grant new engine access. Runtime scripts can use the [B&W Relay application programming interfaces (APIs)](/BellsAndWhistles-Docs/relay-api/) for their supported controls, including connectors and locomotive bells.
 - **It may break after a game update.** The game has no public way to add kinds. Bells and Whistles changes some of the game's private lists instead, and a game update can change those. After an update, the mod's maintainers need to check compatibility again.
 - **Kind names are shared by every loaded pack.** Each name must start with your pack's domain, so names from different authors can't clash.
 

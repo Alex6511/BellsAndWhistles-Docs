@@ -3,9 +3,16 @@ title: Settings and API coverage
 ---
 
 
-The package ID is `alex6511/bells-and-whistles`; API version is 1. Consumer packs require B&W >=0.3.0 and Railroader >=0.6.2. These interfaces execute through the native Relay interpreter. No consumer DLL is needed.
+Use the Bells and Whistles (B&W) application programming interface (API) to see which settings a script can read or change.
 
-Definition settings are authored with native Script parameters or `BWAuthoring` in Data.rl, persist in the content pack and take effect at definition load. They are read-only at runtime. Effective configuration is returned by the corresponding `snapshot` call. The optional editor kinds use the same configuration. Simulation and inventory writes belong to the host; native car-property controls retain the game's permission checks. Model presentation follows model lifetime.
+| Where | What happens |
+| --- | --- |
+| Content pack | Set native `Script` parameters or use `BWAuthoring` in `Data.rl`. The editor uses the same configuration. |
+| Definition load | The game reads those settings. They remain read-only during play. |
+| Running game | Use the feature’s `snapshot` to read the values in effect. The host controls simulation and inventory changes. The game checks permissions for car controls. |
+| Model load and unload | Visual effects follow the model’s lifetime. |
+
+API version 1 runs in Relay, Railroader’s scripting language. A pack that uses it needs `alex6511/bells-and-whistles` version 0.3.0 or later and Railroader 0.6.2 or later. Your pack needs no separate dynamic-link library (DLL).
 
 ## Runtime settings
 
@@ -15,7 +22,7 @@ Definition settings are authored with native Script parameters or `BWAuthoring` 
 | Geared profile and operating state | See tables below and the [operating values](/BellsAndWhistles-Docs/relay-api/#geared-operating-values) | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
 | Alternative firing type, slots, fuel car, quantities, rates, diagnostic | Oil gallons, wood native units, water gallons; rates per simulated second | `BWFiring.snapshot` | Type fixed at load; native save quantities; host debits. |
 | Outlet enabled | Boolean / true | `BWFuelService.snapshot` / `setEnabled` | Native industry properties; host writes. |
-| Outlet requested car | Car ID / empty (automatic nearest eligible target) | `snapshot` / `start`, `stop` | Native industry properties; host writes. |
+| Outlet requested car | Car identifier (ID) / empty (automatic nearest eligible target) | `snapshot` / `start`, `stop` | Native industry properties; host writes. |
 | Source stock | Native load units / existing inventory | `listStorages`, `getStorage` | Native industry storage; never initialized by B&W. |
 | Eligibility and service state | Named reasons/state | `eligibility`, `snapshot`, `list` | Read-only; host state replicated through industry properties. |
 | Connector presentation | Boolean / true | `BWConnectors.snapshot` / `setEnabled` | Native car property; permission-aware. |
@@ -79,7 +86,14 @@ Read these through `BWGeared.snapshot(car).value.config`. All are pack-owned and
 
 Accepted but inactive legacy tuning remains visible in `inertSettings`: all `adhesion` fields (`adhesionMultiplier` 1.15, `slipToleranceMultiplier` 1.2, `slipSeverityMultiplier` 0.85, `slipOnsetCurveExponent` 1.5, `stallResistance` 0.2); `mechanical.rollingResistanceFactor` 1 and `gradePerformanceBias` 0; `audio.exhaustIntensity` and `exhaustSharpness` 1. Native adhesion remains authoritative. These fields do not acquire new behavior through migration.
 
-The local geared settings document is readable as `snapshot.settings`. `Enabled`, `EnableCustomChuffAudio`, `EnableGearNoise`, `NormalizeAudioToStock`, `EnableControlDiagnostics` and `EnableChuffFaultContainment` default true. `VerboseLogging`, `EnableWheelAnimatorPatch`, `EnableConsumptionTuning`, `EnableDebugOverlay`, `EnableRuntimeSummaryLogs`, `EnableAudioOutputDiagnostics` and `EnableChuffBoundaryRecording` default false. These are retained startup settings, changed in the settings file followed by reload; they have no Relay mutation API. `AudioDiagnosticSettingsRevision` is migration bookkeeping. `GearNoiseVolumeByCar` is the local map controlled by `setLocalVolume`. Fuel conversion and native consumption multipliers still apply when optional geared consumption tuning is off.
+Read the local geared settings through `snapshot.settings`. To change a startup setting, edit the settings file and reload. Relay can read these settings but cannot change them.
+
+| Default | Startup settings |
+| --- | --- |
+| True | `Enabled`, `EnableCustomChuffAudio`, `EnableGearNoise`, `NormalizeAudioToStock`, `EnableControlDiagnostics`, `EnableChuffFaultContainment` |
+| False | `VerboseLogging`, `EnableWheelAnimatorPatch`, `EnableConsumptionTuning`, `EnableDebugOverlay`, `EnableRuntimeSummaryLogs`, `EnableAudioOutputDiagnostics`, `EnableChuffBoundaryRecording` |
+
+`AudioDiagnosticSettingsRevision` tracks migration. `setLocalVolume` changes the local per-car map, `GearNoiseVolumeByCar`. Turning off geared consumption tuning leaves fuel conversion and the game’s consumption multipliers in effect.
 
 **Unreleased.** In development builds after 0.3.1, `EnableChuffFaultContainment` guards every running chuff source from the first time its filter runs. It does not wait for the source to be found near the listener, and it works with `EnableDebugOverlay` and `EnableAudioOutputDiagnostics` on or off.
 

@@ -2,7 +2,14 @@
 title: Relay authoring and runtime APIs
 ---
 
-The B&W Relay modules separate definition construction from runtime queries and controls. This page documents **B&W 0.3.1**; the [frozen 0.3.0 guide](/BellsAndWhistles-Docs/0.3.0/relay-api/) matches that release. The [0.3.1 inline-script fix](/BellsAndWhistles-Docs/runtime-validation/) lets a native inline Script import B&W modules through its declaring pack's explicit required dependency, matching file-script resolution. An optional dependency alone does not enable that behavior.
+Use Relay, Railroader’s scripting language, to configure a pack or read and control a car in a running game. This page covers the Bells and Whistles (B&W) application programming interface (API) in **0.3.1**. For 0.3.0, see the [frozen guide](/BellsAndWhistles-Docs/0.3.0/relay-api/).
+
+| When | What to use | Example |
+| --- | --- | --- |
+| While the pack loads | `BWAuthoring` in a data script | [Add a wood burner](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Data.rl.example#L1-L5) |
+| During play | Feature modules that read state, send commands or report changes | [Observe car features](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) |
+
+The [0.3.1 inline-script fix](/BellsAndWhistles-Docs/runtime-validation/) lets an inline `Script` import B&W modules on the same terms as a script file. The declaring pack must list B&W as a required dependency. An optional dependency alone won’t work.
 
 Require `alex6511/bells-and-whistles >=0.3.0` when importing these modules. An unconditional import does not become optional just because its functions are only called inside an `if`.
 
@@ -24,7 +31,7 @@ The example changes a definition that your pack must supply or require. It does 
 | Helper | Result |
 | --- | --- |
 | `component(exportName, parameters)` | A Script declaration using `alex6511/<exportName>`. |
-| `geared(definitionId, profile, assetPack)` | A GearedSteam carrier. Requires `profile.identity` and `profile.historical`; sets the ID and schema `1.1`. |
+| `geared(definitionId, profile, assetPack)` | A GearedSteam carrier. Requires `profile.identity` and `profile.historical`; sets the identifier (ID) and schema `1.1`. |
 | `firing(fuel, fuelCarDefinition)` | An AlternativeFiring carrier for `wood` or `bunker-c`. Use an empty fuel-car ID to leave that restriction unset. |
 | `storage(id, fuel, industry, infinite)` | A FuelStorage carrier. All storage requires an industry ID for persistent controls; `infinite` only changes supply accounting. |
 | `outlet(id, storageId, options)` | A FuelOutlet carrier with the supplied options. The first two arguments determine its ID and storage. |
@@ -85,7 +92,16 @@ or:
 { "ok": false, "code": "unavailable", "message": "world-unavailable" }
 ```
 
-`invalid-request` reports invalid arguments; `unsupported` reports controls the object does not support; `unavailable` covers missing worlds, objects and facilities; `host-required` identifies a host-only command attempted by a client. Inspect `ok` before reading `value`. Property helpers validate the target and value before writing native permission-aware properties. In B&W 0.3.0 and 0.3.1, some helpers omit `value` on success. Invalid calls and denied property writes can also **throw**, so handle Relay errors as well as result objects. Horn control rejects nonnumeric, nonfinite and out-of-range values. `setLocomotiveBell` requires a locomotive; use a tender snapshot's `sourceCar` to identify its controlling locomotive.
+Check `ok` first. In 0.3.0 and 0.3.1 some successful calls omit `value`. Invalid calls and denied property writes can also throw a Relay error. Handle both kinds of failure.
+
+| Result | What to check |
+| --- | --- |
+| `invalid-request` | Check the arguments. |
+| `unsupported` | The object has no such control. |
+| `unavailable` | Check that the world, object or facility exists. |
+| `host-required` | Run this command on the host. |
+
+The game checks the target, value and permissions before writing a property. Horn control rejects nonnumeric, nonfinite and out-of-range values. For `setLocomotiveBell`, pass the locomotive. A tender’s `sourceCar` in the snapshot identifies that locomotive.
 
 **Unreleased.** In development builds after 0.3.1, every property helper returns `value` on success, and `BWAuxTender.setOptions` returns `{"startBelow", "rate", "topOff"}` with the values as passed.
 

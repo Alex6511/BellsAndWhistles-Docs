@@ -3,12 +3,15 @@ title: "Optional practice · Rigging the example valve gear"
 description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example. Development documentation, subject to change."
 ---
 
-:::caution[B&W 0.4.1 Preview 4 is still in development. It hasn’t been released.]
+:::caution[Bells and Whistles (B&W) 0.4.1 Preview 4 is still in development. It hasn’t been released.]
 :::
 
-A valve gear is **rigged** when one part in your Blender file moves all of it. You turn that part, and the rods and levers follow. We call that part the **reverser**.
+This optional exercise shows how one control, the **reverser**, can move a locomotive’s rods and levers together. That link between the control and the moving parts is the **rig**.
 
-This exercise uses the teaching rigs. For a finished locomotive, go straight to [Part 1 of B&W valve gear setup](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
+| Your starting point | Where to begin |
+| --- | --- |
+| A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) |
+| A teaching rig from the kit | Follow the practice steps below. |
 
 ## What you need
 
@@ -269,7 +272,11 @@ Do they lean? See [A rod or a lever leans](#a-rod-or-a-lever-leans).
 
 ### 21. Turn the reverser
 
-Go back to the side view of step 1. Turn `Reverser` to both ends of its travel, and at each end drag through the timeline once more. On both practice models set **Rotation X** to −10° and then +10°. On your own model the travel ends where the valve gear meets its stop, or where the reverser lever reaches the end of its quadrant. If your model has neither, turn until just before a part touches another. The valve gear moves with the reverser, the wheels don't, and the rod ends stay on their pins.
+Return to the side view from step 1. On either practice model, set **Rotation X** to −10°. Drag through the timeline. Repeat at +10°.
+
+On your own model, use the two limits of travel. Stop where the gear meets its stop or the lever reaches the end of its quadrant. If neither applies, stop just before two parts touch.
+
+With the timeline paused, moving `Reverser` should move the valve gear while the wheels stay still. Throughout the turn, both rod ends should stay on their pins.
 
 ![The same frame with the reverser at minus 10 and at 10 degrees](/BellsAndWhistles-Docs/valve-gear/rig-21-reverser.png)
 
@@ -392,5 +399,5 @@ Does an end come off even with the reverser at 0? For a rod and lever, check the
 ## It moves. What next?
 
 - [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
-- [See how a real locomotive is put together](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-the-parenting-in-blender), the LLW 440-19 American.
+- [See how a real locomotive is put together](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-the-parenting-in-blender), the Lunar Locomotive Works (LLW) 440-19 American.
 - [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.

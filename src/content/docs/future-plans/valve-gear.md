@@ -11,14 +11,16 @@ These steps are for **Bells and Whistles 0.4.1-preview.4**. This kit has not bee
 
 **Set up B&W valve gear on a finished locomotive** · [Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) · [Part 2 · Connect the takes in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
 
-Use this reference to look up a setting or resolve a warning.
+Use this reference to find a setting or diagnose a problem with the valve gear on an existing locomotive.
 
-- **A message in the companion's window:** [Fix a check the companion reports](#fix-a-check-the-companion-reports).
-- **Nothing moves in the game:** [If the locomotive stays on ordinary gear](#if-the-locomotive-stays-on-ordinary-gear).
-- **Rigging, recording and export choices:** [Prepare your model and record the takes](#1-prepare-your-model-and-record-the-takes).
-- **Two or more sets of drivers:** [Articulated locomotives](#articulated-locomotives).
+| What you see | Where to look |
+| --- | --- |
+| The companion reports a problem | [Find the warning and its fix](#fix-a-check-the-companion-reports) |
+| The wheels turn but the reverser has no effect | [Check why ordinary gear is still active](#if-the-locomotive-stays-on-ordinary-gear) |
+| The exported motion differs from Blender | [Check the rig and recording choices](#1-prepare-your-model-and-record-the-takes) |
+| Two or more sets of driving wheels turn independently | [Map the engine sections](#articulated-locomotives) |
 
-The proposed feature would let you animate valve gear from both **driver rotation** and **reverser position**. You would export three **takes**, assign them in a companion ADK window, and preview the blend before building your locomotive pack. A take is one full turn of the wheels, recorded at one position of the reverser.
+Each **take** records one wheel turn at a fixed reverser position. In the Railroader Asset Development Kit (ADK), assign the three takes to the engine section. Wheel rotation selects the point in each take. The reverser controls the blend. Preview both inputs before you build.
 
 | Target | Proposal |
 | --- | --- |
@@ -31,7 +33,7 @@ The proposed feature would let you animate valve gear from both **driver rotatio
 
 ## Kits and versions
 
-**Preview 4 is the kit in progress.** Use its Unity companion and runtime together. The companion is the tool you use in Unity. The runtime is the mod you put in Railroader.
+**Preview 4 is still in development.** Use the Unity companion and runtime from the same kit. Authors install the companion in Unity to configure the pack. Players install the runtime in Railroader to use the feature.
 
 **Already have Preview 3?** Keep your takes and profiles. [Follow the upgrade steps](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#you-used-an-earlier-kit) when you get the new kit. Your older Unity tool may have a different number on it.
 
@@ -49,7 +51,13 @@ Ask your preview contact for the developer kit, or [request valve gear preview a
 | Try the optional Blender lesson with an editable project | The file that begins with `ValveGear-Author-Starter-` |
 | Try variable gear in Railroader with an equipped locomotive | The Bells and Whistles runtime: the file that begins with `BellsAndWhistles-` |
 
-For a ready-built conventional and articulated locomotive, extract the file that begins with `ValveGear-Practice-Locomotives-` into the game home's `Mods` folder. To enable variable gear, install the kit runtime in the same `Mods` folder, keep one copy of B&W, enable **Preferences → Features → Experimental → Allow DLL Mods**, restart Railroader and enable the packs. The game shows only the version's first part: the 0.4.0-preview.1 runtime shows **0.4.0**, and a 0.4.1 preview shows **0.4.1**. The companion belongs only in your Unity project.
+**Try the practice locomotives.** The practice pack contains a conventional locomotive and an articulated one. Keep the companion in the Unity project.
+
+1. Extract the archive whose name begins with `ValveGear-Practice-Locomotives-` into the game home’s `Mods` folder.
+2. For variable valve gear, install the kit runtime in the same `Mods` folder. Keep one copy of B&W.
+3. The runtime uses a dynamic-link library (DLL). For trusted mods, enable **Preferences → Features → Experimental → Allow DLL Mods**, restart Railroader and enable the packs.
+
+The game drops the preview suffix. It displays **0.4.0** for 0.4.0-preview.1 and **0.4.1** for a 0.4.1 preview.
 
 **Got an older pack?** Railroader 0.6.3 removed a startup lookup that older exports used. Open your editable pack with the companion from your kit. Check the clips and click **Validate and preview → Review and apply valve gear → Apply**. Build the pack again. You can keep your takes. Apply sets the minimum game version to `rr/game >=0.6.3` or keeps a stricter compatible requirement. Check any conflicts before you change which game versions your pack supports.
 
@@ -72,7 +80,7 @@ For a ready-built conventional and articulated locomotive, extract the file that
 
 ## What worked on the A-19
 
-In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **LLW 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The two preview clips come from Unity. The last clip shows No. 22 rolling in Railroader.
+In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **Lunar Locomotive Works (LLW) 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The two preview clips come from Unity. The last clip shows No. 22 rolling in Railroader.
 
 **Earlier prototype.** The model author confirmed in-game that variable valve gear worked on the **LLW 440-19 American** with a separate prototype for Railroader **0.6.2**, LLW Volume 2 **0.5.3** and B&W **0.3.0**. The add-on supplied the three baked clips and blended them at the locomotive’s existing driver animation input. Wheel position selected the point in each cycle. The reverser selected the blend. The ordinary driver clip remained available for fallback.
 
@@ -97,7 +105,7 @@ In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#tr
 | A locomotive definition that an earlier companion could not open | Loaded with all 19 other animation references intact. |
 | Empty body, component parent and driver animation settings | Each case loaded. A missing driver animation stays unassigned, so validation reports it. |
 | Conventional and articulated authoring | 1,836 section poses checked across preview, export and cleanup. |
-| Blender starter 1.0.2 | Passed from the delivered starter and again from its four loose FBX files. |
+| Blender starter 1.0.2 | Passed from the delivered starter and again from its four separate animation files (FBX). |
 
 The test used a tester’s locomotive definition file.
 
@@ -206,7 +214,9 @@ For example, with the reverser halfway toward forward and no [throw settings](#t
 
 **Unreleased.** A section with `takeThrow` blends at its position, (`neutralOffset` + reverser × `throwLimit`) / `takeThrow`, instead of at the reverser. Read the first column as that position.
 
-**Unreleased.** The valve gear moves with the cab reverser lever. The game eases the lever to a new setting over about a quarter of a second at 60 frames a second. The gear shows the value the lever shows, instead of jumping to the new setting, and settles on the setting when the lever stops. Every engine section of an articulated locomotive follows the same value. When the lever cannot be read, for example while the cab is not loaded, the gear eases to the setting at the same rate. Driven Animations with input `reverser` follow the same value. Steam physics still uses the setting itself.
+**Unreleased.** The valve gear follows the cab reverser lever. At 60 frames a second, the lever takes about a quarter of a second to reach a new setting. Steam physics uses the new setting immediately.
+
+Every engine section on an articulated locomotive follows the same lever. Driven Animations with input `reverser` use that value too. If the cab is unloaded or the lever is unreadable, the gear still moves to the new setting at the same rate.
 
 Wheel phase and reverser position are independent inputs: **wheel motion chooses the point in the turn; the reverser chooses the blend between the takes**. Moving the reverser while stopped should reposition the gear at the current wheel angle. Rolling backwards with the reverser forward should follow the wheels' actual motion.
 
@@ -257,7 +267,14 @@ On a new object rig, put the shaft’s origin on its physical bearing. Place a h
 
 **Check your own rig at a fixed wheel frame.** Move the reverser between its endpoints and watch a hanger pivot on each side. Then hold the reverser and scrub the drivers through a turn. The crank pins should orbit the axle, the hangers should carry the links, and the rod ends should meet their pins throughout. If only the cab handle or upper reversing arm responds, follow the Outliner to the parent that actually carries the exterior pivots.
 
-If that shaft needs a control, one Blender option for aligned local axes is a **Copy Rotation** constraint on the shaft. Target the reverser empty, enable the shaft axis only, and choose **Replace**. Check the constraint at a fixed wheel frame. On the A-19, the parented reverser and shaft can use **Local Space** for both target and owner. On the axis-aligned Blender practice rig, the reverser empty has no parent. Using Local Space for both left the shaft still. **World Space** for that target and **Local Space** for the shaft made the hanger follow the reverser. Verify the pivot, neutral position and direction on your own rig. A shaft already parented to a rotating control inherits its rotation. Adding the same rotation a second time can double its travel. Keep the established output hierarchy so the ordinary driver clip and all three new clips bind to the same paths. [Blender Copy Rotation options](https://docs.blender.org/manual/en/4.5/animation/constraints/transform/copy_rotation.html)
+If the shaft already inherits rotation from its parent, a second rotation can double its travel. When a shaft needs a control and the local axes line up, try **Copy Rotation** on the shaft. Target the reverser empty, enable only the shaft axis and choose **Replace**.
+
+| Rig | Target space | Shaft space |
+| --- | --- | --- |
+| A-19 with a parented reverser and shaft | **Local Space** | **Local Space** |
+| Axis-aligned practice rig with an unparented reverser | **World Space** | **Local Space** |
+
+On the practice rig, using local space for both left the shaft still. Pause on one wheel frame and check the pivot, neutral position and direction on your rig. Keep the original hierarchy so the ordinary driver clip and all three takes use the same paths. See [Blender Copy Rotation options](https://docs.blender.org/manual/en/4.5/animation/constraints/transform/copy_rotation.html).
 
 ### The Blender add-on
 
@@ -265,7 +282,16 @@ If that shaft needs a control, one Blender option for aligned local axes is a **
 
 **You have an earlier version of the add-on?** Do the install step again with the new file. It replaces the old version. Then close Blender and open it again.
 
-**What goes into the takes.** **Select Moving Parts** plays the turn in your three positions. It selects every visible part that moves, with all its parents up to the top of the model. An armature goes in as a whole, with all its bones. Empties and armatures without a mesh stay out, also when they turn with the wheels. If you want one in the takes, select it by hand. An empty that shows a collection with a mesh goes in. If another animation also moves a part in these frames, for example the wheels of a truck, take that part out of the selection. Curves and texts do not go into a take; the panel names those that move. Below **Export Three Takes**, the panel lists every selected part; you can scroll the list and search it. **Only Selected Parts** turns on with the button. If you turn it off, the export takes every moving part by itself.
+**What goes into the takes.** **Select Moving Parts** plays a wheel turn at each of the three positions and switches on **Only Selected Parts**. Scroll or search the list below **Export Three Takes** before you export.
+
+| What Blender finds | What to check |
+| --- | --- |
+| Visible moving parts | The selection includes their parents up to the model root. Remove parts moved by unrelated animations, such as truck wheels. |
+| An armature that drives a mesh | The whole armature goes in, including every bone. |
+| An empty or armature without a mesh | Select it by hand if you need it, even if it turns with the wheels. An empty that displays a collection containing a mesh goes in automatically. |
+| Moving curves and text | The panel names them. The exporter leaves them out. |
+
+If you turn off **Only Selected Parts**, the exporter chooses all moving parts automatically.
 
 **Your model's export settings.** The takes must use the same scale, axes and bone settings as your model's own FBX. The add-on uses the settings of Railroader's Blender guide. If your model used others, open **Model Export Settings** at the bottom of the panel and set the same values there.
 
@@ -425,7 +451,9 @@ If your rig stores each complete setting in a single armature action, you can in
 
 On import, check that each take plays on the **original prefab** as a Generic looping clip. Watch both sides and check the clip’s animated properties. FBX export can add keys to uninvolved objects and bones.
 
-**A take exported with Selected Objects holds only part of the locomotive.** Its own FBX shows only those parts, which is expected. To judge a take on the whole locomotive, use **Validate and preview** in the companion. In our test with Blender 2.91, the first frame of a take always matched the model in the same FBX, whatever the axis, **Apply Transform** and **Apply Scalings** settings were. Still parts sat in wrong places only when a take played on a model from a different export. Resolve overlaps with cab or brake tracks in the export setup before mapping the clips. For an articulated locomotive, repeat the process for each independently driven section.
+**A take exported with Selected Objects holds only part of the locomotive.** Expect to see just the selected parts in that FBX. Use **Validate and preview** in the companion to see the take on the whole locomotive. Resolve any overlap with cab or brake tracks before you map the clips. Repeat for each independently driven section of an articulated locomotive.
+
+**If still parts move out of place**, check which export supplied the model. In our Blender 2.91 test, each take’s first frame matched the model in the same FBX across all axis, **Apply Transform** and **Apply Scalings** settings we tried. We saw the problem only when playing a take on a model from a different export.
 
 ### Keep control animations separate
 
@@ -479,9 +507,15 @@ The installed **Virginian Class AE** gives a concrete example. The names below c
 | Rear engine under the main body | `Main` | `Back-Drivers` | Rear reverse, rear neutral, rear forward |
 | Front engine, shown in the tool as `low_pressure` | `Front` | `Front-Drivers` | Front reverse, front neutral, front forward |
 
-In Blender, leave each engine’s wheels, rods and gear under their existing section. For each engine, use the same animation root as its ordinary driver clip. For example, expand `Front` in the Unity Hierarchy. If a child inside `Front` has the Animator and AnimationMap that play `Front-Drivers`, that child is the animation root. Export the front takes with the same paths relative to that child. Leave the working map on that object and keep its name and parent. The tool reads `low_pressure` from the locomotive definition. Each section has its own list of clips, and the same map name can refer to a different take in each list. [Railroader’s articulated locomotive structure](https://docs.railroadergame.com/modding/definitions/articulatedsteamlocomotive/)
+Keep each engine’s wheels, rods and gear under its existing section in Blender. Use that engine’s ordinary driver clip to find its animation root (the object from which Unity reads the clip’s paths).
 
-**Try this in preview.** Select both sections. Set rear speed to 0 RPM and the front to 12 RPM. Press **Play** and watch the rear crank pins while the front wheels and rods turn. Swap the speeds, then try two different speeds together. With both speeds at zero, move the reverser. The gear on each section should change setting while its wheels stay parked. Keep the wheel quartering in the original wheel animation. Railroader supplies the section’s phase offset.
+1. Expand `Front` in the Unity Hierarchy. Find the object with the Animator and AnimationMap that play `Front-Drivers`. If it’s a child of `Front`, that child is the root.
+2. Export the front takes with the same paths relative to that root. Keep its name, parent and working map.
+3. Find the root separately for each remaining section. Each section has its own clip list, so the same map name can point to different takes.
+
+The tool reads `low_pressure` from the locomotive definition. See [Railroader’s articulated locomotive structure](https://docs.railroadergame.com/modding/definitions/articulatedsteamlocomotive/).
+
+**Try this in preview.** Select both sections. Set the rear speed to 0 revolutions per minute (RPM) and the front speed to 12 RPM. Press **Play** and watch the rear crank pins while the front wheels and rods turn. Swap the speeds, then try two different speeds together. With both speeds at zero, move the reverser. The gear on each section should change setting while its wheels stay parked. Keep the wheel quartering in the original wheel animation. Railroader supplies the section’s phase offset.
 
 With B&W unavailable the rear should play `Back-Drivers` and the front should play `Front-Drivers`. With B&W available, a bad clip assignment on one section should fall back on that section; the correctly configured section should keep working.
 
@@ -518,7 +552,9 @@ For the takes, Unity may need **Animation Type** set to **Generic**, **Loop Time
 1. Keep the same locomotive selected through **Apply** and **Build**. In the Valve Gear window, check **Configure Main body** and confirm the ordinary driver. For the Blender starter, expand **Reverse**, **Neutral** and **Forward** under `Assets/AssetPacks/bw-blender-import-practice/Takes`. Drag each child clip to the matching **Reverse**, **Neutral** or **Forward** slot. With your own pack, use the folder that holds your takes.
 2. Verify the source of each assignment. Click the assigned clip in its object field to locate it in the Project window. For the starter, all three paths must lead into **Takes**.
 3. Click **Validate and preview**. Play a wheel revolution, park the wheel, and move the reverser. Use **Compare ordinary driver** at the same wheel position. If a part is missing, check the selected prefab and clip path. If the window lists problems instead of opening the preview, see [Fix a check the companion reports](#fix-a-check-the-companion-reports).
-4. Save a copy of the editable pack before its first export. Choose **Review and apply valve gear**. Check the loco, ordinary driver, three takes and every file in the list. The prefab appears if it changes. **Click Apply** to write the pack and its prefab’s AnimationMap. Check the mappings on any variant sharing that prefab. **Save profile** is optional and remembers your editor selections. **Unreleased:** it remembers your throw settings too. If you close the window with throw settings that are not applied, it asks, and **Save** keeps them in the profile of each locomotive you changed. If one cannot be saved, or its engine section is no longer in the pack, the window stays open and names it.
+4. Save a copy of the editable pack before its first export. Choose **Review and apply valve gear**. Check the locomotive, ordinary driver, three takes and every listed file. The prefab appears if it changes. Click **Apply** to write the pack and its prefab’s AnimationMap. Check the mappings on any variant that shares this prefab.
+
+   **Save profile** is optional. It remembers your editor selections. **Unreleased.** It also remembers throw settings. If you close the window with unapplied throw settings, choose **Save** at the prompt to keep them in each changed locomotive’s profile. If a profile fails to save or its engine section is missing from the pack, the window stays open and identifies the problem.
 5. [Build and zip this pack](#6-build-test-and-distribute) before selecting another locomotive. For the Blender starter the built folder is `bw-blender-import-practice`. Open its `Definitions.json` and check that the wheelset still names `OrdinaryDrivers` and the valve gear component names three distinct clips. The built folder also contains `Bundle`, `Info.json` and `Scripts/Data.rl`.
 
 ### Try the companion’s practice locomotives
@@ -529,7 +565,13 @@ For a shortcut using finished clips, choose **Railroader → Bells and Whistles 
 
 After that build, select **Valve Gear Practice – Articulated**. Configure **Main body** with the three **Rear** clips and **low_pressure** with the three **Front** clips. [Test the two section speeds independently](#articulated-locomotives), then validate, apply and rebuild the pack to include both configured locomotives.
 
-**Updating an articulated locomotive.** Each **Configure** box selects a section for this validation and export. Clearing the front box after exporting both sections retains its previous declaration and activation. To return to rear-only gear, open a copy of the revision saved before the first export. Configure and apply only the rear section there and build from that copy. Preserve any later unrelated edits when reconciling the revisions. In the rebuilt pack, check that only the rear has a valve gear declaration and activation, and that the front retains its ordinary driver clip.
+**Updating an articulated locomotive.** Each **Configure** box selects a section for the current validation and export. If you already exported both sections, clearing the front box leaves its declaration and activation in place.
+
+To return to rear-only gear, follow these steps.
+
+1. Open a copy of the revision you saved before the first export. Carry over any unrelated edits you made later.
+2. Configure and apply valve gear for the rear section only. Build from that copy.
+3. Check that only the rear has a valve gear declaration and activation. The front should still use its ordinary driver clip.
 
 For a second locomotive that shares the first model’s rig, preview its motion before reusing the same clips.
 
@@ -552,7 +594,14 @@ Use these scenarios to inspect your work:
 
 :::note[Blending is an approximation]
 
-At intermediate reverser settings, blending the three clips can pull a rod end away from its pin even when each take fits. On the one-sided Blender practice mechanism, the link met both pins at reverse, neutral and forward. At half gear, the largest measured gap was **22.8 mm at the hanger** and **15.1 mm at the crank**. These measurements describe that practice rig only. On the separate A-19 prototype, offline sampling predicted a gap of up to about 8 mm at half gear. In your preview, follow **both ends** of each link through a full turn at half forward and half reverse, then check each side in-game.
+**Check both ends of each link** through a full wheel turn at half forward and half reverse. Repeat on both sides in the game. Blending can pull a rod end away from its pin between the three recorded positions, even when it fits at all three.
+
+| Mechanism | What we found at half gear |
+| --- | --- |
+| One-sided Blender practice rig | The link met both pins at reverse, neutral and forward. At half gear the largest measured gaps were **22.8 mm at the hanger** and **15.1 mm at the crank**. |
+| Separate A-19 prototype | Offline sampling predicted a gap of up to about 8 mm. |
+
+These figures describe those two mechanisms. Use your own preview to judge the fit.
 
 :::
 
@@ -730,7 +779,11 @@ The message is reported once for the engine section, not once for each take. Whe
 
 The companion does not check a part that a take moves, a part held in a different pose in each take, or a part that the ordinary driver clip holds in the same pose as the takes.
 
-**Only the place differs, and the model FBX is right.** The companion compares the takes with the model prefab, not with the FBX. If the prefab moves an object of the FBX away from its place, for example a top-level object of the model, the takes still hold it where the FBX has it. When your ordinary driver clip does not key that object, the companion reports it as held off its place on the model, with the cause line **Only the place differs**. That line then names an origin or a parent changed in Blender, but here the prefab is the cause. When the ordinary driver clip holds the object where the takes do, the companion reports nothing. Open the model prefab and compare that object's **Position** with the FBX. Move the object in Blender instead and export the model again, so the prefab needs no offset. Or [keep the object out of the takes](#keep-still-parts-out-of-the-takes).
+**Only the place differs, and the model FBX is right.** Check the object’s **Position** in the model prefab against the FBX. A prefab offset can trigger **Only the place differs** even if you never changed the origin or parent in Blender.
+
+The companion compares the takes with the prefab. For example, a take may hold a top-level object at its FBX position while the prefab shifts it. If the ordinary driver clip has no keys for that object, the companion flags the offset. If the ordinary clip holds the object where the takes do, you get no warning.
+
+Move the object in Blender and export the model again so the prefab needs no offset. You can also [keep the object out of the takes](#keep-still-parts-out-of-the-takes).
 
 **A still part looks turned 120° or 180° in the report.** If you’re using an older companion, turn **Resample Curves** on for the model and all three takes before changing the axes. [Check the import settings](#2-import-the-takes-and-map-engine-sections).
 
@@ -790,7 +843,7 @@ The companion names the affected path when a file or folder cannot be read or wr
 | The file or folder is missing | Check the path and restore any missing file or folder, then try the button again. |
 | Another program is using the file | Close the program that has this file open, such as a text editor or a sync client, then try the button again. |
 | The path is too long | Move the Unity project to a shorter path, reopen it, then try the button again. |
-| `Info.json` or `Definitions.json` is not valid JSON | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
+| `Info.json` or `Definitions.json` is not valid JavaScript Object Notation (JSON) | Correct the file at the reported line, then choose **Refresh packs**. This also applies when the error is found during Review. |
 | A saved profile is not valid JSON | Correct the file at the reported line, then choose **Restore profile**. |
 | The pack was applied, but the companion could not reload it | Resolve the file or setup problem shown here, then choose Refresh packs and select the locomotive again. |
 | The file no longer lists exactly one locomotive with the selected identifier | Restore one entry for that locomotive in Definitions.json, then choose Refresh packs. |
@@ -798,9 +851,21 @@ The companion names the affected path when a file or folder cannot be read or wr
 
 A JSON value of the wrong kind names the file, the field and the required kind: an object in braces, a list in square brackets, text in quotes, a whole number without a decimal point, a number the game can read, or `true` or `false`. An array entry includes its field and index, such as `dependencies.required[1]` or `bodyTransform.path[0]`. Correct that field in the named JSON file. This includes saved profiles as well as pack files.
 
-Numeric fields follow the game's JSON reader. An index written as `0.0`, `1.0` or `1e2` gives a problem saying that the game requires a whole number without a decimal point; write `0`, `1` or `100`. Quoted integers such as `"1"` and a quoted phase such as `"0.25"` are accepted as the game reads them. JSON numbers use a decimal point regardless of the Windows regional format. Use a decimal point inside quotes too; the game can read a comma as a thousands separator. An absent index or phase uses zero; an explicit `null` is refused. Write plain decimal numbers: the game's reader wraps unsigned hexadecimal and octal literals above the integer range to negative numbers, but the companion does not follow that behaviour.
+Use plain decimal numbers in the definition. The companion checks how the game’s JavaScript Object Notation (JSON) reader will interpret them.
 
-A `phaseOffset` that becomes non-finite, including `NaN`, `Infinity` or a number too large for a phase such as `1e39`, stops **Validate and preview** and **Review and apply valve gear**. The problem names `Definitions.json`, the locomotive and the section, shows the value, and says **This is not a finite number.** No preview starts and no file is changed. **Fix: Set phaseOffset in Definitions.json to a finite number between 0 and 1, such as 0 or 0.25.** Review checks unselected engine sections too, because their values would remain in the written definition. When a file uses CR-only line endings, the report may show the parsed number (`1E+39`) instead of its original spelling (`1e39`).
+| Field | What to write |
+| --- | --- |
+| Index | Write `0`, `1` or `100`. The game requires a whole number without a decimal point. The companion flags `0.0`, `1.0` and `1e2`. |
+| Quoted values | The reader accepts a quoted integer such as `"1"` and a quoted phase such as `"0.25"`. Use a decimal point even if Windows uses a comma. The game can read a comma as a thousands separator. |
+| Missing index or phase | Omit the field to use zero. An explicit `null` fails validation. |
+
+Avoid unsigned hexadecimal and octal literals above the integer range. The game wraps them to negative numbers. The companion does not apply that conversion.
+
+**This is not a finite number.** A `phaseOffset` of `NaN`, `Infinity` or a value too large for a phase, such as `1e39`, stops **Validate and preview** and **Review and apply valve gear**. No preview starts and no file changes.
+
+**Fix: Set phaseOffset in Definitions.json to a finite number between 0 and 1, such as 0 or 0.25.**
+
+Use the locomotive, section and value in the message to find the entry in `Definitions.json`. Review checks unselected sections too because their values would remain in the file. If the file uses only carriage returns (CR) for line endings, the report may show the parsed value (`1E+39`) in place of the original spelling (`1e39`).
 
 If a profile holds no sections, **Restore profile** names the profile and says **No authoring assignments were restored. Save the profile again from the current assignments.** Your assignments stay as they were. A profile with an invalid field also leaves the current assignments in place. A shortened `names` or `clips` list restores the supplied entries and leaves the missing entries empty; check the take assignments before previewing or reviewing.
 
@@ -1058,7 +1123,15 @@ The **Log** window opens by itself only for a warning or an error. When a pack's
 
 Did you switch the component off on purpose? Then ignore the line. The game's editor does not write it.
 
-**If B&W is optional**, check the built pack. In `Definitions.json` the valve gear Script starts with `enabled: false`. In `Info.json`, **Apply** adds `alex6511/bells-and-whistles` to `load.after`. In `Scripts/Data.rl`, the generated startup hook checks `definitions._getDefinition("alex6511/valve-gear-api-v1")` and enables the selected component IDs only when that marker exists. Check all three files from the same build. A missing provider or marker leaves the ordinary driver in use. Keep unconditional B&W imports out of an optional pack's startup script. Do not set `"enabled": true` by hand on a component that the startup script switches on: in a game without Bells and Whistles, the pack then logs an error for that component.
+**If B&W is optional**, check these three files from the same build. When the provider or its marker is missing, the locomotive should use its ordinary driver.
+
+| Built file | What to look for |
+| --- | --- |
+| `Definitions.json` | The valve gear Script starts with `enabled: false`. |
+| `Info.json` | **Apply** adds `alex6511/bells-and-whistles` to `load.after`. |
+| `Scripts/Data.rl` | The generated startup hook checks `definitions._getDefinition("alex6511/valve-gear-api-v1")`. It enables the selected component identifiers (IDs) only if that marker exists. |
+
+Keep unconditional B&W imports out of the startup script. If you set `"enabled": true` by hand on a component the script activates, the game logs an error for that component when B&W is absent.
 
 **Unreleased.** For an optional pack the companion writes one block for its B&W parts, between `// BEGIN B&W generated parts v1` and `// END B&W generated parts v1`. The next **Apply** replaces the older valve gear block. In a pack that requires B&W, **Apply** writes the component with `enabled: true`, and there is no block.
 
@@ -1073,18 +1146,28 @@ let gear = animation.valveGear(car)
 
 1. Read `support["valveGearAvailable"]`. If false, inspect `support["valveGearError"]` for the provider diagnostic.
 2. Check `gear["ok"]` before reading its value. On failure, inspect `gear["code"]` and `gear["message"]`. On success, read `gear["value"]["sections"]`. An empty list means the query found no enabled valve gear declarations on that car. Recheck the activation marker and component IDs.
-3. Find the row for the intended `engineSetIdentifier` (empty for the main engine). A section marked `waiting-for-model` has no active driver yet. For `invalid`, read its `error` and check the named section or clip. **Unreleased:** an `error` about a missing engine section also names the engine set when the two differ only in letter case. An `unavailable` row reports a provider integration failure. An `active` row includes its sampled phase, reverser and blend weights. **Unreleased:** its `reverser` is the value the gear shows, which is the cab lever's value. After a new setting it is on its way for up to about a quarter of a second, then it is the setting itself. A row also has `position`, the section's position within the takes, and `angle`, its angle from the Neutral take in degrees. Both follow the shown `reverser`. Without [throw settings](#throw-settings), `position` equals `reverser` and `angle` is null.
+3. Find your `engineSetIdentifier` in the returned rows. The main engine uses an empty identifier.
+
+| Section status | What it means |
+| --- | --- |
+| `waiting-for-model` | The section has no active driver yet. |
+| `invalid` | Read `error` and check the named section or clip. **Unreleased.** When a missing section differs from the engine set only in letter case, the message names the engine set too. |
+| `unavailable` | The provider integration failed. |
+| `active` | Read the sampled phase, reverser and blend weights. |
+
+**Unreleased.** The `reverser` value follows the cab lever. It can take about a quarter of a second to reach a new setting. The row’s `position` (where the section sits within the takes) and `angle` (degrees from the Neutral take) follow that displayed value. Without [throw settings](#throw-settings), `position` equals `reverser` and `angle` is null.
 
 Use `animation.observeValveGear(car, callback)` to follow changes as the model loads. The ordinary `animation.snapshot(car)` call inspects Driven Animation, a separate feature.
 
 ## 6. Build, test, and distribute
 
-1. After **Apply**, open **Railroader → Asset Packs**, select your pack and click **Build**. If this is your first build, set **Paths → ModDev** to `Documents/Railroader/ModDev` first. If Build reports that it would overwrite newer in-game work, cancel and follow the **Pull** step above. Refresh the pack and recheck your assignments before applying again.
-2. Open the ModDev folder you selected. Zip **only your pack’s built folder** there, with its contents together. Players extract that folder into `Documents/Railroader/Mods`. The editor companion, authoring profile and Blender project stay with the author. Players can install compatible B&W separately to turn on variable valve gear. [Railroader’s build and distribution instructions](https://docs.railroadergame.com/modding/adk/)
+1. After **Apply**, open **Railroader → Asset Packs**. On the first build, set **Paths → ModDev** to `Documents/Railroader/ModDev`.
+2. Select your pack and click **Build**. If Unity warns that you would overwrite newer work from the game, cancel. Use **Pull**, refresh the pack and check your assignments before applying again.
+3. Test the built pack in Railroader as well as in the preview. Use the checks below.
+4. Zip **only the built folder for your pack** from `ModDev`. Keep its contents together. Keep the editable source, companion, authoring profile and Blender project in your own project.
+5. Players extract that folder into `Documents/Railroader/Mods`. They can install a compatible B&W build separately for variable valve gear.
 
-Keep the editable source pack and authoring profile in your own project.
-
-For the planned general workflow, check the exported pack in-game as well as in the preview.
+See [Railroader’s build and distribution instructions](https://docs.railroadergame.com/modding/adk/).
 
 - Forward and reverse travel, coasting, wheelslip, and stationary reverser changes.
 - Both endpoint and intermediate reverser settings.

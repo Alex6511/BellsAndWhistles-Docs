@@ -2,17 +2,24 @@
 title: "Driven Animation"
 ---
 
-A **Driven Animation** component plays an animation clip. A car's speed or a locomotive's throttle, reverser, fuel use or water use drives the clip. It updates every frame, so the motion is smooth.
+Driven Animation plays a clip as a car’s speed or a locomotive’s throttle, reverser, fuel use or water use changes. It updates every frame. Use it for a lubricator arm or a stoker screw.
 
-Use it for parts that move with the locomotive, such as a mechanical lubricator's ratchet arm or a stoker's screw.
+| Should the pack load without Bells and Whistles (B&W)? | Choose this setup |
+| --- | --- |
+| No | Use `alex6511.DrivenAnimation` and list `alex6511/bells-and-whistles` under `dependencies.required` in `Info.json`. |
+| Yes | Use the native `Script` form below. Start with it switched off and enable it from `Data.rl` when the feature is available. |
 
-The component is built into Bells and Whistles; its kind is `alex6511.DrivenAnimation`.
+Without B&W the game cannot read the custom kind in `Definitions.json`. Even a disabled component of that kind prevents all definitions in the pack from loading.
 
-Without Bells and Whistles, the game can't read a `Definitions.json` that uses this kind, even when the component is switched off. So none of that pack's definitions load. List `alex6511/bells-and-whistles` under `dependencies.required` in your `Info.json`. For a pack that must also load without Bells and Whistles, use the `Script` form described below, switched off, and switch it on from the pack's `Data.rl`. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional). **Unreleased:** in development builds after 0.3.1, check `alex6511/driven-animation-api-v1` there. It exists only while driven animation has loaded.
+**Unreleased change after 0.3.1.** The marker `alex6511/driven-animation-api-v1` exists only when driven animation has loaded. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 ## What the model needs
 
-The standard Script authoring surface is also available: use `"kind": "Script"`, `"scriptAsset": "alex6511/DrivenAnimation"` and place the settings below in `parameters`. `BWAuthoring.drivenAnimation(parameters)` constructs that declaration in `Data.rl`. Both surfaces use the same model builder. The [0.3.1 lifetime fix](/BellsAndWhistles-Docs/runtime-validation/) creates the Script carrier when the model's animation map exists and rebuilds it after model reload; this corrected Script behavior is not in the published 0.3.0 DLL. `BWAnimation.snapshot(car)` reads effective declarations and loaded instances; `setEnabled(car, enabled)` controls presentation through a normal car property.
+For the native form, set `"kind": "Script"` and `"scriptAsset": "alex6511/DrivenAnimation"`. Put the settings in `parameters`. In `Data.rl`, `BWAuthoring.drivenAnimation(parameters)` builds the same declaration. Both forms use the same model builder.
+
+The [0.3.1 fix](/BellsAndWhistles-Docs/runtime-validation/) creates the script component when the model’s animation map exists and recreates it when the model reloads. The published 0.3.0 build lacks this fix.
+
+Call `BWAnimation.snapshot(car)` to read the active settings and loaded instances. Use `setEnabled(car, enabled)` to control what players see through the car’s normal property system.
 
 - The clip must be in the **AnimationMap** of the model part the component is on, the same as for the game's PropertyAnimation and ToggleAnimation components.
 - For continuous motion (Speed mode), set the clip to loop in Unity. Bells and Whistles only sets how fast the clip plays; a clip that doesn't loop stops at its last frame.
@@ -75,7 +82,7 @@ Moving the reverser at the same speed leaves this example’s stroke unchanged. 
 
 `throttle`, `reverser`, `fuelConsumption` and `waterConsumption` read 0 when the source car isn't a locomotive. For a part on a tender, set `source` to `locomotive`.
 
-The component reads the engine's native consumption-rate values directly, before B&W's alternative-fuel conversion and fuel-consumption multiplier. Use the firing API when you need oil/wood load units consumed per second; animation keyframes should be tuned for the input actually read.
+The component reads the engine's native consumption-rate values directly, before B&W's alternative-fuel conversion and fuel-consumption multiplier. Use the firing application programming interface (API) when you need oil/wood load units consumed per second; animation keyframes should be tuned for the input actually read.
 
 Start with a keyframe at input 0, such as `{ "input": 0, "output": 0 }`. Then adjust the keyframes by eye in the game.
 
@@ -86,7 +93,12 @@ Start with a keyframe at input 0, such as `{ "input": 0, "output": 0 }`. Then ad
 3. In Speed mode, the result is how fast the clip plays: `1` is normal speed, `2` is twice as fast, `0` is stopped, and a negative number plays it backwards.
 4. In Time mode, the result is a point in the clip, in seconds. The part plays at normal speed, forwards or backwards, until it's within `timeTolerance` of that point, then stops. Points before the start or after the end of the clip are moved to the start or end.
 
-**Unreleased.** In development builds after 0.3.1, a steam locomotive's `reverser` input is the value the cab reverser lever shows. The game eases the lever to a new setting over about a quarter of a second, and the input follows it. With input `reverser` on a steam locomotive, a Time mode part therefore goes to its point at once in every frame instead of playing toward it at normal speed. Time mode cannot make such a part move more slowly than the lever. In Speed mode, the playback speed follows the eased input, so it changes smoothly. Every other input, and the reverser of a diesel, is read as before.
+**Unreleased change after 0.3.1.** On steam locomotives, `reverser` follows the lever you see in the cab. The lever takes about a quarter of a second to reach its new position.
+
+- **Time mode** moves the part to the lever’s current position on every frame. You can’t use this mode to slow the part below the lever’s speed.
+- **Speed mode** adjusts playback speed smoothly as the lever moves.
+
+The diesel reverser and all other inputs keep their previous behavior.
 
 ## Performance and multiplayer
 

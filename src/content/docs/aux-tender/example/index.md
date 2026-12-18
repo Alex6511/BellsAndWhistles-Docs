@@ -2,7 +2,15 @@
 title: "Example: Virginian AE aux tender"
 ---
 
-This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`eilelwen/vgn-ae-210102`, version 1.0.0), whose aux car is `eilelwen/vgn-ae-at`. The example assumes a single 20,000-gallon `rr/water` slot at index 0. Check your installed pack's definition before applying it; later pack revisions may already include the fix or use different IDs and slots.
+Use this example to let an auxiliary water car refill the Virginian Class AE 2-10-10-2’s tender.
+
+| Check in your installed pack | Value in this example |
+| --- | --- |
+| Pack and version | `eilelwen/vgn-ae-210102`, version 1.0.0 |
+| Auxiliary car | `eilelwen/vgn-ae-at` |
+| Water storage | One 20,000-gallon `rr/water` slot at index `0` |
+
+Check the identifiers and slot before editing. A later pack may use different values or already include the fix. If it does, [check the result](#check-the-result) before adding anything.
 
 ## Make the changes
 
@@ -14,7 +22,7 @@ This worked example targets the aux tender in the Virginian AE 2-10-10-2 pack (`
 
 2. **Add the Script component.** In `Definitions.json`, find the `components` of `eilelwen/vgn-ae-at`. Add the `aux-tender` entry from [aux-tender-component.json](/BellsAndWhistles-Docs/aux-tender/example/aux-tender-component.json), next to the existing `ctrl-bodytext` components. Keep `"enabled": false`.
 
-    In the editor: Add Component → Script, ID `aux-tender`, Script Asset `alex6511/AuxTender`, Enabled unticked. See the [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#aux-tender).
+    In the editor: Add Component → Script, identifier (ID) `aux-tender`, Script Asset `alex6511/AuxTender`, Enabled unticked. See the [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#aux-tender).
 
 3. **Add the load-order hint.** In `Info.json`, add `"load": { "after": ["alex6511/bells-and-whistles"] }`.
 

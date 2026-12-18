@@ -2,15 +2,29 @@
 title: Fuel storage and outlets
 ---
 
-Fuel services were introduced in **Bells and Whistles 0.3.0** for Bunker-C and wood. A storage declaration identifies the supply; an outlet transfers it into a compatible nearby car. Authors supply the prop, placement, native industry storage and load targets.
+A fuel service lets a nearby locomotive or tender take Bunker-C oil or wood from a supply you define in your pack. Bells and Whistles (B&W) introduced these services in **0.3.0**.
 
-These interfaces support Railroader **0.6.2 or later**. Require B&W in your pack. B&W does not discover or convert existing facilities by their names or by proximity.
+| Part | Job |
+| --- | --- |
+| Industry | Receives deliveries and holds the fuel for a finite supply. |
+| Storage | Identifies the supply the outlet can draw from. |
+| Outlet | Transfers fuel into a compatible car within reach. |
+
+Provide the model, its placement, the industry storage and the load targets. See the [oil facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L180-L212) and [wood facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L214-L246) examples.
+
+Your pack must require B&W and Railroader **0.6.2 or later**. Give each facility an explicit storage and outlet setup. Names and distance alone won’t connect an existing facility.
 
 <span id="supplying-your-loader-unreleased-follow-up"></span>
 
 ## Supplying your loader (0.3.1)
 
-B&W 0.3.1 adds Bunker-C to native interchange purchasing wherever an existing diesel supplier is present when B&W's map-data script runs. Use a compatible tank freight car (`TM`), choose the native **Buy Bunker C** destination, and let the interchange fill and return it. The default B&W load price is **$0.27/gallon**, matching the tested game's diesel price, plus the native handling charge (currently $30 per car). This is a definition default, not a live link to another pack's price changes. Native funds, partial fills, progression and return scheduling apply. An authored Bunker-C seller is preserved.
+In **B&W 0.3.1**, an interchange that has a diesel supplier when the map data script runs can also sell Bunker-C. B&W keeps any existing Bunker-C seller.
+
+1. Send a compatible tank freight car (`TM`) to the interchange.
+2. Choose **Buy Bunker C**. The interchange fills the car and schedules its return.
+3. Check your funds. The default price is **$0.27 per gallon**, plus the game’s handling charge of $30 per car in the tested build.
+
+The default matched diesel during testing. Changing another pack’s diesel price won’t update it. The game’s usual rules for funds, partial fills, progression and return times apply.
 
 Wood is ordinary **`rr/pulpwood`**. Collect it from any native or modded pulpwood provider in a compatible freight car, then deliver it to your wood shed. The native load uses pounds and the `FP,GB` car filter. Provider contracts, production and stock still apply.
 
@@ -55,7 +69,7 @@ Put enabled `Script` components on a **prop**. Fuel facilities attached to cars 
 }
 ```
 
-Replace every `example/...` ID. The industry must actually exist and have storage for the chosen load. These declarations neither create an industry nor give it starting stock. Use the native [map authoring system](https://docs.railroadergame.com/modding/data-rl/#modifymap) for your facility.
+Replace every placeholder identifier (ID) such as `example/...`. The industry must actually exist and have storage for the chosen load. These declarations neither create an industry nor give it starting stock. Use the native [map authoring system](https://docs.railroadergame.com/modding/data-rl/#modifymap) for your facility.
 
 IDs are unique across loaded facilities. Placing two instances that declare the same storage or outlet ID causes a duplicate-ID diagnostic. Give distinct facilities distinct IDs.
 
@@ -108,7 +122,11 @@ Import `alex6511/BWFuelService` in a runtime Relay script:
 - `start(outletId, car)` checks eligibility, then enables it and restricts it to that car.
 - `stop(outletId)` disables it and clears the requested car.
 
-Commands require the host. Enabling an outlet again after `start` keeps its requested car until `stop` clears it. Enabled state, requested car and service state use the bound industry's native persistent properties. Clients can read the replicated properties; only the host runs transfers and writes service state. Authored defaults apply only before a stored property exists. All storage, including explicitly infinite supply, requires an industry binding for these controls. Infinite supply does not debit that industry's stock. Facility reconstruction never seeds or replenishes inventory.
+Only the host can send commands, transfer fuel and write the service state. Clients can read the values the host shares.
+
+- The industry stores the enabled state, the requested car and the service state. Defaults apply only until the first value is stored.
+- After `start`, disabling and enabling the outlet keeps the requested car. Call `stop` to clear it.
+- Every supply needs an industry binding. An infinite supply leaves the industry’s stock untouched. Rebuilding a facility never adds fuel.
 
 Snapshots include `id`, `config`, `enabled`, `state`, `requestedCar`, `fuelId`, `units`, `infinite`, `stock`, `capacity`, `industry` and `providerConflict`. Infinite or unavailable stock/capacity can be `null`; do not treat it as zero. `provider-conflict` is also a service state and eligibility failure.
 

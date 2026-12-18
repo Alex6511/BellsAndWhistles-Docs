@@ -2,7 +2,13 @@
 title: Contributing to the documentation
 ---
 
-These guides and their small content-author examples are maintained in the public [BellsAndWhistles-Docs repository](https://github.com/Alex6511/BellsAndWhistles-Docs). The mod implementation is maintained separately. A copy of the game or private source is not needed to build the site.
+Build the guides and examples from the public [BellsAndWhistles-Docs repository](https://github.com/Alex6511/BellsAndWhistles-Docs). You can do this without a copy of Railroader or the private mod source.
+
+| Task | Check |
+| --- | --- |
+| Edit a current page | Preview the result and follow the examples. |
+| Change a release page | Follow the [archive correction process](/BellsAndWhistles-Docs/versions/#correcting-an-archive). |
+| Publish a change | Run the checks below and review the deployed page. |
 
 ## Preview and edit
 
@@ -15,7 +21,7 @@ npm run dev
 
 Open the local address printed by Astro. Edit Markdown or MDX in `src/content/docs/`; navigation is in `config/sidebar.mjs`. Downloadable examples live in `public/`.
 
-Use Starlight callouts and components. Local site links include the `/BellsAndWhistles-Docs/` base path. Preserve public URLs when reorganizing content.
+Use Starlight callouts and components. Local site links include the `/BellsAndWhistles-Docs/` base path. Preserve public web addresses (URLs) when reorganizing content.
 
 ## Verify
 
@@ -26,7 +32,7 @@ npm run build
 
 The build verifies frozen version hashes, all local page and asset links, section anchors, version navigation, and search output. Generated files go in `dist/`. The maintenance check fails when a substantive review is overdue.
 
-Base testing statements on maintainer reports and recorded test evidence. The maintainer has confirmed in-game testing of B&W 0.3.0. The current guides describe B&W 0.3.1, targeting Railroader 0.6.2 or later. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) records their specific native coverage and remaining multiplayer checks. Keep development and frozen release documentation distinct.
+Base testing claims on recorded results or maintainer reports. The maintainer confirmed in-game testing of Bells and Whistles (B&W) 0.3.0. The current guides cover B&W 0.3.1 and target Railroader 0.6.2 or later. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the exact tests and the remaining multiplayer checks. Keep each claim with the version it covers.
 
 ## Publish
 

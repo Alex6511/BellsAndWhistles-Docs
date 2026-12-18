@@ -3,18 +3,21 @@ title: "B&W valve gear · Part 1 · Export the takes in Blender"
 description: "Use the Blender add-on in the Preview 4 developer kit to record three reverser settings on your finished locomotive."
 ---
 
-**B&W 0.4.1 Preview 4 · Unreleased** · [Already have the three takes? Start with Part 2 in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
+**Bells and Whistles (B&W) 0.4.1 Preview 4 · Unreleased** · [Already have the three takes? Start with Part 2 in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
 
-Bells and Whistles uses the **wheel angle** to find the same instant in three animations. The **reverser** controls how much of each animation you see. With the default settings, half forward gives the neutral and forward takes equal weight at that wheel angle.
+Record your existing valve gear for one wheel turn at three reverser positions. Each recording is a **take**.
 
-Each animation is called a **take**. Here you’ll record one turn of your existing valve gear at full reverse, neutral and full forward.
+| Input | What B&W does in the game |
+| --- | --- |
+| Wheel angle | Finds the same point in all three takes. |
+| Reverser position | Chooses how much of each take to show. At half forward, the default settings blend neutral and forward equally. |
 
 ## What you need
 
-- A working locomotive pack in the [Railroader ADK](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) and the matching Blender file. The drivers should already turn, and your rig should respond when you move its reverser.
+- A working locomotive pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) and the matching Blender file. The driving wheels should already turn. Moving the reverser should move the valve gear.
 - The **B&W Preview 4 Developer Kit**. It includes **Bells and Whistles Valve Gear Takes**, an optional Blender add-on for authors. Players don’t need it. You can also [export the takes by hand](/BellsAndWhistles-Docs/future-plans/valve-gear/#export-the-takes-by-hand).
 
-The pictures use Blender 5.3.1 and the LLW 440-19 American, or A-19. Use your own locomotive’s values. The kit includes practice files. You won’t need the separate LLW locomotive to follow along. [Request preview access](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new?title=Valve+gear+preview+access) · [Updating an earlier kit](#you-used-an-earlier-kit)
+The pictures use Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 American, or A-19. Use your own locomotive’s values. The kit includes practice files. You won’t need the separate LLW locomotive to follow along. [Request preview access](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new?title=Valve+gear+preview+access) · [Updating an earlier kit](#you-used-an-earlier-kit)
 
 <span id="part-1-export-the-three-takes-from-blender"></span>
 <span id="1-install-the-add-on"></span>
@@ -74,7 +77,11 @@ Check **Last export** for **`Reverse.fbx`**, **`Neutral.fbx`** and **`Forward.fb
 
 ## You used an earlier kit
 
-Keep your takes and profiles. Replace the Unity companion with the copy from this kit. Remove older copies of `bells-and-whistles` and the old `bw-valve-gear-practice` from your game’s `Mods` folder before installing their replacements. Reopen your pack, [validate the assignments](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin), apply and rebuild it for Railroader 0.6.3.
+Keep your takes and profiles. Replace the Unity companion with the copy from this kit.
+
+1. Remove the old `bells-and-whistles` and `bw-valve-gear-practice` folders from the game’s `Mods` folder before installing their replacements.
+2. Open your pack in the updated companion and [validate the assignments](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin).
+3. Apply the setup and rebuild the pack for Railroader 0.6.3.
 
 <span id="part-2-set-up-the-valve-gear-in-unity"></span>
 <span id="11-install-the-companion"></span>
