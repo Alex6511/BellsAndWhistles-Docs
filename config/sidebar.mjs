@@ -1,8 +1,9 @@
 const futurePlans = { label: 'Future plans', items: [
   { label: 'Overview', slug: 'future-plans' },
-  { label: 'Valve gear quick start (planned for 0.4.1)', slug: 'future-plans/valve-gear-quick-start' },
-  { label: 'Set up valve gear in Unity · A-19 walkthrough', slug: 'future-plans/valve-gear-a19' },
-  { label: 'Valve gear: rig it in Blender (planned for 0.4.1)', slug: 'future-plans/valve-gear-rig' },
+  { label: 'Set up B&W valve gear', items: [
+    { label: 'Part 1 · Blender', slug: 'future-plans/valve-gear-quick-start' },
+    { label: 'Part 2 · Unity and Railroader', slug: 'future-plans/valve-gear-a19' },
+  ] },
   { label: 'Valve gear reference (planned for 0.4.1)', slug: 'future-plans/valve-gear' },
   { label: 'Steam plants and simpling (planned for 0.4.1)', slug: 'future-plans/steam-plants' },
 ] };

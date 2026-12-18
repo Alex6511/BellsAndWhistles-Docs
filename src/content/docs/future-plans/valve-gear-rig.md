@@ -1,5 +1,5 @@
 ---
-title: "Valve gear: rig it in Blender"
+title: "Optional practice · Rigging the example valve gear"
 description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example. Development documentation, subject to change."
 ---
 
@@ -8,7 +8,7 @@ description: "Make the valve gear of your locomotive follow a reverser in Blende
 
 A valve gear is **rigged** when one part in your Blender file moves all of it. You turn that part, and the rods and levers follow. We call that part the **reverser**.
 
-You need this once for each locomotive. Afterwards, the [quick start](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) takes the valve gear into the game.
+This exercise uses the teaching rigs. For a finished locomotive, go straight to [Part 1 of B&W valve gear setup](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
 
 ## What you need
 
@@ -391,6 +391,6 @@ Does an end come off even with the reverser at 0? For a rod and lever, check the
 
 ## It moves. What next?
 
-- [Bring it into the game](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/), with the quick start.
+- [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
 - [See how a real locomotive is put together](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-the-parenting-in-blender), the LLW 440-19 American.
 - [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.

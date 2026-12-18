@@ -15,9 +15,8 @@ These pages describe proposals for modders to review. Their examples are not ins
 
 | Proposal | Planned B&W version | What modders can review |
 | --- | --- | --- |
-| [Valve gear: from your locomotive to the game](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) | **0.4.1**, subject to change | A quick start for locomotive authors, one action in each step. |
-| [Set up valve gear in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) | **0.4.1**, subject to change | Numbered screenshots of the companion and GIFs of the A-19. |
-| [Valve gear: rig it in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-rig/) | **0.4.1**, subject to change | Making the valve gear follow one part in Blender, with a practice model as the example. |
+| [B&W valve gear · Part 1 · Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) | **0.4.1 Preview 4**, unreleased | Record three reverser positions with the kit’s optional Blender add-on. |
+| [B&W valve gear · Part 2 · Unity and Railroader](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) | **0.4.1 Preview 4**, unreleased | Assign the takes, preview the blend, apply it and check the reverser on No. 22. |
 | [Valve gear reference](/BellsAndWhistles-Docs/future-plans/valve-gear/) | **0.4.1**, subject to change | Blender parenting and recording three takes on a conventional locomotive, plus proposed articulated setup, ADK preview, export and fallback. |
 | [Steam plants and realistic simpling](/BellsAndWhistles-Docs/future-plans/steam-plants/) | **0.4.1**, subject to change | Describing compound circuits and cylinder banks, binding cab controls, supplying physical data, and calibrating a locomotive with the AE as the first test bed. |
 

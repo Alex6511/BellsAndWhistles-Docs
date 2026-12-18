@@ -9,11 +9,9 @@ These steps are for **Bells and Whistles 0.4.1-preview.4**. This kit has not bee
 
 :::
 
-**New here? Start with the quick start: [Valve gear: from your locomotive to the game](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).** It takes you from your Blender file to a moving valve gear, one action at a time.
+**Set up B&W valve gear on a finished locomotive** · [Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) · [Part 2 · Connect the takes in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
 
-**Already have a working loco?** [Follow the numbered Unity screenshots](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#pick-your-loco-and-clips).
-
-This page is the reference behind it. Come here when a rig needs more than the quick start, or when you want to look something up:
+Use this reference to look up a setting or resolve a warning.
 
 - **A message in the companion's window:** [Fix a check the companion reports](#fix-a-check-the-companion-reports).
 - **Nothing moves in the game:** [If the locomotive stays on ordinary gear](#if-the-locomotive-stays-on-ordinary-gear).
@@ -67,14 +65,14 @@ For a ready-built conventional and articulated locomotive, extract the file that
 
 **Existing locomotive:** start with an editable ADK pack whose ordinary wheels already animate. If you have in-game definition edits, [bring those into the ADK first](#3-configure-the-adk-companion). Use your own pack, prefab and ordinary clip at the checkpoint below. Then follow [Prepare your model and record the takes](#1-prepare-your-model-and-record-the-takes).
 
-1. Open a fresh copy of the [official Railroader ADK used for this kit](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) in the Unity editor named in its `ProjectSettings/ProjectVersion.txt`. Then [install the companion](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#11-install-the-companion).
+1. Open a fresh copy of the [official Railroader ADK used for this kit](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) in the Unity editor named in its `ProjectSettings/ProjectVersion.txt`. Then [install the companion](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#open-valve-gear-in-unity).
 2. For the starter, create `Assets/AssetPacks` if necessary. Copy `ADK/bw-blender-import-practice` **and its adjacent `.meta` file** from the starter into that folder. If the destination pack already exists, keep it and use a fresh project. Unity needs the supplied metadata to resolve the prefab and its ordinary clip.
 3. Open **Railroader → Bells and Whistles → Valve Gear**, click **Refresh packs**, select **bw-blender-import-practice → Blender Valve Gear Practice**, and check **Configure Main body**. **Ordinary driver** must resolve to `OrdinaryDrivers`. With your own pack, select its locomotive and confirm its existing driver resolves. If it shows **not in the AnimationMap**, fix the ordinary clip on the prefab before you export the takes.
-4. For the starter, the `Takes` folder already holds three finished takes: go on with [Assign and build one locomotive](#assign-and-build-one-locomotive). To make them yourself, open `Blender/ValveGearPractice.blend` and follow [part 1 of the quick start](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#part-1-export-the-three-takes-from-blender), or [Export the takes by hand](#export-the-takes-by-hand). On this model, **Reverser → Rotation X** is −25° for reverse, 0° for neutral and +25° for forward.
+4. For the starter, the `Takes` folder already holds three finished takes: go on with [Assign and build one locomotive](#assign-and-build-one-locomotive). To make them yourself, open `Blender/ValveGearPractice.blend` and follow [Part 1 in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#part-1-export-the-three-takes-from-blender), or [Export the takes by hand](#export-the-takes-by-hand). On this model, **Reverser → Rotation X** is −25° for reverse, 0° for neutral and +25° for forward.
 
 ## What worked on the A-19
 
-In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **LLW 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The two clips in **Give it a spin** come from Unity. The last clip shows No. 22 rolling in Railroader.
+In the [A-19 walkthrough](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#try-it-in-railroader), we built the base **LLW 440-19 American** in Unity and checked it in Railroader with LLW Volume 2 **0.5.3**. With the loco stopped, the short arm ahead of the first big wheel changed angle at reverse, neutral and forward. The two preview clips come from Unity. The last clip shows No. 22 rolling in Railroader.
 
 **Earlier prototype.** The model author confirmed in-game that variable valve gear worked on the **LLW 440-19 American** with a separate prototype for Railroader **0.6.2**, LLW Volume 2 **0.5.3** and B&W **0.3.0**. The add-on supplied the three baked clips and blended them at the locomotive’s existing driver animation input. Wheel position selected the point in each cycle. The reverser selected the blend. The ordinary driver clip remained available for fallback.
 
@@ -355,7 +353,7 @@ You can make the same three files without the add-on. The names are those of Ble
 9. **Export the second take.** Put the reverser in the middle. Select the same parts again, check the settings, and export `Neutral.fbx`.
 10. **Export the third take.** Put the reverser at full forward. Select the same parts again, check the settings, and export `Forward.fbx`.
 
-Then go on with [part 2 of the quick start](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#part-2-set-up-the-valve-gear-in-unity).
+Then go on with [Part 2 in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/).
 
 ### Export without a bake
 
@@ -502,7 +500,7 @@ Cannot access child value on Newtonsoft.Json.Linq.JValue
 It happens when the locomotive’s definition holds an empty value (`null`) where the companion expects a group of settings. A component with `"parent": null` is one example. Your takes and your pack are not at fault.
 
 1. Get the updated companion from your kit contact.
-2. [Install its companion](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#11-install-the-companion). It takes the place of the one you have.
+2. [Install its companion](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#open-valve-gear-in-unity). It takes the place of the one you have.
 3. Reopen the valve gear window and click **Refresh packs**.
 
 Your clip assignments and saved profiles stay in the project. Keep the runtime from the same kit.
