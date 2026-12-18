@@ -3,6 +3,7 @@
   "reviewedOn": "2026-12-17",
   "maxAgeDays": 30,
   "scope": [
+    "Checked the two Preview 4 valve gear pages against the add-on in the developer kit, the companion controls and the A-19 clips. Part 1 ends with the three exported takes. Part 2 covers assignments, conflicting clips, the fixed wheel position check, Apply and the in-game reverser test. Kept the teaching rigs as separate practice. Existing release snapshots and compatibility are unchanged.",
     "Checked the development connector guide against the Preview 4 model loading change. Added the fitting distance limit and a troubleshooting step for articulated engines. The camera distance and the pack settings are unchanged.",
     "Checked oil and wood firing against the current game load definitions and the development companion. Corrected the pack review button, explained why these packs require B&W, and listed slot units and the checks authors still need to make for external tenders and scripts.",
     "Checked the A-19 lead truck against the original wheel dimensions and replaced the game images with the corrected pack. Added a rolling example from Railroader 0.6.3. Checked the development companion’s Edit Mode and file change safeguards and updated the quick start and Apply instructions. Release snapshots and compatibility notes are unchanged.",
