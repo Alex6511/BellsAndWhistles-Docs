@@ -1,53 +1,56 @@
 ---
 title: "B&W valve gear · Part 2 · Set up the locomotive in Unity"
-description: "Assign the three takes in the B&W companion, compare them at a fixed wheel angle, apply the setup and test the reverser in Railroader."
+description: "Connect the three takes to the reverser in Unity. Check that the rods stay on their pins, then build your pack and try it in Railroader."
 ---
 
 <span id="get-the-three-takes-out-of-blender"></span>
 
 **Bells and Whistles (B&W) 0.4.1 Preview 4 · Unreleased** · [← Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/)
 
-Use the Unity companion to make the outside valve gear follow the reverser while the wheels keep their normal timing.
+Keep your original wheel animation. It tells B&W where the wheel is in each turn. You’ll connect the three takes to the reverser and check that the valve gear moves without making the wheel jump.
 
-| In your pack | In the companion |
-| --- | --- |
-| Existing wheel animation | Keep it as **Ordinary driver**. It sets the wheel angle. |
-| **Reverse**, **Neutral** and **Forward** | Assign one clip to each slot. The reverser controls how the three blend. |
-
-Start with your locomotive’s pack in the Railroader Asset Development Kit (ADK). Look for a clip inside each exported animation file (FBX). For practice, the kit’s `ValveGear-Author-Starter` includes finished takes. The pictures use the Lunar Locomotive Works (LLW) 440-19 American (A-19).
+Start with your pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) and the three FBX files from Part 1. Each file contains an animation clip. To practice with finished takes, use `ValveGear-Author-Starter` in the developer kit. The pictures show the Lunar Locomotive Works (LLW) 440-19 American, or A-19.
 
 ## Open Valve Gear in Unity
 
-Close Unity. In the kit’s `Companion` folder, find `com.alex6511.bells-and-whistles.valve-gear`. Copy that entire folder into `Packages` in your [ADK project](https://github.com/giraffelab/railroader-adk/tree/dc2bd82). If you are upgrading, replace the old companion. Open the copied folder and check that `package.json` is directly inside it.
+1. Close Unity. Open `Companion` in the developer kit.
+2. Copy the whole `com.alex6511.bells-and-whistles.valve-gear` folder into your ADK project’s `Packages` folder. Replace any earlier copy.
+3. Open the folder you copied. You should see `package.json` right inside it.
 
-[![The B&W companion folder goes directly under Packages in the ADK project.](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)
+[![The companion folder sits directly inside Packages. Open it to find package.json.](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)
 
-If an older `.tgz` package reappears after you remove the companion folder, remove that old package in **Package Manager** too.
+If an older `.tgz` package comes back, remove it in **Package Manager** too.
 
-Reopen the project in **Unity 6000.3.28f1**. If you edited this pack in Railroader, review the changes under **Railroader → Asset Packs** and use **Pull** first. Open **Railroader → Bells and Whistles → Valve Gear**.
+4. Reopen the project in **Unity 6000.3.28f1**. If you edited your pack in Railroader, review those changes under **Railroader → Asset Packs** and click **Pull** first.
+5. Back up your pack. In **Edit Mode**, open **Railroader → Bells and Whistles → Valve Gear**.
 
-[![Open the B&W Valve Gear window and use Refresh packs if your pack is missing.](/BellsAndWhistles-Docs/valve-gear/a19/menu.webp)](/BellsAndWhistles-Docs/valve-gear/a19/menu.webp)
+[![The Valve Gear window lists the pack, locomotive and model prefab. Click Refresh packs if yours is missing.](/BellsAndWhistles-Docs/valve-gear/a19/menu.webp)](/BellsAndWhistles-Docs/valve-gear/a19/menu.webp)
 
 ## Pick your loco and clips
 
-1. Choose **Pack** and **Locomotive**. Confirm **Model prefab** belongs to that locomotive. For the A-19 we chose `a19` and **LLW 440-19 American**.
-2. Check **Ordinary driver**. This is the wheel clip B&W uses for timing. Keep the original clip, `Drivers` on this engine. If the field says **not in the AnimationMap**, [check the prefab’s driver entry](/BellsAndWhistles-Docs/future-plans/valve-gear/#the-model-or-section-setup).
-3. Review the three names under the engine section you’re configuring. Click **Use these 3 takes** to fill the empty slots. If several clips match, drag the correct clip from the Project window into each slot. Verify the existing assignments too.
+1. Choose your **Pack** and **Locomotive**. Check that **Model prefab** shows the right model. If the pack is missing, click **Refresh packs**.
+2. Keep the original wheel clip in **Ordinary driver**. The A-19 uses `Drivers`. If you see **not in the AnimationMap**, [check the prefab’s driver entry](/BellsAndWhistles-Docs/future-plans/valve-gear/#the-model-or-section-setup).
+3. Find your engine section. Check the three suggested clips, then click **Use these 3 takes** to fill the empty slots.
+4. Check every slot, including any that were already filled. Match **Reverse**, **Neutral** and **Forward** to the clip with the same name. If several clips match, drag the right one from the Project window into the slot.
 
-[![The A-19 retains Drivers in Ordinary driver. Reverse, Neutral and Forward each have their own clip.](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)
+[![The A-19 keeps Drivers for wheel timing. The three slots below it take the three new clips.](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)
 
 <span id="sort-out-the-import-settings"></span>
 
 ## Check the four clips in the companion
 
-Stay in **Edit Mode**. Check **Ordinary driver** and all three takes. If all four are ready, go straight to [Validate and preview](#give-it-a-spin).
+Check **Ordinary driver** and the three takes. If all four say **Import settings: ready**, [start the preview](#give-it-a-spin).
 
 <details>
-<summary>The companion lists clip settings to change</summary>
+<summary>Unity lists settings to change</summary>
 
-Click **Set import settings**. Review the affected files before you confirm with **Set**. Other clips in the same FBX can be affected, and **Undo cannot restore these changes**. Wait for Unity to finish and check the four rows again.
+**Unity’s Undo cannot restore these settings.** A change can affect other clips in the same FBX file.
 
-[![The companion lists the affected files and the changes for each clip before you confirm.](/BellsAndWhistles-Docs/valve-gear/a19/import.webp)](/BellsAndWhistles-Docs/valve-gear/a19/import.webp)
+1. Click **Set import settings**.
+2. Check the files and changes. Click **Set** only if you want all the changes.
+3. Wait for Unity to finish. Check all four clips again.
+
+[![The list above Set import settings shows which clips need changes.](/BellsAndWhistles-Docs/valve-gear/a19/import.webp)](/BellsAndWhistles-Docs/valve-gear/a19/import.webp)
 
 </details>
 
@@ -55,52 +58,58 @@ Click **Set import settings**. Review the affected files before you confirm with
 
 ## Preview the blend at a fixed wheel angle
 
-Click **Validate and preview**. Once you see **Check passed**, use **Play** inside **Valve Gear**. Stay in Unity’s Edit Mode.
+Stay in Unity’s **Edit Mode**. Click **Validate and preview**. Look for **Check passed**.
 
-[![Validate and preview checks the assignments and opens a preview for this locomotive.](/BellsAndWhistles-Docs/valve-gear/a19/validate.webp)](/BellsAndWhistles-Docs/valve-gear/a19/validate.webp)
+[![After all four clips are ready, Validate and preview checks whether B&W can play them together.](/BellsAndWhistles-Docs/valve-gear/a19/validate.webp)](/BellsAndWhistles-Docs/valve-gear/a19/validate.webp)
 
 <span id="cab-lever"></span>
 
 <details>
-<summary>“Two animations cannot move the same part” on the A-19</summary>
+<summary>“Two animations cannot move the same part”</summary>
 
-Click **Copy report** to identify the overlapping paths. Our first three takes shared 16 parts with the old **Reverser** clip. We gave the cab lever to that clip and the outside gear to B&W.
+Click **Copy report**. Find the parts that both animations try to move. On the A-19, the old **Reverser** clip and the takes shared 16 parts. We kept the cab lever in **Reverser** and gave B&W the outside gear.
 
-[![The validation report identifies the old Reverser clip and the parts it shares with each take.](/BellsAndWhistles-Docs/valve-gear/a19/overlap.webp)](/BellsAndWhistles-Docs/valve-gear/a19/overlap.webp)
+[![The report names the parts that the Reverser clip shares with the takes.](/BellsAndWhistles-Docs/valve-gear/a19/overlap.webp)](/BellsAndWhistles-Docs/valve-gear/a19/overlap.webp)
 
-In a copy of **Reverser**, we kept only the curves for `Main/Empty.175`. We assigned that copy to **Reverser** in the prefab’s **AnimationMap**. Its child `JBar.001` follows the lever.
+Use the names from your report. Here’s how we fixed the A-19.
 
-In the [Blender selection](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#8-let-it-find-the-moving-parts), we excluded `Empty.175` and `JBar.001` from the takes. Use the paths from your own report. Export again and repeat **Validate and preview**.
+1. Make a copy of **Reverser**. Keep only the animation curves for the cab lever, `Main/Empty.175`. Its child, `JBar.001`, follows it.
+2. In the prefab’s **AnimationMap**, assign the copy to **Reverser**.
+3. In [Blender’s Outliner](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/#8-let-it-find-the-moving-parts), deselect `Empty.175` and `JBar.001`. Keep the outside gear selected.
+4. Export the three takes again. In Unity, click **Validate and preview**.
 
-[![Leave the two cab parts out of the takes and keep the external linkage selected.](/BellsAndWhistles-Docs/valve-gear/a19/cab.webp)](/BellsAndWhistles-Docs/valve-gear/a19/cab.webp)
-
-</details>
-
-[![Play turns the wheels in the companion. Drag Reverser to change the valve stroke.](/BellsAndWhistles-Docs/valve-gear/a19/preview.webp)](/BellsAndWhistles-Docs/valve-gear/a19/preview.webp)
-
-**With the wheels turning**, move **Reverser** through neutral. The wheel should keep turning smoothly while the valve stem’s travel changes.
-
-<details>
-<summary>Watch one turn in the Unity preview</summary>
-
-![The gold marker follows the crankpin. The teal marker follows the valve stem.](/BellsAndWhistles-Docs/valve-gear/a19/turn.gif)
+[![Blender lists the two cab parts you left out. Check both names before you choose Leave Them Out.](/BellsAndWhistles-Docs/valve-gear/a19/cab.webp)](/BellsAndWhistles-Docs/valve-gear/a19/cab.webp)
 
 </details>
 
-**Pause and set Wheel phase to 0.25.** Move the reverser from reverse through neutral to forward. The linkage should change position while the crankpin stays put. Try half reverse and half forward too. A joint can line up at all three saved stops and still separate between them.
+**First, turn the wheels.** Click **Play** inside **Valve Gear**. Drag **Reverser** from reverse through neutral to forward. The valve stem should change how far it moves while the wheels keep turning smoothly.
 
-Toggle **Compare ordinary driver**. If the wheel jumps, compare the starting angle and direction of your takes with the original wheel clip before applying.
-
-[![Compare ordinary driver switches between the original clip and B&W at the same wheel position.](/BellsAndWhistles-Docs/valve-gear/a19/compare.webp)](/BellsAndWhistles-Docs/valve-gear/a19/compare.webp)
-
-The A-19’s stem traveled **75 mm** over a full turn at either end of the reverser and **11 mm** in neutral. A little movement in neutral is normal for this locomotive.
-
-[![The A-19 stem pin at the same wheel angle in each take, with full-turn travel underneath.](/BellsAndWhistles-Docs/valve-gear/a19/unity-phase.webp)](/BellsAndWhistles-Docs/valve-gear/a19/unity-phase.webp)
+[![Play turns the wheels. Drag Reverser to change how far the valve stem moves.](/BellsAndWhistles-Docs/valve-gear/a19/preview.webp)](/BellsAndWhistles-Docs/valve-gear/a19/preview.webp)
 
 <details>
-<summary>Watch all three takes at the same wheel phase</summary>
+<summary>Watch one wheel turn in Unity</summary>
 
-![At matching wheel angles, the outside pins travel in opposite directions and the center pin moves only a little.](/BellsAndWhistles-Docs/valve-gear/a19/takes.gif)
+![The gold circle follows the crankpin on the wheel. The teal circle follows the valve stem.](/BellsAndWhistles-Docs/valve-gear/a19/turn.gif)
+
+</details>
+
+**Now hold the wheel still.**
+
+1. Pause the preview. Set **Wheel phase** to **0.25**, a quarter turn.
+2. Move **Reverser** through all three stops. The linkage should move while the crankpin stays still.
+3. Try halfway between neutral and each end. Watch for gaps where the rods meet the pins. A joint can fit at all three stops and still pull apart between them.
+4. Turn **Compare ordinary driver** on to see the original clip. Turn it off to see B&W. If the wheel jumps, check that all three takes start at the original angle and turn the same way.
+
+[![With playback paused, switch between the original clip and B&W. The crankpin should stay in place.](/BellsAndWhistles-Docs/valve-gear/a19/compare.webp)](/BellsAndWhistles-Docs/valve-gear/a19/compare.webp)
+
+On the A-19, the valve stem moves **75 mm** over a full wheel turn in reverse or forward. It still moves **11 mm** in neutral. Your engine may differ.
+
+[![The circles mark the stem pin at one wheel angle. The bars show how far it moves over a full turn.](/BellsAndWhistles-Docs/valve-gear/a19/unity-phase.webp)](/BellsAndWhistles-Docs/valve-gear/a19/unity-phase.webp)
+
+<details>
+<summary>Compare all three takes as the wheels turn</summary>
+
+![The stem pins in reverse and forward move in opposite directions. The pin in neutral moves much less.](/BellsAndWhistles-Docs/valve-gear/a19/takes.gif)
 
 </details>
 
@@ -108,50 +117,63 @@ The A-19’s stem traveled **75 mm** over a full turn at either end of the rever
 
 ## Apply the setup to your pack
 
-Click **Review and apply valve gear**. Check the locomotive, engine section, assignments and files in the review. Choose **Apply** and look for **Applied to the ADK source pack**.
+1. Click **Review and apply valve gear**.
+2. Check the locomotive, engine section, clips and files. If anything looks wrong, click **Cancel**.
+3. Click **Apply**. Look for **Applied to the ADK source pack**.
 
-[![Confirm the target locomotive and affected files before applying the setup.](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)
+[![The review lists the files Unity will change and the clips it will use.](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)](/BellsAndWhistles-Docs/valve-gear/a19/apply.webp)
 
-If the files changed during review, click **Refresh packs**, select the locomotive and check the current values before trying again.
+<details>
+<summary>Apply stopped or the pack failed to reload</summary>
 
-| Result after Apply | What to do |
+| What happened | What to do |
 | --- | --- |
-| **Nothing was changed** | The files are intact. Fix the reported problem before trying again. |
-| The **Apply** message lists files it could not restore | Restore those files from your backup first. |
-| The pack **was applied** but failed to reload | Refresh and verify the saved setup before making another change. |
+| The files changed during review. | Click **Refresh packs**. Select the locomotive and check the new values before trying again. |
+| The message says **Nothing was changed**. | Your files are intact. Fix the problem in the message and try again. |
+| Unity lists files it couldn’t restore. | Restore those files from your backup before trying again. |
+| Unity applied the changes but couldn’t reload the pack. | Click **Refresh packs**. Check what Unity saved before changing anything else. |
+
+</details>
 
 ## Build your pack
 
-Click **Open Asset Packs**, select the pack you just changed and click **Build**. Wait for **Built … → ModDev**. If you need to set the destination, choose **Paths → ModDev** and select `Documents/Railroader/ModDev`.
+1. Click **Open Asset Packs** and select the pack you just changed.
+2. If you need to set the output folder, choose **Paths → ModDev** and select `Documents/Railroader/ModDev`.
+3. Click **Build**. Wait for **Built … → ModDev**.
 
-[![Select the A-19 pack to build just that pack into ModDev.](/BellsAndWhistles-Docs/valve-gear/a19/build.webp)](/BellsAndWhistles-Docs/valve-gear/a19/build.webp)
+[![Select your locomotive pack and click Build to send that pack to ModDev.](/BellsAndWhistles-Docs/valve-gear/a19/build.webp)](/BellsAndWhistles-Docs/valve-gear/a19/build.webp)
 
 ## Try it in Railroader
 
 <details>
-<summary>Enable B&W and the locomotive pack in Railroader 0.6.3</summary>
+<summary>Turn on B&W and your pack in Railroader 0.6.3</summary>
 
-Extract the kit’s `BellsAndWhistles-0.4.1-preview.4.zip`. Keep one `bells-and-whistles` folder in `Documents/Railroader/Mods`. Leave your own build in `ModDev`.
+1. Unzip the kit’s `BellsAndWhistles-0.4.1-preview.4.zip` into `Documents/Railroader/Mods`. Keep one `bells-and-whistles` folder there. Leave your own build in `ModDev`.
+2. B&W uses a DLL to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**.
+3. Choose **Allow** and restart Railroader.
+4. Open **Mods**. Enable **Bells and Whistles** and your locomotive pack. The A-19 also needs LLW Volume 2. Click **Apply**.
 
-The runtime includes a dynamic-link library (DLL). Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**. Choose **Allow**, restart Railroader, open **Mods**, enable **Bells and Whistles** and the locomotive pack, then click **Apply**. The A-19 example also uses LLW Volume 2.
-
-[![Enable the runtime and your locomotive pack after restarting Railroader.](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)
+[![Keep B&W in Mods and your build in ModDev. Restart the game before enabling both.](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-setup.webp)
 
 </details>
 
-**With the locomotive stopped**, move the reverser through all three positions. On No. 22, follow the short arm just ahead of the first driving wheel. As the reverser moves forward, the upper pin shifts to the right. The lower pin and the wheel stay put.
+**At a stop**, move the reverser from reverse through neutral to forward. The wheels should stay still. On No. 22, find the short arm just ahead of the first driving wheel.
 
-[![Follow the upper pin marked 1 and use the lower pin marked 2 as the fixed reference.](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)
+[![Pin 1 is at the top of the arm. Watch it move relative to pin 2 at the bottom.](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)](/BellsAndWhistles-Docs/valve-gear/a19/trackside.webp)
 
-[![With the wheels stationary, the short arm tips from reverse through neutral to forward.](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)
+From this side, the upper pin moves to the right. The lower pin stays still.
 
-**Ease ahead.** Watch the crankpin through a full turn. The rods should stay on their pins as the gear follows the moving wheel.
+[![In reverse the upper pin sits left of the lower pin. In forward it sits almost directly above it.](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)
+
+**Ease ahead.** Follow the crankpin for one full turn. The rods should stay on their pins.
 
 <details>
 <summary>Watch No. 22 roll in Railroader</summary>
 
-![The crankpin turns with the leading driver and carries the connected rod through the wheel cycle.](/BellsAndWhistles-Docs/valve-gear/a19/rolling.gif)
+![The crankpin turns with the first driving wheel. The rod stays on the pin through the turn.](/BellsAndWhistles-Docs/valve-gear/a19/rolling.gif)
 
 </details>
 
-The shadows in the game footage were brightened for visibility. [Still seeing only the original wheel animation?](/BellsAndWhistles-Docs/future-plans/valve-gear/#if-the-locomotive-stays-on-ordinary-gear) · [Distribute your pack](/BellsAndWhistles-Docs/future-plans/valve-gear/#6-build-test-and-distribute)
+We brightened the shadows in the game footage so you can see the gear.
+
+[Only the original wheel animation plays](/BellsAndWhistles-Docs/future-plans/valve-gear/#if-the-locomotive-stays-on-ordinary-gear) · [Distribute your pack](/BellsAndWhistles-Docs/future-plans/valve-gear/#6-build-test-and-distribute)
