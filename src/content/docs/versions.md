@@ -27,7 +27,7 @@ GitHub can disable scheduled runs when a public repository is inactive. After a 
 
 ## Future plans
 
-The **Future plans** category contains author-review proposals. All future plans are always subject to change, including their scope, interfaces, timing, and target B&W version. A proposal planned for 0.4.0 does not become a 0.3.1 feature because it appears alongside the current development guides.
+**Future plans** includes [unreleased proposals and preview instructions](/BellsAndWhistles-Docs/future-plans/). For example, the valve gear guide covers **B&W 0.4.1 Preview 4**. B&W 0.3.1 doesn’t include valve gear. The proposed features, interfaces and release dates can change.
 
 The snapshot command excludes `future-plans/` content and its navigation from release archives. Before documenting a delivered feature, review its implemented behavior and validation evidence, then move the accepted guide into the appropriate authoring documentation. Preserve existing archived versions.
 

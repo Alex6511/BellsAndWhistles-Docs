@@ -11,7 +11,7 @@ Use Relay, Railroader’s scripting language, to configure a pack or read and co
 
 The [0.3.1 inline-script fix](/BellsAndWhistles-Docs/runtime-validation/) lets an inline `Script` import B&W modules on the same terms as a script file. The declaring pack must list B&W as a required dependency. An optional dependency alone won’t work.
 
-Require `alex6511/bells-and-whistles >=0.3.0` when importing these modules. An unconditional import does not become optional just because its functions are only called inside an `if`.
+Require `alex6511/bells-and-whistles >=0.3.0` for the original modules. Use `>=0.3.1` for `fuelReceiver`, `addBunkerCInterchanges` or a setup that relies on the 0.3.1 fixes. An unconditional import does not become optional just because its functions are only called inside an `if`.
 
 ## Definition-time helpers
 
@@ -41,8 +41,8 @@ The example changes a definition that your pack must supply or require. It does 
 | `drivenAnimation(parameters)` | A standard Script carrier for Driven Animation, using the same settings as its editor kind. |
 | `hornSelector(instrument)` | A HornSelector carrier; `instrument` is `horn` or `whistle`. |
 | `add(context, definitionId, componentId, declaration)` | Adds or replaces one named component in the definition's **object-form** component dictionary. Other component IDs are retained. |
-| `fuelReceiver(fuel, trackSpans, capacity, unloadPerDay)` | Unreleased: a native shared-storage `IndustryUnloader`, with consumption and automatic ordering off. Oil uses gallons and tank cars; wood uses pounds and the native pulpwood freight filters. Capacity and receiving rate must be positive; the span list must not be empty. |
-| `addBunkerCInterchanges(map)` | Unreleased: add oil purchase components alongside diesel suppliers in `modifyMap`. Preserves existing oil sellers and other map content; repeated calls add no duplicates. A conflicting generated component ID throws a diagnostic without applying that map modification. |
+| `fuelReceiver(fuel, trackSpans, capacity, unloadPerDay)` | **0.3.1** · Builds a native shared-storage `IndustryUnloader`, with consumption and automatic ordering off. Oil uses gallons and tank cars; wood uses pounds and the native pulpwood freight filters. Capacity and receiving rate must be positive; the span list must not be empty. |
+| `addBunkerCInterchanges(map)` | **0.3.1** · Adds oil purchase components alongside diesel suppliers in `modifyMap`. Preserves existing oil sellers and other map content; repeated calls add no duplicates. A conflicting generated component ID throws a diagnostic without applying that map modification. |
 
 These helpers do not replace the feature's validation. Their output still needs the required models, slots, IDs and settings described in the feature guides. `component` does not check that an export name exists.
 
@@ -80,13 +80,20 @@ There is no runtime method for changing a geared profile, firing type, connector
 
 ## Results and observers
 
-Native reads and commands return:
+For a read, such as `BWGeared.snapshot(car)`, check `ok` before using the result.
+
+| Result | Next step |
+| --- | --- |
+| `ok` is true | Read the data in `value`. If it includes `supported`, check that field before using the feature. |
+| `ok` is false | Read `code` and `message`. Check that the world and the target car or outlet are available. |
+
+A successful read has this form.
 
 ```json
 { "ok": true, "value": {} }
 ```
 
-or:
+A failed read can look like this.
 
 ```json
 { "ok": false, "code": "unavailable", "message": "world-unavailable" }

@@ -12,9 +12,9 @@ Install Bells and Whistles (B&W) 0.3.1 when a content pack needs its features.
 
 :::note[About this version]
 
-B&W 0.3.1 passed isolated single-player, editor, reload and audio checks on Railroader 0.6.3 experimental build 26740326. Testing with multiple players remains open. Check the manifest and release notes for your build. This site provides instructions and examples. Get the mod files from the release package.
+B&W 0.3.1 passed isolated single-player, editor, reload and audio checks on Railroader 0.6.3 experimental build 26740326. Testing with multiple players remains open. Check the manifest and release notes for your build. This site provides instructions and examples. Follow your content pack’s download instructions to get the B&W release it needs. If the pack doesn’t say where to get B&W, ask the pack author.
 
-If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.3.0 has no Unity Mod Manager build.
+The combined package won’t work with Railroader 2025.1. It uses Railroader’s built-in mod system.
 
 :::
 
@@ -24,10 +24,28 @@ Check your game build against the release notes. Meeting the minimum version alo
 
 ## Install the mod
 
-1. **Allow compiled mods.** B&W contains a dynamic-link library (DLL). Enable this only for mods you trust. In Railroader 0.6.3, open **Preferences → Features → Experimental → Allow DLL Mods**, choose **Allow** and restart. If your version labels the setting **Allow Unsafe DLL Mods**, use that option in **Preferences**.
-2. **Back up the old package.** Keep your `ModSettings` folder. If you have an earlier B&W folder under another name, move that old copy out of `Mods`.
-3. **Extract the supplied `bells-and-whistles` folder** into `Documents\Railroader\Mods\`. If you moved the game home, use its `Mods` folder instead. Keep only one enabled copy of this pack.
-4. **Enable the mod.** On the main menu, open **Mods**, enable **Bells and Whistles** and apply your changes.
+If you use standalone Geared Steam or firing mods, [check your packs and back up your save](/BellsAndWhistles-Docs/migration/#before-you-change-mods) before you enable B&W.
+
+1. Back up any existing B&W folder. Keep `ModSettings`. Move the old mod folder out of `Mods` so only one copy will load.
+2. Extract the `bells-and-whistles` folder from the release package into `Documents\Railroader\Mods\`. If you moved the game home, use the `Mods` folder there.
+3. Check that `Info.json` sits directly inside `bells-and-whistles`. If you see a second folder with the same name, move that inner folder up one level.
+4. In Railroader 0.6.3, open **Preferences → Features → Experimental → Allow DLL Mods**. Some versions call this setting **Allow Unsafe DLL Mods**. A dynamic-link library (DLL) runs code on your computer. Only allow mods you trust.
+5. Choose **Allow** and restart Railroader.
+6. Open **Mods** on the main menu. Enable **Bells and Whistles** and the compatible content pack you want to use.
+7. Click **Apply**.
+
+### Check that it works
+
+Open **Mods** again and check that both entries are enabled. Then try a feature on equipment that supports it.
+
+| Equipment | Where to look |
+| --- | --- |
+| A locomotive with both instruments | In **Customize**, look for [Horn and Whistle](/BellsAndWhistles-Docs/horn-and-whistle/#what-players-get). |
+| A water car set up to feed a tender | In **Customize**, look for [Auxiliary Tender](/BellsAndWhistles-Docs/aux-tender/#what-players-see). |
+
+If B&W is missing from **Mods**, check the folder and the DLL setting. If just one control is missing, check the pack’s requirements. Installing B&W alone doesn’t add equipment to your roster.
+
+If you still can’t tell whether B&W loaded, close the game. In Windows File Explorer, open `%USERPROFILE%\AppData\LocalLow\Giraffe Lab LLC\Railroader\Player.log`. Search the latest session for `Bells and Whistles` and read any error next to the mod name.
 
 Railroader's [installing mods guide](https://docs.railroadergame.com/modding/installing-mods/) describes native mod installation.
 

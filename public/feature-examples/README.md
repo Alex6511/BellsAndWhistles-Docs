@@ -34,7 +34,20 @@ The interchange supply patch and receiving helper require B&W 0.3.1 or later. Th
 4. Place `FuelLoaders.MapPatch.json` at your pack root and merge `Scripts/FuelLoaders.Data.rl.example` into your existing `Scripts/Data.rl`. Its JavaScript Object Notation (JSON) merge preserves unrelated dictionary entries but replaces arrays at the same path, so use your own component IDs. `Data.rl` runs when loading the map, not in the editor: author and inspect the prop directly there.
 5. Buy Bunker-C using the game's native Buy destination on an empty or partly filled compatible tank car (`TM`) at an available interchange with a diesel supplier. B&W adds the oil seller alongside that supplier. The default price is $0.27/gallon, plus the native handling charge (currently $30/car); the game handles funds, off-map filling and return scheduling. Waybill the returned car to your depot's receiving component. Existing oil sellers are preserved.
 6. For wood, collect `rr/pulpwood` from any native or modded pulpwood provider using a compatible freight car, then waybill it to the wood shed's receiving component. The native commodity accepts pulpwood flatcars and gondolas (`FP,GB`). Provider stock, contracts and progression still apply. No replacement wood commodity or automatic free supply is added.
-7. Bring a compatible locomotive or tender within outlet reach. Its separate fuel slot and native `LoadTarget` must match the fuel and units. Enable the outlet or use `BWFuelService.start(outletId, car)` on the host. Check stock, eligibility and transfer state through `BWFuelService`; see `Scripts/Inspector.rl` and the public Relay guide.
+7. Stop a compatible locomotive or tender at the outlet. Check that the native `LoadTarget` points to a fuel slot with matching fuel and units.
+8. Enable the outlet for automatic filling. To choose one car, call `BWFuelService.start(outletId, car)` on the host.
+
+### Check an outlet in a running game
+
+`Scripts/Inspector.rl` checks cars. For the facility, import `alex6511/BWFuelService` in a runtime script, as `Scripts/Main.rl` does. Use your storage and outlet IDs and the car you want to fill. For each call, check `ok`. On failure, read `code` and `message`. On success, read `value`.
+
+| Call | What to check in the result |
+| --- | --- |
+| `service.getStorage(storageId)` | Does the storage match your fuel? A finite supply needs stock. |
+| `service.eligibility(outletId, car)` | If `eligible` is false, read `reason`. Check the filling point, fuel slot and speed. |
+| `service.snapshot(outletId)` | Check `enabled`, `requestedCar` and `state`. A car can be eligible even when the outlet is off. |
+
+Open the [fuel service guide](https://alex6511.github.io/BellsAndWhistles-Docs/fuel-services/#control-and-inspect-an-outlet) for the full list of results.
 
 | Example | Storage capacity | Delivery per game day |
 | --- | ---: | ---: |

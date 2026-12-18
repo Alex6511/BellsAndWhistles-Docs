@@ -28,6 +28,8 @@ Check the identifiers and slot before editing. A later pack may use different va
 
 4. **Add Scripts/Data.rl.** Add this file to the pack. The pack's existing `Scripts/Main.rl` is unchanged.
 
+    This download assumes you’re adding a new file. If you already have `Data.rl`, keep it. [Put the water car change inside a marker check](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl) in your existing `modifyDefinitions` function. The download’s `return` would skip any later changes when B&W is missing.
+
     ```text title="Scripts/Data.rl"
     // Turns on the aux tender script only when Bells and Whistles provides it, so the car still
     // loads cleanly, with no warnings, for players who don't have that mod.
@@ -46,4 +48,5 @@ Check the identifiers and slot before editing. A later pack may use different va
 ## Check the result
 
 1. Load a game without Bells and Whistles. The aux car should appear and work as a normal water car, with nothing new in the game's **Log** window.
-2. Install Bells and Whistles. The Customize panel shows **Auxiliary Tender**. With the aux car coupled behind the AE's tender, the tender refills from it.
+2. Install and enable Bells and Whistles. On the auxiliary car, open **Customize → Auxiliary Tender**.
+3. Couple the filled car behind the AE’s tender. If the tender has room, click **Top Off Tender Now**. Look for **Feeding the tender** and check that water leaves the auxiliary car as the tender fills.

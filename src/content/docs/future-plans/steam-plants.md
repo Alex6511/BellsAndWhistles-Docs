@@ -67,7 +67,7 @@ Use the values for calibration. They do not specify the entire plant or guarante
 
 A **bank** is a set of cylinders receiving and exhausting steam. A **driven group** identifies the native wheels receiving that bank's work. A **receiver** stores steam between stages. These are different things even when a simple locomotive has one of each.
 
-Here is the proposed AE-style mapping. The empty physical inputs are intentional review placeholders, not defaults or values the future validator would accept.
+This sketch shows how the two banks connect to the wheels. It uses historical dimensions in inches (`boreIn` and `strokeIn`). The empty fields have no defaults. To build a working development profile, use the [current fields and units](/BellsAndWhistles-Docs/future-plans/simpling-operation/#author-bindings). The development profile takes cylinder and wheel dimensions in **metres**.
 
 ```json title="Proposed profile fragment — incomplete, not loadable"
 {
@@ -186,9 +186,9 @@ For a pack that can operate with ordinary native physics when this feature is ab
 3. Check a **steam-plant contract marker**, then enable only the corresponding carrier.
 4. Keep unrelated `Data.rl` modifications running when the marker is absent.
 
-```text title="Proposed Scripts/Data.rl fragment — marker is not implemented"
+```text title="Optional activation in Scripts/Data.rl for a development pack"
 func modifyDefinitions(definitions) {
-    // Proposed marker name; not present in B&W 0.3.0.
+    // This marker exists in the development build. B&W 0.3.x lacks it.
     if definitions._getDefinition("alex6511/steam-plant-api-v1") != null {
         definitions.merge("example/compound-locomotive", {
             "definition": { "components": {
@@ -203,7 +203,9 @@ func modifyDefinitions(definitions) {
 
 **Unreleased.** A steam plant Script component that is off in `Definitions.json` stays off in the in-game editor, even when your `Data.rl` switches it on.
 
-The marker name and schema contract need final agreement. A package-version check alone should not turn an incompatible schema on. The intended fallback is silent ordinary operation when support is absent; a malformed explicitly activated plant should instead produce an actionable error, not quietly simulate a different locomotive.
+The **0.4.1 development build** provides `alex6511/steam-plant-api-v1`. Releases 0.3.0 and 0.3.1 lack it. Check the marker before enabling the plant. If it’s missing, the locomotive should use its ordinary physics. If an enabled profile is invalid, check the reported fields.
+
+The sketch above shows the activation check only. For [the development example](/BellsAndWhistles-Docs/future-plans/simpling-operation/#author-bindings), supply a complete profile for your locomotive. The AE example uses a separate integration pack.
 
 If your pack requires the future simulation, or unconditionally imports a future B&W helper/runtime module, declare the eventual compatible B&W dependency. **Do not use `>=0.3.0` as a requirement for this feature.** The 0.4.1 target does not establish a supported dependency range today. An unconditional import remains unconditional even if the function call is inside a marker check.
 

@@ -10,6 +10,20 @@ A fuel service lets a nearby locomotive or tender take Bunker-C oil or wood from
 | Storage | Identifies the supply the outlet can draw from. |
 | Outlet | Transfers fuel into a compatible car within reach. |
 
+## Refill a locomotive or tender
+
+1. Find an outlet for the right fuel. A finite supply needs [a delivery of oil or wood](#supplying-your-loader-031) before it can fill your car.
+2. Stop with the filling point of the fuel car beside the outlet. On a tender engine, line up the tender.
+3. Watch the fuel quantity. An enabled outlet normally fills the nearest compatible car automatically. The host updates the load about once per second of game time.
+
+| If the quantity stays the same | What to check |
+| --- | --- |
+| Nothing fills | Check that the outlet is on and has stock. By default, the player must own the car. |
+| Another car fills | Move it clear. The outlet can also be set to serve a particular car. |
+| Your car is beside the outlet | Line up the filling point, leave room in the fuel slot and check for a different fuel already on board. A coal load won’t turn into oil or wood. |
+
+## Set up a facility in your pack
+
 Provide the model, its placement, the industry storage and the load targets. See the [oil facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L180-L212) and [wood facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L214-L246) examples.
 
 Your pack must require B&W and Railroader **0.6.2 or later**. Give each facility an explicit storage and outlet setup. Names and distance alone won’t connect an existing facility.

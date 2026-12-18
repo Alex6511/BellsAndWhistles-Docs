@@ -64,7 +64,7 @@ With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom
 2. Add a `Script` component to one of the cars that the connector joins. Set its `scriptAsset` to `alex6511/FlexibleConnector`.
 3. In the component's `parameters`, set `start`, `end` and any other [parameters](#parameters) you need.
 
-This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with a carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
+This `Script` component is a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with an **enabled** carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
 
 You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/editor-authoring/#flexible-connector) shows which type to choose for each parameter. **Unreleased:** in development builds after 0.3.1, the editor shows the parameters of a `Script` carrier as fields, so you don't choose types. A flexible connector that is off in `Definitions.json` is shown in the preview when your pack has a `Data.rl`. A line above its **Enabled** box says so, and saving keeps it off.
 
@@ -302,7 +302,7 @@ An enabled carrier logs a script-resolution error on each car when the player do
         "end": { "car": "self", "path": ["OilPipeSocket"] },
         "preset": "Hose",
         "radius": 0.015,
-        "color": "55524d"
+        "color": "#55524d"
       }
     }
     ```
@@ -311,13 +311,13 @@ An enabled carrier logs a script-resolution error on each car when the player do
 
     ```
     func modifyDefinitions(definitions) {
-        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
-
-        definitions.merge("yourname/your-locomotive", {
-            "definition": { "components": {
-                "oil-line-front": { "enabled": true }
-            } }
-        })
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+            definitions.merge("yourname/your-locomotive", {
+                "definition": { "components": {
+                    "oil-line-front": { "enabled": true }
+                } }
+            })
+        }
     }
     ```
 

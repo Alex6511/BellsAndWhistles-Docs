@@ -5,7 +5,8 @@ const futurePlans = { label: 'Future plans', items: [
     { label: 'Part 2 · Unity and Railroader', slug: 'future-plans/valve-gear-a19' },
   ] },
   { label: 'Valve gear reference (planned for 0.4.1)', slug: 'future-plans/valve-gear' },
-  { label: 'Steam plants and simpling (planned for 0.4.1)', slug: 'future-plans/steam-plants' },
+  { label: 'Operate the simpling valve', slug: 'future-plans/simpling-operation' },
+  { label: 'Steam plant proposal', slug: 'future-plans/steam-plants' },
 ] };
 
 const sidebar = [
@@ -13,7 +14,7 @@ const sidebar = [
     { label: 'Welcome', slug: '' },
     { label: 'Installing', slug: 'installing' },
     { label: "What's new", slug: 'whats-new' },
-    { label: 'Migrating to 0.3.0', slug: 'migration' },
+    { label: 'Migrating to 0.3.1', slug: 'migration' },
   ] },
   { label: 'Authoring guides', items: [
     { label: 'For content authors', slug: 'authors' },

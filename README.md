@@ -10,6 +10,7 @@ This repository publishes the player guides, author guides and examples for Bell
 | --- | --- |
 | Use the mod | [Installation](src/content/docs/installing.md) |
 | Build a content pack | [Author guide](src/content/docs/authors.mdx) |
+| Set up valve gear in the unreleased Preview 4 kit | [Part 1 in Blender](https://alex6511.github.io/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) or [Part 2 in Unity](https://alex6511.github.io/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) |
 | Edit this site | [Contributor guide](src/content/docs/development.md) |
 
 The site uses **Astro and Starlight**, matching the framework used by the official Railroader documentation. Starlight Versions adds release-specific navigation and search.

@@ -7,7 +7,7 @@ Use the Bells and Whistles (B&W) application programming interface (API) to see 
 
 | Where | What happens |
 | --- | --- |
-| Content pack | Set native `Script` parameters or use `BWAuthoring` in `Data.rl`. The editor uses the same configuration. |
+| Content pack | Set the built-in `Script` parameters in the editor or edit `Definitions.json`. The editor skips `Data.rl`. Use `BWAuthoring` in that file for changes that run when the game loads the pack. |
 | Definition load | The game reads those settings. They remain read-only during play. |
 | Running game | Use the feature’s `snapshot` to read the values in effect. The host controls simulation and inventory changes. The game checks permissions for car controls. |
 | Model load and unload | Visual effects follow the model’s lifetime. |
@@ -16,13 +16,15 @@ API version 1 runs in Relay, Railroader’s scripting language. A pack that uses
 
 ## Runtime settings
 
+A **snapshot** is a reading of a feature’s current state. In the table, `BWGeared.snapshot(car).value.localVolume` means you call `snapshot(car)`, check `ok` and read `result["value"]["localVolume"]` from the successful result. Check `supported` first if the result includes it. The [Relay guide](/BellsAndWhistles-Docs/relay-api/#results-and-observers) shows how to handle errors.
+
 | Setting | Units/default | Read / control | Persistence and authority |
 | --- | --- | --- | --- |
-| Gear volume per car | Gain 0–3 / 1 | `BWGeared.snapshot.localVolume` / `setLocalVolume` | Local settings file; never replicated. |
-| Geared profile and operating state | See tables below and the [operating values](/BellsAndWhistles-Docs/relay-api/#geared-operating-values) | `BWGeared.snapshot.config`, `.operating`, `.audioStatus`, `.inertSettings` | Pack definition; runtime profile switching is unsupported. |
+| Gear volume per car | 0–3, default 1 ([100% in Customize](/BellsAndWhistles-Docs/geared-steam/#change-the-gear-volume)) | `BWGeared.snapshot(car).value.localVolume` / `setLocalVolume` | Local settings file; never replicated. |
+| Geared profile and operating state | See tables below and the [operating values](/BellsAndWhistles-Docs/relay-api/#geared-operating-values) | `BWGeared.snapshot(car).value.config`, `operating`, `audioStatus` and `inertSettings` are also in `value` | Pack definition; runtime profile switching is unsupported. |
 | Alternative firing type, slots, fuel car, quantities, rates, diagnostic | Oil gallons, wood native units, water gallons; rates per simulated second | `BWFiring.snapshot` | Type fixed at load; native save quantities; host debits. |
-| Outlet enabled | Boolean / true | `BWFuelService.snapshot` / `setEnabled` | Native industry properties; host writes. |
-| Outlet requested car | Car identifier (ID) / empty (automatic nearest eligible target) | `snapshot` / `start`, `stop` | Native industry properties; host writes. |
+| Outlet enabled | Boolean / true | `BWFuelService.snapshot(outletId).value.enabled` / `setEnabled` | Native industry properties; host writes. |
+| Outlet requested car | Car identifier (ID) / empty (automatic nearest eligible target) | `snapshot(outletId).value.requestedCar` / `start`, `stop` | Native industry properties; host writes. |
 | Source stock | Native load units / existing inventory | `listStorages`, `getStorage` | Native industry storage; never initialized by B&W. |
 | Eligibility and service state | Named reasons/state | `eligibility`, `snapshot`, `list` | Read-only; host state replicated through industry properties. |
 | Connector presentation | Boolean / true | `BWConnectors.snapshot` / `setEnabled` | Native car property; permission-aware. |
@@ -86,7 +88,7 @@ Read these through `BWGeared.snapshot(car).value.config`. All are pack-owned and
 
 Accepted but inactive legacy tuning remains visible in `inertSettings`: all `adhesion` fields (`adhesionMultiplier` 1.15, `slipToleranceMultiplier` 1.2, `slipSeverityMultiplier` 0.85, `slipOnsetCurveExponent` 1.5, `stallResistance` 0.2); `mechanical.rollingResistanceFactor` 1 and `gradePerformanceBias` 0; `audio.exhaustIntensity` and `exhaustSharpness` 1. Native adhesion remains authoritative. These fields do not acquire new behavior through migration.
 
-Read the local geared settings through `snapshot.settings`. To change a startup setting, edit the settings file and reload. Relay can read these settings but cannot change them.
+Read the local geared settings through `BWGeared.snapshot(car).value.settings`. To change a startup setting, edit the settings file and reload. Relay can read these settings but cannot change them.
 
 | Default | Startup settings |
 | --- | --- |
@@ -101,14 +103,14 @@ Read the local geared settings through `snapshot.settings`. To change a startup 
 
 | Carrier | Settings, units and defaults | Query / authoring |
 | --- | --- | --- |
-| AlternativeFiring | `fuel` required (`wood` / `bunker-c`); `fuelCarDefinition` empty/unrestricted; `fuelPerCoalPound` 1.8 wood pounds or 0.043 oil gallons per coal-equivalent pound | `BWFiring.snapshot.config`; `BWAuthoring.firing`, or `component` for custom conversion |
-| FuelStorage | Namespaced `id`, `fuel`, `industry` required; `infinite` false. Oil/wood load identities are fixed. | `BWFuelService.getStorage`; `BWAuthoring.storage` |
-| FuelOutlet | `id`, `storage` required; `rate` 60 native units/second; `radius` 3 metres; `maxSpeedMph` 0.5; `position` [0,0,0] local metres; `enabled` and `requireOwned` true | `BWFuelService.snapshot.config`; `BWAuthoring.outlet` |
-| FlexibleConnector | Endpoints/rotations, preset, length, radius, slack, segments, sides, stiffness, damping, gravity, bend limit, solver iterations, color, material, curve and smoothing. Defaults depend on the chosen preset; see the connector guide's preset tables. | `BWConnectors.snapshot.config`; `BWAuthoring.connector` |
-| TenderBell | `routing` mirror; optional headlightDirection; `enabled` true | `BWBells.snapshot.config`; `BWAuthoring.bell` |
+| AlternativeFiring | `fuel` required (`wood` / `bunker-c`); `fuelCarDefinition` empty/unrestricted; `fuelPerCoalPound` 1.8 wood pounds or 0.043 oil gallons per coal-equivalent pound | `BWFiring.snapshot(car).value.config`; `BWAuthoring.firing`, or `component` for custom conversion |
+| FuelStorage | Namespaced `id`, `fuel`, `industry` required; `infinite` false. Oil/wood load identities are fixed. | `BWFuelService.getStorage(storageId).value`; `BWAuthoring.storage` |
+| FuelOutlet | `id`, `storage` required; `rate` 60 native units/second; `radius` 3 metres; `maxSpeedMph` 0.5; `position` [0,0,0] local metres; `enabled` and `requireOwned` true | `BWFuelService.snapshot(outletId).value.config`; `BWAuthoring.outlet` |
+| FlexibleConnector | Endpoints/rotations, preset, length, radius, slack, segments, sides, stiffness, damping, gravity, bend limit, solver iterations, color, material, curve and smoothing. Check [which values the preset supplies](/BellsAndWhistles-Docs/flexible-connectors/#leave-a-parameter-to-the-preset) and the [valid ranges](/BellsAndWhistles-Docs/flexible-connectors/#ranges). | `BWConnectors.snapshot(car).value.config`; `BWAuthoring.connector` |
+| TenderBell | `routing` mirror; optional headlightDirection; `enabled` true | `BWBells.snapshot(car).value.config`; `BWAuthoring.bell` |
 | AuxTender | `load` defaults to `rr/water`; enablement, threshold and rate are native car properties, not Script parameters. Existing optional marker discovery remains supported. | `BWAuxTender.snapshot`; `BWAuthoring.auxTender` |
 | DrivenAnimation | `animation.clipName` required; `mode` speed; `input` speed (mph); `source` self; `keyframes` empty; `extrapolate` and `mirrorNegative` false; `timeTolerance` 0.01 seconds. Time outputs are clip seconds; speed outputs are playback multipliers. | `BWAnimation.snapshot`; `BWAuthoring.drivenAnimation` |
-| HornSelector | `default` horn/whistle; omission uses engine type. Disabled carriers can still provide this default. | `BWHornWhistle.snapshot.config`; `BWAuthoring.hornSelector` |
+| HornSelector | `default` horn/whistle; omission uses engine type. Disabled carriers can still provide this default. | `BWHornWhistle.snapshot(car).value.config`; `BWAuthoring.hornSelector` |
 
 Author facility models, geometry, source industries and inventory separately. Coal towers do not supply alternative fuel. Shared storage is debited once, finite supply is the default, and incompatible nonempty saved loads are never relabeled.
 

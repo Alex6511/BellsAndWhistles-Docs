@@ -13,6 +13,12 @@ This page records what passed for **Bells and Whistles (B&W) 0.3.1** and what st
 
 Later game builds need a separate compatibility review. The maintainer confirmed earlier in-game tests for [0.3.0](/BellsAndWhistles-Docs/0.3.0/). The historical results below keep their original scope.
 
+| What you’re checking | Read |
+| --- | --- |
+| The build you can install | [Final 0.3.1 results](#final-031-artifact) |
+| A problem with an earlier build | [Fixes found during testing](#fixes-found-through-native-testing) |
+| What these results tell you about multiplayer | [Checks that remain open](#still-open) |
+
 ## Final 0.3.1 artifact
 
 The final dynamic-link library (DLL) passed **7,962 core tests, 556 geared tests and 13 executable integration checks**. The geared suite skipped 16 existing cases. Offline Unity adapters ran only on copies of the test assemblies. The production DLL stayed unchanged.

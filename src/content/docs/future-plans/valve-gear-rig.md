@@ -15,12 +15,15 @@ This optional exercise shows how one control, the **reverser**, can move a locom
 
 ## What you need
 
-- Your locomotive's Blender file, with the wheels already turning.
-- Each moving rod and lever as an object of its own: click one, and only that one lights up.
-- The practice model from the kit, `ValveGear-Rig-Practice.blend`. It is one side of a small locomotive whose valve gear is not rigged yet. Use it for parts 1 and 2.
-- For part 3, use `ValveGear-Rig-Practice-2.blend`. Its first rod and lever already move.
+Pick a starting file. Save a copy before you edit it.
 
-You add a few helpers: empties, bones, and constraints, which make one thing follow another. Your parts keep their names, their parents and their origins, so your model and its wheel animation still fit.
+| To practise | Open |
+| --- | --- |
+| The reverser, first rod and lever | `ValveGear-Rig-Practice.blend`. The wheels turn, but the outside gear still needs a rig. |
+| The two joints in Part 3 | `ValveGear-Rig-Practice-2.blend`. Its first rod and lever already move. |
+| The same steps on your own model | Your Blender file with turning wheels. Select each moving rod or lever in turn. Only the part you picked should light up. |
+
+An **empty** marks a point without adding a visible part. A **bone** controls how a part moves. A **constraint** tells one part how to follow another. These helpers let you keep your original names, parents, origins and wheel animation.
 
 The pictures show Blender 5.3.1.
 
@@ -28,9 +31,11 @@ The pictures show Blender 5.3.1.
 
 ### 1. Open a copy of your file
 
-Save a copy and work in it. Go to a frame where every pin sits in its hole, usually the first one, and stay there until step 19. Press **Numpad 3** to look from the right side, or **Ctrl+Numpad 3** for the left. No number pad? Use **View → Viewpoint**.
+1. Open your working copy. Go to a frame where every pin sits in its hole. This is usually the first frame.
+2. Keep the timeline on that frame until step 19.
+3. Press **Numpad 3** for the right side or **Ctrl+Numpad 3** for the left. Without a number pad, choose **View → Viewpoint**.
 
-**Does Numpad 3 show the wheels as circles?** Then your axles lie along X, as here. If not, they lie along Y: swap **Numpad 1** and **Numpad 3**, and read Y for every X.
+If the wheels look round in this view, your axles run along X as they do here. If they look round in **Numpad 1** instead, your axles run along Y. Swap **Numpad 1** and **Numpad 3** in the steps below and use Y where they say X.
 
 **Keep the mouse over the 3D view whenever you press a key.** Over the Outliner, **Tab** does nothing.
 

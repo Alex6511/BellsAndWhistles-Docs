@@ -13,7 +13,7 @@ B&W introduced both firing types in **0.3.0**.
 
 This page describes the 0.3.0 interface. Require `alex6511/bells-and-whistles >=0.3.0` and `rr/game >=0.6.2`. See [migration](/BellsAndWhistles-Docs/migration/) for existing provider dependencies and saved loads.
 
-Haul the fuel to a receiving facility and use its outlet to refill the locomotive. See [fuel supply and loader examples](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-unreleased-follow-up). The new interchange sellers appear alongside diesel suppliers in 0.3.1. The published 0.3.0 ZIP lacks those sellers.
+[Refill a locomotive or tender](/BellsAndWhistles-Docs/fuel-services/#refill-a-locomotive-or-tender) at an outlet that supplies the right fuel. If the outlet is empty, [deliver fuel to the receiving facility](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-031).
 
 **Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
 

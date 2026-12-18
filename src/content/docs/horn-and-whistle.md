@@ -10,6 +10,21 @@ Bells and Whistles (B&W) lets you choose which instrument the **Whistle/Horn** c
 | Using the control without B&W | The instrument that finished loading last |
 | Using the control with B&W | The instrument you selected |
 
+## What players get
+
+1. On a locomotive with both instruments, open **Customize**.
+2. Under **Horn and Whistle**, set **Whistle/Horn Plays** to **Horn** or **Whistle**.
+3. Use the **Whistle/Horn** control. Listen for the instrument you picked.
+
+- The Whistle/Horn key, the cab controls and anything else that sounds the horn play the instrument you picked. The other one stays silent.
+- At crossings, Auto Engineer shapes its signal for the instrument that plays, as the game does for an ordinary diesel or steam engine.
+- A steam locomotive starts on its whistle, and any other locomotive starts on its horn. The locomotive's pack can [choose another starting instrument](#choose-the-starting-instrument).
+- While the horn plays, the whistle's steam plume stays off.
+- If the instrument you picked is switched off, for example by a paint scheme, the other one plays. The section then says so.
+- The game's own **Whistle** and **Horn** sections still choose what each instrument sounds like.
+
+The choice is stored on the locomotive, so it's saved with your game. In multiplayer, it's shared with the other players. It uses the game's car-property system and its permissions.
+
 **For script authors**
 
 In Relay, Railroader’s scripting language, import `alex6511/BWHornWhistle`. The [inspector example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) shows the import and how to observe changes.
@@ -25,19 +40,6 @@ The game checks permissions for these writes. When you finish, dispose of each o
 Development builds after 0.3.1 store the saved instrument choice on the locomotive as `alex6511.bw.horn.selected`. B&W 0.3.0 and 0.3.1 use `alex6511.horn.selected`. On load, if the old key holds a choice, the host copies it to the new key, replacing any choice there, then clears the old key. Multiplayer clients receive the migrated choice from the host.
 
 If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from the locomotive's default instrument. If you then select an instrument and save in 0.3.1, that choice carries over on your next update.
-
-## What players get
-
-On a locomotive with both instruments, the **Customize** window gets a **Horn and Whistle** section. Its **Whistle/Horn Plays** setting is either **Whistle** or **Horn**.
-
-- The Whistle/Horn key, the cab controls and anything else that sounds the horn play the instrument you picked. The other one stays silent.
-- At crossings, Auto Engineer shapes its signal for the instrument that plays, as the game does for an ordinary diesel or steam engine.
-- A steam locomotive starts on its whistle, and any other locomotive starts on its horn. The locomotive's pack can [choose another starting instrument](#choose-the-starting-instrument).
-- While the horn plays, the whistle's steam plume stays off.
-- If the instrument you picked is switched off, for example by a paint scheme, the other one plays. The section then says so.
-- The game's own **Whistle** and **Horn** sections still choose what each instrument sounds like.
-
-The choice is stored on the locomotive, so it's saved with your game. In multiplayer, it's shared with the other players. It uses the game's car-property system and its permissions.
 
 ## Give a locomotive both instruments
 

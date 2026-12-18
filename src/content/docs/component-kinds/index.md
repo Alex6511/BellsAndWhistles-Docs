@@ -23,12 +23,21 @@ A plain `Script` component can do everything a custom kind can do. Choose a cust
 
 ## Set up a pack
 
-This page's example is a complete pack. It adds a **Car Greeting** component that writes a message to the log when a car loads. Its files match the steps below:
+The example registers **Car Greeting** so it appears in the editor. It doesn’t supply a car. Use an existing car in a pack you can edit.
 
 1. [Info.json](/BellsAndWhistles-Docs/component-kinds/example/Info.json)
 2. [ComponentKinds.json](/BellsAndWhistles-Docs/component-kinds/example/ComponentKinds.json)
 3. <a href="/BellsAndWhistles-Docs/component-kinds/example/Scripts/CarGreeting.rl" download="CarGreeting.rl">Scripts/CarGreeting.rl</a> (download)
 4. [car-greeting-component.json](/BellsAndWhistles-Docs/component-kinds/example/car-greeting-component.json)
+
+### Try the example on one car
+
+1. Create `car-greeting` in the [game’s Mods folder](/BellsAndWhistles-Docs/installing/#install-the-mod). Put the example’s `Info.json` and `ComponentKinds.json` in `car-greeting`. Put `CarGreeting.rl` in its `Scripts` folder.
+2. Enable B&W and the example pack. In your own car pack, require both B&W and `example/car-greeting`.
+3. Add the `greeting` entry from `car-greeting-component.json` to the car’s `definition.components` in `Definitions.json`. Keep the car’s other components. The snippet is one entry, not a complete car.
+4. Reload the pack and load the car in the game. After 2.5 seconds of game time, look in **Log** for two lines that start with `Good morning from` and name the car.
+
+The next sections show how to make your own component kind.
 
 ### 1. Set up Info.json
 
@@ -164,12 +173,13 @@ The kind can be used in any pack, not only in the one that declares it. A pack t
 
 Bells and Whistles reads `ComponentKinds.json` from every enabled pack each time the game loads the mod set. Mistakes appear in the game's **Log** window under the declaring pack. A kind with a mistake is not registered. If any of your cars use that kind, your `Definitions.json` then fails to load as well, so fix the first message first.
 
-A kind is refused when:
+If the kind is missing from **Add Component**, check for these errors.
 
-- its name doesn't start with the pack's domain, or the rest of the name isn't a capital letter followed by letters and digits;
-- the game, Bells and Whistles or another pack already uses the name, even with different capital letters;
-- `script`, `appliesTo` or a setting is missing or malformed, or a `default` doesn't match its `type`;
-- two settings share a name.
+- The name must start with the pack’s domain and a dot. Start the next part with a capital letter. Use only letters and digits after that.
+- Check for a duplicate name in the game, B&W or another pack. Changing only the case won’t make it unique.
+- Supply a valid `script`. Check each setting and make sure its `default` matches its `type`.
+- If you include `appliesTo`, use a valid target. If you leave it out, the editor offers the kind on cars.
+- Give each setting a unique name.
 
 You get a warning, but the kind still works, when:
 

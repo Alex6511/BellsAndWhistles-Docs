@@ -12,14 +12,22 @@ Build the guides and examples from the public [BellsAndWhistles-Docs repository]
 
 ## Preview and edit
 
-Install Node 24, then run:
+Open the public documentation repository in a terminal. Use Node.js 24. Run the first command to install the project’s dependencies and the second to start the local site.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local address printed by Astro. Edit Markdown or MDX in `src/content/docs/`; navigation is in `config/sidebar.mjs`. Downloadable examples live in `public/`.
+Open the address Astro prints in the terminal.
+
+| To change | Edit |
+| --- | --- |
+| Page text | The Markdown or MDX file in `src/content/docs/` |
+| Navigation | `config/sidebar.mjs` |
+| Downloads and images | Files in `public/` |
+
+Check the page in the browser. Follow the instructions from the first step and open each file a reader needs.
 
 Use Starlight callouts and components. Local site links include the `/BellsAndWhistles-Docs/` base path. Preserve public web addresses (URLs) when reorganizing content.
 
