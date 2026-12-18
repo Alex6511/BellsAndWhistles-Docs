@@ -10,7 +10,7 @@ Use these Bells and Whistles (B&W) templates to add components or scripts to a p
 | Add wood firing with Relay, Railroader’s scripting language | [Data script](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Data.rl.example#L1-L5) |
 | Inspect a car in a running game | [Inspector script](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) |
 
-These examples follow 0.3.0. For that release, use the frozen guide. To make playable equipment or scenery, supply your own models, physical locomotive data, load targets, industries and audio.
+The downloadable pack requires **B&W 0.3.1 or later**. If you use 0.3.0, open its frozen guide in the version menu. The templates need your own models, locomotive data, load targets, industries and audio.
 
 **Download the files**
 

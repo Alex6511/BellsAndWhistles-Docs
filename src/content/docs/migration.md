@@ -7,10 +7,21 @@ Use this guide to update a Railroader pack to **Bells and Whistles (B&W) 0.3.1**
 | Starting point | What to check first |
 | --- | --- |
 | B&W 0.3.0 | [Update the package](#updating-native-030-packs) and keep the settings. |
-| Standalone Geared Steam or firing mod | [Replace the old dependency](#geared-steam-and-firing-providers) before enabling the combined mod. |
-| A save with fuel or water on board | [Check the load identifiers, units and slots](#preserve-loads-and-preferences). |
+| Standalone Geared Steam or firing mod | [Back up your save and check your packs](#before-you-change-mods) before enabling B&W. |
+| A save with fuel or water on board | [Keep the original save and compare loads on a copy](#before-you-change-mods). |
 
-Use the frozen guide for a specific release.
+Use the [version menu](/BellsAndWhistles-Docs/versions/) to find the guide for your installed release.
+
+## Before you change mods
+
+1. Back up the save, your current mods and your `ModSettings` folder.
+2. Check the requirements of every pack you use. If a pack still requires a standalone mod, get an updated pack from its author before removing that mod.
+3. Once all affected packs support B&W, disable the standalone mods they replace. [Install B&W](/BellsAndWhistles-Docs/installing/#install-the-mod).
+4. Open a copy of your save. Compare the fuel type, fuel quantity and water level with the original.
+
+If a load is missing or the fuel has changed, keep the original save. Ask the pack author how to migrate it. Changing the name of a coal load won’t convert it to oil or wood.
+
+The rest of this page explains what pack authors need to check.
 
 ## Updating native 0.3.0 packs
 

@@ -93,11 +93,15 @@ For an [articulated locomotive](/BellsAndWhistles-Docs/future-plans/valve-gear/#
 
 ## You used an earlier kit
 
-Keep your takes and profiles. Back them up before replacing anything.
+Back up your pack and takes. Saved profiles are in the Unity project under `ProjectSettings/BellsAndWhistles/ValveGear/`, outside your pack. Keep a copy of that folder too.
 
-1. Replace the Unity companion with the copy in this kit.
-2. Remove the old `bells-and-whistles` and `bw-valve-gear-practice` folders from the game’s `Mods` folder before installing the new copies.
-3. Open your pack, [check the clips in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin), apply the setup and rebuild for Railroader 0.6.3.
+If you also use the steam plant, [check what resets in older preview saves](/BellsAndWhistles-Docs/future-plans/simpling-operation/#upgrading-a-steam-plant-save) before opening one.
+
+1. If you use Valve Gear Takes, [update the Blender add-on](#install-valve-gear-takes) from this kit.
+2. [Replace the Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#open-valve-gear-in-unity) and keep your existing profiles.
+3. Replace the old `bells-and-whistles` folder in the game’s `Mods` folder. If you installed the optional practice pack, replace `bw-valve-gear-practice` too. Keep one copy of each.
+4. Open your pack and [check the clips in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin).
+5. Apply the setup and rebuild for Railroader 0.6.3.
 
 <span id="part-2-set-up-the-valve-gear-in-unity"></span>
 <span id="11-install-the-companion"></span>

@@ -174,7 +174,7 @@ Imagine filming the same side of the engine three times. Leave the wheels at the
 
 If you only have the original imported wheel clip in Unity, go back to the source rig. A clip with the gear fixed in one position does not show what your linkage does at the other two settings. You can reuse three finished clips from a sister locomotive if they line up on its model through a whole turn.
 
-**Players use one pack.** A player with compatible B&W can see the variable gear. A player without it should see the same locomotive with its ordinary wheel and rod animation. The companion is an authoring tool. Players should never need it.
+**What players need.** Players use the locomotive pack and a compatible B&W runtime for variable valve gear. They don’t need the Unity companion. Only a pack set to **Also loads without Bells and Whistles** can fall back to its ordinary wheel and rod animation when B&W is missing.
 
 <a id="what-the-three-cycles-mean"></a>
 
@@ -235,7 +235,7 @@ Start with the part that drives the link on your locomotive. For example, a rod 
 3. **Record the visible motion.** Export the wheels, rod and lever together at full reverse, neutral and full forward. Use the same wheel angle on the first frame of every take. Include any moving parent that carries a child mesh. Blender's export records constrained parts where their constraints put them.
 4. **Check the exported clips.** Play each take on the intended model. Pause at the same crank angle and compare the lever position. Try a second angle, then watch both rod ends for a whole revolution. Check that they stay on their pins, including where the loop restarts.
 
-B&W blends the poses in those takes. The control names, parenting and constraints you use in Blender can differ from the A-19 example below. Keep your ordinary wheel clip so players can still see the original motion with B&W disabled.
+B&W blends the poses in those takes. The control names, parenting and constraints you use in Blender can differ from the A-19 example below. Keep your ordinary wheel clip. If your pack can load without B&W, players who disable B&W will see this clip.
 
 For a second locomotive variant, select its own definition and model in the companion. Reuse clips only after checking all three on that variant. A shared clip name can still point to parts with different pivots or proportions.
 
@@ -517,7 +517,7 @@ The tool reads `low_pressure` from the locomotive definition. See [Railroader’
 
 **Try this in preview.** Select both sections. Set the rear speed to 0 revolutions per minute (RPM) and the front speed to 12 RPM. Press **Play** and watch the rear crank pins while the front wheels and rods turn. Swap the speeds, then try two different speeds together. With both speeds at zero, move the reverser. The gear on each section should change setting while its wheels stay parked. Keep the wheel quartering in the original wheel animation. Railroader supplies the section’s phase offset.
 
-With B&W unavailable the rear should play `Back-Drivers` and the front should play `Front-Drivers`. With B&W available, a bad clip assignment on one section should fall back on that section; the correctly configured section should keep working.
+If your pack can load without B&W, disable B&W and check both sections. The rear should play `Back-Drivers` and the front should play `Front-Drivers`. With B&W enabled, a bad clip assignment should affect only that section. It should play its ordinary clip while the other section keeps working.
 
 ## 3. Configure the ADK companion
 
@@ -816,7 +816,7 @@ A take may only key the position, rotation and scale of parts that the model has
 
 The companion stores each take in the model's AnimationMap under a name. The three names must differ. None may be the name of the ordinary driver clip or a name that another clip already uses.
 
-Fix: Open **AnimationMap names (optional)** in the window and give each take its own name. Leave the ordinary driver entry as it is, so the locomotive still animates without B&W.
+Open **AnimationMap names (optional)** and give each take its own name. Keep the ordinary driver entry. Packs that can load without B&W use this clip when B&W is missing.
 
 ### The model or section setup
 
@@ -1080,7 +1080,12 @@ Build the pack again in **Railroader → Asset Packs**.
 
 ### If the locomotive stays on ordinary gear
 
-The preview in the companion window shows your takes. It does not show that the game will play them. The built pack keeps its valve gear component switched off. Its startup script switches the component on only when the game has a Bells and Whistles runtime that provides valve gear. Without that provider, the pack keeps its ordinary driver animation and writes **no valve gear diagnostic**. Other pack or runtime errors may still be logged.
+The Unity preview shows the clips you assigned. To check what the game can play, start with the [dependency setting](#bw-parts-in-this-pack) you chose.
+
+| Pack setting | What happens when B&W is missing |
+| --- | --- |
+| **Also loads without Bells and Whistles** | The startup script leaves valve gear off. You see the ordinary wheel animation. There may be no valve gear message in the log. |
+| **Requires Bells and Whistles** | The pack needs B&W to load. Install the matching runtime before testing the gear. |
 
 After **Apply**, check these five things before you try your loco.
 
@@ -1137,6 +1142,10 @@ Keep unconditional B&W imports out of the startup script. If you set `"enabled":
 
 **Unreleased.** The companion updates only the entries it writes in `Definitions.json` and `Info.json`. It leaves the rest of each file alone, including the layout, comments and line endings. If you apply the same assignments again, it leaves both files alone.
 
+### Check which animation is running
+
+If you need to confirm that B&W is driving the rods, use the runtime check below. With the locomotive stopped, look for `active`, a steady wheel phase and changing weights as you move the reverser.
+
 For a closer look, use a **separate runtime script that requires the preview provider**. Import `alex6511/BWAnimation` as `animation`. With a loaded car object, read:
 
 ```text
@@ -1165,7 +1174,7 @@ Use `animation.observeValveGear(car, callback)` to follow changes as the model l
 2. Select your pack and click **Build**. If Unity warns that you would overwrite newer work from the game, cancel. Use **Pull**, refresh the pack and check your assignments before applying again.
 3. Test the built pack in Railroader as well as in the preview. Use the checks below.
 4. Zip **only the built folder for your pack** from `ModDev`. Keep its contents together. Keep the editable source, companion, authoring profile and Blender project in your own project.
-5. Players extract that folder into `Documents/Railroader/Mods`. They can install a compatible B&W build separately for variable valve gear.
+5. Tell players to extract that folder into `Documents/Railroader/Mods`. If your pack requires B&W, include the matching runtime in your list of requirements. For an optional pack, explain that players need B&W to see variable valve gear.
 
 See [Railroader’s build and distribution instructions](https://docs.railroadergame.com/modding/adk/).
 
@@ -1173,7 +1182,7 @@ See [Railroader’s build and distribution instructions](https://docs.railroader
 - Both endpoint and intermediate reverser settings.
 - Independent articulated engine movement.
 - Model reloads and returning to a previously unseen locomotive.
-- Ordinary animation with B&W missing or disabled.
+- An optional pack still loads and plays the ordinary wheel animation when B&W is missing. A required pack should report the missing dependency.
 - Cab controls, brakes, other animations, and multiplayer client appearance.
 
 A successful ADK build alone would not complete those checks.

@@ -10,7 +10,9 @@ Tender Bells lets the locomotive’s bell control ring the tender’s `Bell` com
 | Headlight selection | Only the rear headlight is on | Tender bell only |
 | Headlight selection | Any other headlight setting | Locomotive bell only |
 
-Railroader can put a `Bell` on any car. Bells and Whistles (B&W) connects the tender’s bell to the locomotive’s control.
+The headlights select a bell only if the pack author turned on headlight routing. If both bells ring with only the rear light on, the pack may be using the default.
+
+Railroader lets authors put a `Bell` on any car. Bells and Whistles (B&W) connects the tender’s bell to the locomotive’s control.
 
 ## How Tender Bells works
 
@@ -56,7 +58,7 @@ Check two things:
 
 List `alex6511/bells-and-whistles` under `dependencies.optional` in your pack's `Info.json`. [Set up your pack's `Info.json`](/BellsAndWhistles-Docs/authors/#set-up-your-packs-infojson) shows the entry.
 
-Without the mod, your cars still load, but each car with a [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is) logs a script-resolution error.
+Without the mod, your cars still load, but each car with an **enabled** [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is) logs a script-resolution error.
 
 **Unreleased.** To ship a TenderBell carrier that logs nothing without Bells and Whistles, ship it with `"enabled": false` on the Script component, and switch it on in `Data.rl` when `alex6511/tender-bell-api-v1` exists. Development builds after 0.3.1 have that marker.
 

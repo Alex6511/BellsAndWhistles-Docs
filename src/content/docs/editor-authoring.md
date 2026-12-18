@@ -11,11 +11,11 @@ Use Railroader’s car editor to add these Bells and Whistles (B&W) features wit
 | Horn selector (which instrument a locomotive with a horn and a whistle starts on) | The locomotive | `alex6511/HornSelector` |
 | Aux tender (water car that keeps the tender topped up) | The aux car | `alex6511/AuxTender` |
 
-Driven Animation plays an animation clip driven by a car's speed or a locomotive's throttle, reverser, fuel use or water use. It has both an editor component kind and a standard Script carrier (`alex6511/DrivenAnimation`).
+Driven Animation can play a clip as speed, throttle, reverser position, fuel use or water use changes. Choose the form that matches your pack.
 
 For a pack that requires B&W, use **Add Component → Driven Animation**. Development builds after 0.3.1 label it **Driven Animation (pack needs B&W)**. See [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) for the settings.
 
-If your pack needs to load without B&W, use a **Script** component with Script Asset `alex6511/DrivenAnimation` and follow [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+If your pack needs to load without B&W, use a **Script** component with Script Asset `alex6511/DrivenAnimation` and follow [Keep the animation optional](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional).
 
 The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) on locomotives, and [FuelStorage/FuelOutlet](/BellsAndWhistles-Docs/fuel-services/) on props. Their guides give the nested parameters and prerequisites. [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) can construct these declarations in Data.rl.
 
@@ -32,7 +32,7 @@ The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam]
 3. Give it a clear **Name**. Renaming preserves the component’s identifier (ID). The editor set the ID from the default name when you added the component, so it starts as `script` (or `script-2`, …). If something refers to the component by ID, as the aux tender's `Data.rl` does, set the ID yourself in the component's ID field.
 4. In **Script Asset**, type the asset from the table above exactly as shown. It is case-sensitive and needs the `alex6511/` part.
 5. Under **Parameters**, add an entry for each setting you want, set its key, and choose its type (text, whole number, decimal, true/false, list or group). Leave out any setting where the default suits you.
-6. Leave **Enabled** ticked, except for the horn selector and the aux tender (see below).
+6. Leave **Enabled** checked for a script that should run immediately. Clear it for a disabled horn selector, an optional auxiliary tender or any script that `Data.rl` will turn on after a marker check.
 7. Save.
 
 ### Fields for the B&W Script Assets
@@ -165,10 +165,11 @@ Do all three steps. They also keep the car loading cleanly for players without B
 
     ```text title="Scripts/Data.rl"
     func modifyDefinitions(definitions) {
-        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
-        definitions.merge("your-domain/your-aux-car", {
-            "definition": { "components": { "aux-tender": { "enabled": true } } }
-        })
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+            definitions.merge("your-domain/your-aux-car", {
+                "definition": { "components": { "aux-tender": { "enabled": true } } }
+            })
+        }
     }
     ```
 

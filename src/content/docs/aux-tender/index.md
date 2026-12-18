@@ -11,21 +11,14 @@ An auxiliary tender is a water car that can refill the locomotive’s tender whi
 
 As the car author, use `alex6511/AuxTender` to enable the transfer. B&W supplies this script in Relay, the language Railroader uses for `.rl` files.
 
-## Unreleased changes
-
-With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car identifier (ID) to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
-
-Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies are an error: Bells and Whistles logs a warning once per definition in the mod's log naming the duplicate components, `BWAuxTender.snapshot` fails with `unavailable` and the duplicate-declaration message, controls stay hidden, and the pump does not run.
-
-After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
-
-Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`). In older builds these keys began with `alex6511.aux.`. On load, the host copies each stored old value to its new key, replacing any value there, then clears the old key. Multiplayer clients receive the migrated values from the host.
-
-If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from defaults. The settings you then change and save in 0.3.1 carry over on your next update.
-
 ## What players see
 
-With Bells and Whistles installed, the aux car's **Customize** panel gains an **Auxiliary Tender** section:
+1. Fill the auxiliary car at a water column. Couple it behind the locomotive’s tender.
+2. Open **Customize** on the auxiliary car and find **Auxiliary Tender**.
+3. Turn on **Feed Tender**. Check **Status** to see whether water is moving.
+4. To start before the water level drops below the usual threshold, click **Top Off Tender Now**.
+
+In B&W 0.3.0 and 0.3.1, a separate tender can refill from empty. A tank locomotive with a completely empty water slot needs some water first. [See the limits](#limitations).
 
 | Control | Default | What it does |
 | --- | --- | --- |
@@ -60,6 +53,18 @@ The tint fades toward the normal brake colour as its brakes apply. Derailed and 
 - Aux cars pass water forward toward the locomotive, never back. The current search checks at most eight cars toward the engine.
 - Transfer continues while the train is out of view.
 - In multiplayer, only the host moves water.
+
+## Unreleased changes
+
+With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car identifier (ID) to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
+
+Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies are an error: Bells and Whistles logs a warning once per definition in the mod's log naming the duplicate components, `BWAuxTender.snapshot` fails with `unavailable` and the duplicate-declaration message, controls stay hidden, and the pump does not run.
+
+After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
+
+Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`). In older builds these keys began with `alex6511.aux.`. On load, the host copies each stored old value to its new key, replacing any value there, then clears the old key. Multiplayer clients receive the migrated values from the host.
+
+If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from defaults. The settings you then change and save in 0.3.1 carry over on your next update.
 
 ## Opt a car in
 
@@ -136,26 +141,17 @@ If your pack has no `Scripts/Data.rl`, add this file:
 
 ```text title="Scripts/Data.rl"
 func modifyDefinitions(definitions) {
-    if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
-    definitions.merge("your-domain/your-aux-car", {
-        "definition": { "components": { "aux-tender": { "enabled": true } } }
-    })
+    if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+        definitions.merge("your-domain/your-aux-car", {
+            "definition": { "components": { "aux-tender": { "enabled": true } } }
+        })
+    }
 }
 ```
 
-If your pack already has `Scripts/Data.rl`, don't put the `if` line at the top of its `modifyDefinitions`. For players without Bells and Whistles, its `return` skips everything after it in that function. You won't notice this while you test with Bells and Whistles installed.
+If `modifyDefinitions` already exists, copy just the `if` block into it. Keep unrelated changes outside that block so they run even when B&W is missing.
 
-Instead, wrap the aux tender merge calls in this block inside your existing `modifyDefinitions`:
-
-```
-if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
-    definitions.merge("your-domain/your-aux-car", {
-        "definition": { "components": { "aux-tender": { "enabled": true } } }
-    })
-}
-```
-
-Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `definitions.merge` call for each aux car or livery in your pack. If you use the block, put every call inside it.
+Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `definitions.merge` call for each aux car or livery in your pack. Keep those calls inside the block.
 
 Use `alex6511/aux-tender-api-v1` to check whether the transfer script is available. Only B&W defines this marker. It’s an empty texture that never appears in the game menus. A missing marker returns no result and creates no log entry.
 

@@ -29,9 +29,10 @@ If an older `.tgz` package comes back, remove it in **Package Manager** too.
 ## Pick your loco and clips
 
 1. Choose your **Pack** and **Locomotive**. Check that **Model prefab** shows the right model. If the pack is missing, click **Refresh packs**.
-2. Keep the original wheel clip in **Ordinary driver**. The A-19 uses `Drivers`. If you see **not in the AnimationMap**, [check the prefab’s driver entry](/BellsAndWhistles-Docs/future-plans/valve-gear/#the-model-or-section-setup).
-3. Find your engine section. Check the three suggested clips, then click **Use these 3 takes** to fill the empty slots.
-4. Check every slot, including any that were already filled. Match **Reverse**, **Neutral** and **Forward** to the clip with the same name. If several clips match, drag the right one from the Project window into the slot.
+2. Keep the original wheel clip in **Ordinary driver**. The A-19 uses `Drivers`. The **AnimationMap** is the model’s list of named clips. If you see **not in the AnimationMap**, [check the prefab’s driver entry](/BellsAndWhistles-Docs/future-plans/valve-gear/#the-model-or-section-setup).
+3. If you see **Configure** beside an engine section, check it for each section you want to set up.
+4. Check the three suggested clips for that section. Click **Use these 3 takes** to fill its empty slots.
+5. Match **Reverse**, **Neutral** and **Forward** to their clips. Check any slots that were already filled. If several clips match, drag the right one from the Project window into the slot.
 
 [![The A-19 keeps Drivers for wheel timing. The three slots below it take the three new clips.](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)](/BellsAndWhistles-Docs/valve-gear/a19/pick.webp)
 
@@ -149,7 +150,7 @@ On the A-19, the valve stem moves **75 mm** over a full wheel turn in reverse or
 <summary>Turn on B&W and your pack in Railroader 0.6.3</summary>
 
 1. Unzip the kit’s `BellsAndWhistles-0.4.1-preview.4.zip` into `Documents/Railroader/Mods`. Keep one `bells-and-whistles` folder there. Leave your own build in `ModDev`.
-2. B&W uses a DLL to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**.
+2. B&W uses a dynamic-link library (DLL) to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**.
 3. Choose **Allow** and restart Railroader.
 4. Open **Mods**. Enable **Bells and Whistles** and your locomotive pack. The A-19 also needs LLW Volume 2. Click **Apply**.
 
@@ -166,6 +167,8 @@ From this side, the upper pin moves to the right. The lower pin stays still.
 [![In reverse the upper pin sits left of the lower pin. In forward it sits almost directly above it.](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)](/BellsAndWhistles-Docs/valve-gear/a19/game-poses.webp)
 
 **Ease ahead.** Follow the crankpin for one full turn. The rods should stay on their pins.
+
+If you need to tell which animation is running, [check the wheel angle and the blend in the game](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-which-animation-is-running).
 
 <details>
 <summary>Watch No. 22 roll in Railroader</summary>

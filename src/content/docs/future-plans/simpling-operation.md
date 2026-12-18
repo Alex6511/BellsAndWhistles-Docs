@@ -12,7 +12,7 @@ Use the simpling valve to help start a heavy compound locomotive, then return to
 
 ## Trying the development build
 
-Choose a locomotive whose pack enables the steam plant. The Virginian Class AE example uses a separate definition patch. Other locomotives keep their existing setup unless their packs opt in.
+To try this on the Virginian Class AE, you need the locomotive pack, the separate AE integration that adds the steam plant and **one** compatible B&W runtime. Other locomotives keep their usual physics unless their packs include a plant.
 
 For the AE you need the Virginian AE pack and a development build of Bells and Whistles (B&W) 0.4.1. Starting with `0.4.1-preview.3`, the pack identifier must be `eilelwen/vgn-ae-210102`. The older spelling `eilelwen/vng-ae-210102` won’t work.
 
@@ -76,7 +76,7 @@ Warm-up time depends on the boiler, firing level, cab valves and steam demand. F
 
 ## Author bindings
 
-Supply the plant profile when the integration pack loads its data.
+The integration pack supplies the locomotive’s full steam plant profile when the game loads its data. Use the units below. The [authoring proposal](/BellsAndWhistles-Docs/future-plans/steam-plants/) shows the layout of a circuit. Its incomplete sketches use different units.
 
 1. Bind each cylinder bank to a driven group. Map that group to the main engine set or the exact identifier of an additional engine set.
 2. Give each receiver and steam chest its own volume identifier. Connect the volumes using those identifiers and the boundary names `boiler` and `stack`.
@@ -95,18 +95,19 @@ If steam flows directly from boiler to cylinder without a chest, admission press
 
 The `simpling` object binds a Boolean car property. For example, `propertyKey` can be `SimplingValve` with `simpleWhen` set to `true`. An author can reverse the polarity for a cab with the opposite convention. `BWSteamPlant.snapshot(car)` reports the manual request, valve travel from 0 to 1, automatic starting state, pressures, and each engine set's rim force in pounds-force. The native property write carries the player's request to the host. [Script and property names](#script-and-property-names) lists the exact names.
 
-A data-only integration can keep its locomotive loadable with ordinary physics when the provider is absent. In `Scripts/Data.rl`, test the capability before applying the declaration. When `profile` contains your complete parameter set, the activation takes this form.
+To let a locomotive run with ordinary physics when B&W is missing, enable the plant only when the game finds the steam plant marker. In `Scripts/Data.rl`, test the capability before applying the declaration. For the AE, use the complete profile from its integration pack. For your own locomotive, supply the profile in `myLocomotiveProfile()`. If you already have a `modifyDefinitions` function, add only the `if` block to it. Other changes in the function will still run when the marker is missing.
 
 ```relay
 func modifyDefinitions(definitions) {
-    if definitions._getDefinition("alex6511/steam-plant-api-v1") == null { return }
-    let profile = myLocomotiveProfile()
-    definitions.merge("example/compound", {
-        "definition": {"components": {"steam-plant": {
-            "kind": "Script", "scriptAsset": "alex6511/SteamPlant",
-            "enabled": true, "parameters": {"profile": profile}
-        }}}
-    })
+    if definitions._getDefinition("alex6511/steam-plant-api-v1") != null {
+        let profile = myLocomotiveProfile()
+        definitions.merge("example/compound", {
+            "definition": {"components": {"steam-plant": {
+                "kind": "Script", "scriptAsset": "alex6511/SteamPlant",
+                "enabled": true, "parameters": {"profile": profile}
+            }}}
+        })
+    }
 }
 ```
 
@@ -135,7 +136,11 @@ Every steam plant key starts with `alex6511.bw.steam.`. The preview.1 and previe
 
 Your own keys, such as the simpling `propertyKey` and the cab switch keys in a profile, must not start with `alex6511.bw.steam.`. A profile that uses one is refused.
 
-**Development save reset — preview.1 and preview.2:**
+<span id="upgrading-a-steam-plant-save"></span>
+
+**Opening a save from 0.4.1-preview.1 or 0.4.1-preview.2**
+
+Back up the original save before you open it with the newer runtime.
 
 - A save made with **0.4.1-preview.1 or 0.4.1-preview.2 starts the steam plant fresh once**: the boiler, fire, steam inventories, valves and pending tender debits start from the profile's defaults. Old keys are ignored, left untouched and not migrated.
 - **Firing**, **Feedwater**, **Cylinder cocks** and **Auxiliaries** return to their defaults. The simpling handle keeps its position, because it uses the pack's own property. After you save with this development build, the new steam state key is used on subsequent loads, so normal persistence resumes.

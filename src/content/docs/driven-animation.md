@@ -11,11 +11,11 @@ Driven Animation plays a clip as a car’s speed or a locomotive’s throttle, r
 
 Without B&W the game cannot read the custom kind in `Definitions.json`. Even a disabled component of that kind prevents all definitions in the pack from loading.
 
-**Unreleased change after 0.3.1.** The marker `alex6511/driven-animation-api-v1` exists only when driven animation has loaded. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+[Keep the animation optional](#keep-the-animation-optional) shows the 0.3.1 setup. **Unreleased change after 0.3.1.** The marker `alex6511/driven-animation-api-v1` exists only when driven animation has loaded. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 ## What the model needs
 
-For the native form, set `"kind": "Script"` and `"scriptAsset": "alex6511/DrivenAnimation"`. Put the settings in `parameters`. In `Data.rl`, `BWAuthoring.drivenAnimation(parameters)` builds the same declaration. Both forms use the same model builder.
+The built-in **Script** form stores its settings under `parameters`. The custom kind stores the same settings directly on the component. Both use the same clip on your model.
 
 The [0.3.1 fix](/BellsAndWhistles-Docs/runtime-validation/) creates the script component when the model’s animation map exists and recreates it when the model reloads. The published 0.3.0 build lacks this fix.
 
@@ -28,9 +28,41 @@ Call `BWAnimation.snapshot(car)` to read the active settings and loaded instance
 
 The **Animation** field lists the clips of the model. If the clip named in `Definitions.json` isn't one of them, the field shows `<None>`, or `Loading...` until the model's clips are loaded, but the file keeps the name you wrote until you choose an entry. Check that the name matches a clip in the model's AnimationMap.
 
-A driven animation that is off in `Definitions.json` is built in the editor's preview when your pack has a `Data.rl`, and it follows its input there. A line above its **Enabled** box says so, and saving keeps it off.
+**Unreleased editor preview.** A driven animation that is off in `Definitions.json` is built in the editor's preview when your pack has a `Data.rl`, and it follows its input there. A line above its **Enabled** box says so, and saving keeps it off.
+
+## Keep the animation optional
+
+Use this setup for a pack that should still load without B&W. A **marker** is a definition that tells your pack a feature is available.
+
+1. Add this entry inside `definition.components` in `Definitions.json`. Replace `Lubricator` with your clip name.
+
+```json
+"lubricator": {
+  "kind": "Script",
+  "scriptAsset": "alex6511/DrivenAnimation",
+  "enabled": false,
+  "parameters": {
+    "animation": { "clipName": "Lubricator" },
+    "mode": "speed",
+    "input": "speed",
+    "keyframes": [
+      { "input": 0, "output": 0 },
+      { "input": 60, "output": 2 }
+    ]
+  }
+}
+```
+
+2. Add the [load-order hint](/BellsAndWhistles-Docs/authors/#set-up-your-packs-infojson) to `Info.json` so B&W loads first when installed.
+3. In `Scripts/Data.rl`, follow the [marker check example](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional). Replace `oil-line-front` with `lubricator` and use your locomotive’s identifier.
+4. On **0.3.1**, use `alex6511/aux-tender-api-v1` as shown. That version loads B&W features together. In **development builds with separate feature markers**, check `alex6511/driven-animation-api-v1` instead.
+5. Try the car in a running game. With B&W, this clip plays at normal speed at 30 mph. Without B&W, the car should load with the animation off.
+
+Keep the script disabled in `Definitions.json`. The game’s editor skips `Data.rl`. Importing `BWAuthoring` would make B&W a required dependency.
 
 ## Add a Driven Animation component
+
+For a pack that requires B&W, you can also call `BWAuthoring.drivenAnimation(parameters)` in `Data.rl` to build a Script component.
 
 In the editor, choose **Add Component → Driven Animation**. In development builds after 0.3.1, the entry is called **Driven Animation (pack needs B&W)**. In `Definitions.json`, add a component with `"kind": "alex6511.DrivenAnimation"`. A pack that uses this kind does not load without Bells and Whistles, even when the component is switched off. For a pack that must also load without it, use the Script form above, and see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 

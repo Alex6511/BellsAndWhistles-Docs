@@ -8,9 +8,19 @@ Geared Steam lets authors set how a steam locomotive pulls, responds to the cont
 | --- | --- |
 | Pulling force, response or top speed | [Configure the locomotive profile](#profile-settings) |
 | Chuff timing or gear sound | [Compare the coal example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L4-L33) with the [custom audio example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L248-L280) |
-| How loud the gears sound for you | [Adjust the local volume](#supply-mechanical-audio) |
+| How loud the gears sound for you | [Change the gear volume](#change-the-gear-volume) |
 
 This changes locomotive behavior. Require `alex6511/bells-and-whistles >=0.3.0` and `rr/game >=0.6.2` in your pack. See [migration](/BellsAndWhistles-Docs/migration/) before replacing a standalone Geared Steam provider.
+
+## Change the gear volume
+
+1. Open **Customize** on a locomotive that uses Geared Steam.
+2. Under **Geared Steam**, move **Gear noise volume**. The sound changes as you move the slider. **0%** mutes the gears.
+3. To return to the original level, click **Reset to 100%**.
+
+B&W saves the setting for this locomotive on your computer. Other players keep their own settings.
+
+If the slider is missing, check that the locomotive uses a geared profile and that gear noise is enabled. If you hear chuffs but no gears, check the volume and whether the pack includes [a gear recording](#supply-mechanical-audio).
 
 ## Declare a geared locomotive
 
@@ -112,7 +122,7 @@ This is the `audio` section inside `profile`.
 
 Additional audio defaults are `chuffRateMultiplier: 1`, `chuffSmoothness: 1`, `chuffVolumeMultiplier: 1`, `gearResponsiveness: 1`, `gearFullVolumeSpeedFraction: 0.85`, `gearMatchStockChuffAudio: true`, `gearSpatialBlend: 1`, `gearMinDistance: 12`, `gearMaxDistance: 220`, `gearDopplerLevel: 0.2` and `gearRolloffMode: "Linear"`. Distances are metres; pitch, gain and volume values are multipliers. Rolloff also accepts `Logarithmic`.
 
-Each player can set gear noise for each car from **0 to 3**. The default is **1**. The multiplayer save does not store this preference.
+The slider covers **0% to 300%**. Relay scripts use a value from **0 to 3**, with **1** for normal volume. The multiplayer save doesn’t store this preference.
 
 - **0.3.1** stores the setting in `ModSettings\bells-and-whistles-geared.json` under your selected Railroader home. The usual home is `Documents\Railroader`. If the new file is missing, B&W imports compatible settings from `geared-steam.json` in that home’s `ModSettings` folder. It leaves the old file intact.
 - **0.3.0** always uses the normal Documents path. See the [0.3.1 settings fix](/BellsAndWhistles-Docs/runtime-validation/) for the change.

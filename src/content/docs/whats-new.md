@@ -11,7 +11,13 @@ Bells and Whistles (B&W) 0.3.1 adds fuel supply options and fixes how the mod ha
 
 The maintainer confirmed earlier in-game testing of 0.3.0. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) separates those results from the final 0.3.1 checks. Testing with multiple players remains open.
 
-If you play Railroader 2025.1, this version isn't for you. Bells and Whistles 0.3.0 has no Unity Mod Manager build.
+If you play Railroader 2025.1, the combined package won’t work with that version.
+
+| Your situation | Next step |
+| --- | --- |
+| First installation | [Install B&W and check a feature](/BellsAndWhistles-Docs/installing/#install-the-mod) |
+| Replacing an older mod | [Protect your save and check pack requirements](/BellsAndWhistles-Docs/migration/#before-you-change-mods) |
+| Adding an oil or wood supply | [Adapt the 0.3.1 examples](/BellsAndWhistles-Docs/feature-examples/) |
 
 ## Native authoring
 

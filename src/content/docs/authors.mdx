@@ -12,7 +12,7 @@ Use Bells and Whistles (B&W) to add a feature to a locomotive, car or fuel facil
 | An older geared profile or firing setup | Check which locomotives it already selects before you migrate. |
 | A new feature | Choose the feature below, declare the dependency in `Info.json` and add the component to the right definition. |
 
-For scripts, use [Relay](/BellsAndWhistles-Docs/relay-api/), Railroader’s scripting language.
+For scripts, use [Relay](/BellsAndWhistles-Docs/relay-api/), Railroader’s scripting language. [Choose an example to adapt](/BellsAndWhistles-Docs/feature-examples/) for a pack you already own.
 
 These development guides document **0.3.1**. This version keeps the 0.3.0 authoring interfaces and adds Bunker-C interchange purchases, wood and oil receiving examples, and related Relay helpers.
 
@@ -37,12 +37,12 @@ To set up features in Railroader's in-game car editor instead of editing `Defini
 
 ## What a carrier is
 
-A *carrier* is a native `Script` component pointing to a B&W export, with settings under `parameters`. The feature exports are `alex6511/FlexibleConnector`, `alex6511/TenderBell`, `alex6511/HornSelector`, `alex6511/AuxTender`, `alex6511/GearedSteam`, `alex6511/AlternativeFiring`, `alex6511/FuelStorage` and `alex6511/FuelOutlet`.
+A *carrier* is a native `Script` component pointing to a B&W export, with settings under `parameters`. The feature exports are `alex6511/FlexibleConnector`, `alex6511/DrivenAnimation`, `alex6511/TenderBell`, `alex6511/HornSelector`, `alex6511/AuxTender`, `alex6511/GearedSteam`, `alex6511/AlternativeFiring`, `alex6511/FuelStorage` and `alex6511/FuelOutlet`.
 
 The way you enable a carrier depends on the feature.
 
 - B&W reads `HornSelector` even when it is disabled.
-- For an optional `AuxTender`, check for the feature marker before you enable the script.
+- For an optional `AuxTender`, `DrivenAnimation` or connector, check the [marker for your version](#make-bw-parts-optional) before you enable the script.
 - Enable the other carriers for them to run.
 
 Using the game’s `Script` format alone does not make a dependency optional.
@@ -53,13 +53,16 @@ Add `alex6511/bells-and-whistles` to your pack's `Info.json`. The entry you need
 
 | Your pack uses | In `Info.json` | Without Bells and Whistles |
 | --- | --- | --- |
-| Tender Bells (with or without a carrier) or Flexible Connectors | `optional` (recommended) | Your cars still load. Each car with a carrier logs a script-resolution error. |
+| Tender Bells (with or without a carrier) or Flexible Connectors | `optional` (recommended) | Your cars still load. Each car with an **enabled** carrier logs a script-resolution error. |
 | Horn and Whistle (with or without a carrier) | `optional` (recommended) | Your locomotive still loads, but only one of its two instruments sounds. A `HornSelector` carrier shipped disabled logs nothing. |
 | The legacy `"kind": "FlexibleConnector"` | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
+| [Driven Animation as a disabled Script](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional) | Use the load-order hint and the marker check below. | The car loads without the extra animation. |
 | Driven Animation, as the `alex6511.DrivenAnimation` kind | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
 | Your own component kinds | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. [Before you choose this](/BellsAndWhistles-Docs/component-kinds/#before-you-choose-this) lists the costs. |
 | Geared Steam, Alternative Firing, fuel facilities or B&W Relay module imports | `required` | The intended gameplay behavior or imported module is unavailable. |
 | An aux tender using only the optional marker pattern | No B&W dependency. Add a load-order hint instead. | The car loads as a plain water car, with no warnings. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) shows the full setup. |
+
+If any feature requires B&W, list it as required for the whole pack. Use `>=0.3.1` for the new fuel supply helpers or fixes that depend on 0.3.1. Importing a B&W Relay module makes B&W a requirement even if a component starts disabled.
 
 Tender Bells works with just a `Bell` component on the tender. You need a carrier only to change the routing, or to stop Bells and Whistles from driving that tender's bells.
 
@@ -118,19 +121,20 @@ A pack can load cleanly both with and without Bells and Whistles. For that, writ
 
     ```text title="Scripts/Data.rl"
     func modifyDefinitions(definitions) {
-        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
-        definitions.merge("yourname/your-locomotive", {
-            "definition": { "components": { "oil-line-front": { "enabled": true } } }
-        })
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+            definitions.merge("yourname/your-locomotive", {
+                "definition": { "components": { "oil-line-front": { "enabled": true } } }
+            })
+        }
     }
     ```
 
-    If your pack already has a `modifyDefinitions`, put the check around your new lines instead of at the top. Its `return` would skip everything after it. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl) shows that form.
+    If your pack already has a `modifyDefinitions` function, copy only the `if` block into it. Keep unrelated changes outside that block. See the [water car example](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl).
 3. In `Info.json`, add the load-order hint from the tab above, so your pack loads after Bells and Whistles and the check can see the marker. Without it, a pack whose identifier sorts before `alex6511` can load first and never see the marker.
 
 | Marker | When it exists | Check it before switching on |
 | --- | --- | --- |
-| `alex6511/aux-tender-api-v1` | Up to 0.3.1: whenever Bells and Whistles is installed. Unreleased: in development builds, only after the aux tender part has loaded. | An aux tender or a flexible connector, as [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) and [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#make-connectors-optional-with-no-warnings) show. |
+| `alex6511/aux-tender-api-v1` | Up to 0.3.1: whenever Bells and Whistles is installed. Unreleased: in development builds, only after the aux tender part has loaded. | An auxiliary tender. On 0.3.1 you can also use it for a [driven animation](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional) or a flexible connector. See [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) and [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#make-connectors-optional-with-no-warnings). |
 | `alex6511/flexible-connector-api-v1` | Unreleased: in development builds, only after flexible connectors have loaded. | A flexible connector. With B&W 0.3.1 and earlier, check the aux tender marker instead. |
 | `alex6511/driven-animation-api-v1` | Unreleased: in development builds, only after driven animation has loaded. | A driven animation in the `Script` form. |
 | `alex6511/tender-bell-api-v1` | Unreleased: in development builds, only after tender bells have loaded. | A TenderBell carrier. |
