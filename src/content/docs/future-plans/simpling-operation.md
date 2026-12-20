@@ -37,6 +37,23 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 **Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
 
+### Check the pulling force
+
+A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently.
+
+1. Select the locomotive itself.
+2. Enter `/script window` in the Railroader console.
+3. Paste these two lines of Relay code into **Script Runner** and click **Run**.
+
+```text
+from railroader import world
+print(world.getSelectedCar().tractiveEffort)
+```
+
+The number is the force the wheels deliver after slip, in pounds-force (lbf). The sign shows the direction. Click **Run** again for a fresh reading. To compare **Simple** and **Compound**, keep the speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
+
+**Preview 5 (in development).** The **Steam plant** readings in **Customize** now update in place so the menus stay put as the values change.
+
 ## Firing, feeding and shutdown
 
 The AE's fireman-side stoker lever can take over firing. Its turret valve must admit steam. Each injector has a starter, local valves and a turret cutoff. Open the supply path on the side you intend to use. A closed isolation valve blocks feed even when the inspector requests full feed. Moving a bound cab command selects **Cab** for that subsystem. Choose **Assisted** to hand it back. The fireman's stoker lever and the engineer's injector starter have different authored switch polarities.
@@ -97,7 +114,7 @@ The `simpling` object binds a Boolean car property. For example, `propertyKey` c
 
 To let a locomotive run with ordinary physics when B&W is missing, enable the plant only when the game finds the steam plant marker. In `Scripts/Data.rl`, test the capability before applying the declaration. For the AE, use the complete profile from its integration pack. For your own locomotive, supply the profile in `myLocomotiveProfile()`. If you already have a `modifyDefinitions` function, add only the `if` block to it. Other changes in the function will still run when the marker is missing.
 
-```relay
+```text
 func modifyDefinitions(definitions) {
     if definitions._getDefinition("alex6511/steam-plant-api-v1") != null {
         let profile = myLocomotiveProfile()

@@ -25,10 +25,19 @@ The pictures show Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 Amer
 
 ## Install Valve Gear Takes
 
-1. Unzip the developer kit. **Leave `bw_valve_gear_takes.zip` zipped.**
+Choose the add-on for your Blender version. Both ZIPs have the same name.
+
+- **Blender 4.2 to 4.4** — Ask your preview contact for **Valve Gear Takes 1.1.4** (in development). Use that ZIP even if you already have the Preview 4 kit.
+- **Blender 4.5 to 5.3** — You can use **1.1.3** from Preview 4 or **1.1.4**.
+
+1. If you received **1.1.4** separately, use that ZIP and go to step 2. For **1.1.3**, extract `BellsAndWhistles-0.4.1-preview.4-Developer-Kit.zip` and look for `bw_valve_gear_takes.zip` beside `Start here.txt`.
 2. In Blender, open **Edit → Preferences → Add-ons**.
-3. Open the menu at the top right. Choose **Install from Disk** and select `bw_valve_gear_takes.zip`.
-4. Make sure the box next to **Bells and Whistles Valve Gear Takes** is checked.
+3. Open the menu at the top right. Choose **Install from Disk** and select `bw_valve_gear_takes.zip` without extracting it.
+4. Check the box beside **Bells and Whistles Valve Gear Takes**. Expand the entry to check the version.
+
+**Can’t find the ZIP?** The Railroader runtime and the Author Starter don’t contain the add-on. Ask for the Developer Kit or the separate add-on.
+
+**Blender says `'folder' StringProperty could not register`?** Install **1.1.4** over the earlier copy. Check the box again if Blender left it off. You can keep your model and your current Blender version.
 
 [![The checked box shows that Valve Gear Takes is on.](/BellsAndWhistles-Docs/valve-gear/blender-add-on-installed.png)](/BellsAndWhistles-Docs/valve-gear/blender-add-on-installed.png)
 
