@@ -396,6 +396,8 @@ If the game ever rejects the registration, Bells and Whistles uses a fallback. I
 
 ## Current limitations
 
+- **Hose pinched at one fitting?** When you check **Use Transform Rotation** at just one end, Preview 4 can twist the hose flat at that fitting. Preview 5 (in development) fixes this twist. If the hose still bends back on itself, check that the fitting’s local +Z axis points along the hose toward the other end. [Check the endpoint settings](#endpoints).
+
 - **Hose missing when you pan back?** In Preview 4 (unreleased), give both halves of an articulated engine a moment to load. B&W keeps the hose hidden while either fitting is 500 m or more from the origin of the car body that carries it. If it stays missing, check which part each end points to under [Endpoints](#endpoints).
 
 - **No collision.** Connectors don't collide with anything.

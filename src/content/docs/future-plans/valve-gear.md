@@ -47,6 +47,7 @@ Ask your preview contact for the developer kit, or [request valve gear preview a
 
 | Task | File |
 | --- | --- |
+| [Export the three takes in Blender](../valve-gear-quick-start/#install-valve-gear-takes) | `bw_valve_gear_takes.zip` beside `Start here.txt`. For Blender 4.2 to 4.4, ask for add-on **1.1.4** separately. |
 | Set up and preview your loco in Unity | The companion folder `com.alex6511.bells-and-whistles.valve-gear`. Older kits used a `.tgz` file. |
 | Try the optional Blender lesson with an editable project | The file that begins with `ValveGear-Author-Starter-` |
 | Try variable gear in Railroader with an equipped locomotive | The Bells and Whistles runtime: the file that begins with `BellsAndWhistles-` |
@@ -65,9 +66,11 @@ The game drops the preview suffix. It displays **0.4.0** for 0.4.0-preview.1 and
 
 ### Choose your starting point
 
-**First locomotive:** use the Author Starter to build a single-engine practice pack from one wheel action. You need the starter ZIP and the editor companion listed above, and Blender 4.5 or later to make your own takes. Unzip the starter outside Unity. Follow the steps below in order.
+**First locomotive.** Use the Author Starter to build a single-engine practice pack from one wheel action. Unzip the starter outside Unity. You’ll also need the Unity companion. [Choose the add-on for your Blender version](../valve-gear-quick-start/#install-valve-gear-takes).
 
-**Blender versions.** The steps that export the takes were checked in Blender 5.3.1. The other steps on this page use the menu names of Blender 4.5 LTS. In another version, check that each named menu and setting is still there.
+**Using Blender 4.2.0?** Opening the Preview 4 starter’s `ValveGearPractice.blend` can crash this version. Use your own rig or ask for the practice file saved in Blender 4.2. The original starter opened and exported all three takes in Blender 4.2.23 LTS.
+
+The manual export steps use Blender 5.3.1. Other menu names on this page follow Blender 4.5 LTS.
 
 **Takes baked with an earlier kit:** you don't have to make them again only because they were baked. The takes in the author starter were made with **Bake Action** too, and the development companion accepts them. Assign yours and click **Validate and preview**. If a part sits away from its place there, export the takes again [by hand](#export-the-takes-by-hand), from a copy of the file that still has your rig.
 
@@ -337,7 +340,7 @@ If you turn off **Only Selected Parts**, the exporter chooses all moving parts a
 | These parts leave their pins while the wheels turn: …, by up to … mm. Their bones do not reach that far. Is the reverser stored too far, or a bone end beside its hole? | The export works, but the end of the part comes off its pin. Press **Open the Repair**. Does the rod slide through a guide on purpose? Then ignore this. |
 | These parts hang on something that is not in the takes: … | Nothing, when your model was exported with **Object Types** Empty, Armature and Mesh. If it was exported with all types, export it again with these three. |
 | These parts hang on something that an FBX leaves out: … | Only with a **Top Part**. Turn a curve or a text into a mesh with **Object → Convert → Mesh**. Hang what a light or a camera carries on its own parent. Then export your model again. |
-| This version of Blender cannot export one engine section | Use Blender 4.5 to 5.3. |
+| This version of Blender cannot export one engine section | Use Blender’s built-in FBX exporter. [Check which version of Valve Gear Takes you need](../valve-gear-quick-start/#install-valve-gear-takes). |
 | The top part "…" moves itself | Choose the part above it that stands still. |
 | No part below "…" moves | Choose the top part of one engine section, or clear **Top Part**. |
 | Apply Transform does not work with a top part | Turn **Apply Transform** off in **Model Export Settings** and in your model's own export. |
