@@ -48,6 +48,22 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 **Total TE** is the pulling force the selected locomotive delivers after wheel slip, in pounds-force (lbf). The sign shows the direction. On the AE, the number combines both engine sets. It excludes other locomotives in the train. A dash means there’s no reading.
 
+#### Check each engine set
+
+The **RC2-TE tester build** adds two tables to `/bwte`. The original RC2 shows only the locomotive, total effort and speed.
+
+On the AE, watch the **rear** and **front** rows. If one set shows **Yes** under **Slip**, ease the throttle. The other set can still have grip to spare.
+
+| Reading | What it tells you |
+| --- | --- |
+| **Rim TE** | The force the B&W steam plant asks that set to produce before Railroader applies condition and wheel slip. |
+| **Grip** | An estimate of how much force the drivers can put on the rail at their current wheel speed. Grip drops when the set slips. |
+| **Max TE** | Railroader’s starting effort rating for that set. This rating stays the same when you switch modes. |
+| **FoA** | The factor of adhesion. Divide the weight on that set’s drivers by its **Max TE**. |
+| **Live FoA** | The same calculation using the size of the current **Rim TE**. A lower number means more demand for the same weight. At zero effort you’ll see a dash. |
+
+The **All sets** row uses the combined driver weight and combined effort. Watch **Slip** for each set to tell when the wheels lose grip. There’s no fixed FoA at which every engine slips.
+
 A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently. To compare **Simple** and **Compound**, keep speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
 
 **Preview 5 (in development).** The **Steam plant** readings in **Customize** now update in place so the menus stay put as the values change.

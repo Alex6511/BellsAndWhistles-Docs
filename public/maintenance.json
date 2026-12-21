@@ -3,6 +3,7 @@
   "reviewedOn": "2026-12-21",
   "maxAgeDays": 30,
   "scope": [
+    "Checked the RC2-TE development guide against the engine set readout and Railroader’s separate wheel slip calculations. Distinguished starting ratings, live rim force and delivered effort. The original RC2, release snapshots and compatibility statements are unchanged.",
     "Reviewed the Preview 5 RC2 development guide for the built-in /bwte command. Checked which locomotive the window follows, how it combines engine sets and what the sign and units mean. RC1 has no command. In-game display verification remains open.",
     "Checked the Preview 4 Developer Kit contents and tested Valve Gear Takes 1.1.4 in Blender 4.2, 4.3, 4.4, 4.5 and 5.3. Clarified which ZIP to install, how to recover from a folder registration error and which starter file to use in Blender 4.2.0. Reviewed connector troubleshooting, steam panel updates and how to read delivered effort.",
     "Reviewed the 29 current guides and their linked examples for players, pack authors and preview users. Checked the 0.3.1 fuel helpers, gear volume control, outlet conditions and settings results. Corrected the examples’ minimum version, distinguished optional parts from required ones and separated the proposed steam plant dimensions from the development units. Checked the guide images on desktop and mobile. Preserved all five frozen versions.",
