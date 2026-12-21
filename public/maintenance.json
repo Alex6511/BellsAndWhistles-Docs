@@ -3,6 +3,7 @@
   "reviewedOn": "2026-12-21",
   "maxAgeDays": 30,
   "scope": [
+    "Checked the development simpling guide against the RC3-AE mode ratings, controller and pressure readings, wheel speeds and separate exhaust routing. Kept the original RC3 fixed rating instructions and existing release snapshots intact.",
     "Updated the Preview 5 RC3 development guide to identify the Live forces and Starting ratings tables in /bwte and explain what users of the original RC2 will see. The release snapshots and Railroader compatibility statements are unchanged.",
     "Checked the RC2-TE development guide against the engine set readout and Railroader’s separate wheel slip calculations. Distinguished starting ratings, live rim force and delivered effort. The original RC2, release snapshots and compatibility statements are unchanged.",
     "Reviewed the Preview 5 RC2 development guide for the built-in /bwte command. Checked which locomotive the window follows, how it combines engine sets and what the sign and units mean. RC1 has no command. In-game display verification remains open.",

@@ -66,6 +66,18 @@ The **All sets** row uses the combined driver weight and combined effort. Watch 
 
 A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently. To compare **Simple** and **Compound**, keep speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
 
+#### Compare the two modes in RC3-AE
+
+The **RC3-AE tester build** adds the selected mode to `/bwte`. If you see **Automatic start**, the front cylinders are getting help from fresh steam. Wait for **Valve moving** to disappear before you compare readings.
+
+On an AE with the B&W steam plant, **Rated TE** and **FoA** now change with the selected mode. The rating uses a fresh boiler, full throttle and 85% cutoff after 10 seconds at 2.24 mph. Live effort can exceed that reference. Locomotives without a B&W plant still show Railroader’s fixed ratings.
+
+1. Compare **Boiler** with each set’s **inlet** pressure in gauge psi. At low speed, even a small throttle opening can bring the rear inlet close to boiler pressure.
+2. Compare **Wheel mph** with **Speed**. A faster wheel reading and **Slip** set to **Yes** tell you which drivers are spinning.
+3. If you report a slip, capture the whole window so the throttle, reverser, locomotive brake, grade and pressures are visible together.
+
+In **Simple**, **Separate exhaust** reaches 100%. Listen for the rear and front drivers making separate beats. In **Compound**, it returns to 0% and only the front set exhausts to the stack. Automatic starting alone keeps the rear exhaust routed to the receiver.
+
 **Preview 5 (in development).** The **Steam plant** readings in **Customize** now update in place so the menus stay put as the values change.
 
 ## Firing, feeding and shutdown
