@@ -39,7 +39,7 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 ### Watch live tractive effort
 
-**B&W 0.4.1 Preview 5 RC2 (in development)** includes the **B&W Tractive Effort** window. If Railroader says the command is unknown, check that you installed RC2 and enabled Bells and Whistles. RC1 doesn’t include the command.
+**B&W 0.4.1 Preview 5 RC3 (in development)** shows tractive effort for the whole locomotive and each engine set in the **B&W Tractive Effort** window. If Railroader says the command is unknown, check that you installed RC3 and enabled Bells and Whistles. RC1 doesn’t include the command.
 
 1. Select the locomotive itself. If you select the tender, the window asks you to select a locomotive.
 2. Enter `/bwte` in the Railroader console. You can close the console and keep driving.
@@ -50,7 +50,7 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 #### Check each engine set
 
-The **RC2-TE tester build** adds two tables to `/bwte`. The original RC2 shows only the locomotive, total effort and speed.
+In **RC3**, look below **Speed** for **Live forces** and **Starting ratings**. If you see only the locomotive, total effort and speed, you’re using the original RC2.
 
 On the AE, watch the **rear** and **front** rows. If one set shows **Yes** under **Slip**, ease the throttle. The other set can still have grip to spare.
 
