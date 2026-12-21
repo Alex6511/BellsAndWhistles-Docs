@@ -37,20 +37,18 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 **Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
 
-### Check the pulling force
+### Watch live tractive effort
 
-A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently.
+**B&W 0.4.1 Preview 5 RC2 (in development)** includes the **B&W Tractive Effort** window. If Railroader says the command is unknown, check that you installed RC2 and enabled Bells and Whistles. RC1 doesn’t include the command.
 
-1. Select the locomotive itself.
-2. Enter `/script window` in the Railroader console.
-3. Paste these two lines of Relay code into **Script Runner** and click **Run**.
+1. Select the locomotive itself. If you select the tender, the window asks you to select a locomotive.
+2. Enter `/bwte` in the Railroader console. You can close the console and keep driving.
+3. Watch **Total TE** and **Speed**. The window follows your selection if you switch locomotives.
+4. Close the window or enter `/bwte` again.
 
-```text
-from railroader import world
-print(world.getSelectedCar().tractiveEffort)
-```
+**Total TE** is the pulling force the selected locomotive delivers after wheel slip, in pounds-force (lbf). The sign shows the direction. On the AE, the number combines both engine sets. It excludes other locomotives in the train. A dash means there’s no reading.
 
-The number is the force the wheels deliver after slip, in pounds-force (lbf). The sign shows the direction. Click **Run** again for a fresh reading. To compare **Simple** and **Compound**, keep the speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
+A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently. To compare **Simple** and **Compound**, keep speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
 
 **Preview 5 (in development).** The **Steam plant** readings in **Customize** now update in place so the menus stay put as the values change.
 
