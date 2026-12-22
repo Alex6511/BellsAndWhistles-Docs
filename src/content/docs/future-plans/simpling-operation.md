@@ -37,20 +37,46 @@ Small openings let you increase pulling force gradually at low speeds. Open cyli
 
 **Firing**, **Feedwater**, and **Auxiliaries** each offer an assisted setting and manual levels. Choose **Assisted** on an individual control to return that function to assistance. Water transfers from the tender when the injector feeds the boiler. After a tender runs empty the steam already in the boiler can still do work. Watch boiler pressure and water level before demanding more power.
 
-### Check the pulling force
+### Watch live tractive effort
 
-A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently.
+**B&W 0.4.1 Preview 5 RC3 (in development)** shows tractive effort for the whole locomotive and each engine set in the **B&W Tractive Effort** window. If Railroader says the command is unknown, check that you installed RC3 and enabled Bells and Whistles. RC1 doesn’t include the command.
 
-1. Select the locomotive itself.
-2. Enter `/script window` in the Railroader console.
-3. Paste these two lines of Relay code into **Script Runner** and click **Run**.
+1. Select the locomotive itself. If you select the tender, the window asks you to select a locomotive.
+2. Enter `/bwte` in the Railroader console. You can close the console and keep driving.
+3. Watch **Total TE** and **Speed**. The window follows your selection if you switch locomotives.
+4. Close the window or enter `/bwte` again.
 
-```text
-from railroader import world
-print(world.getSelectedCar().tractiveEffort)
-```
+**Total TE** is the pulling force the selected locomotive delivers after wheel slip, in pounds-force (lbf). The sign shows the direction. On the AE, the number combines both engine sets. It excludes other locomotives in the train. A dash means there’s no reading.
 
-The number is the force the wheels deliver after slip, in pounds-force (lbf). The sign shows the direction. Click **Run** again for a fresh reading. To compare **Simple** and **Compound**, keep the speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
+#### Check each engine set
+
+In **RC3**, look below **Speed** for **Live forces** and **Starting ratings**. If you see only the locomotive, total effort and speed, you’re using the original RC2.
+
+On the AE, watch the **rear** and **front** rows. If one set shows **Yes** under **Slip**, ease the throttle. The other set can still have grip to spare.
+
+| Reading | What it tells you |
+| --- | --- |
+| **Rim TE** | The force the B&W steam plant asks that set to produce before Railroader applies condition and wheel slip. |
+| **Grip** | An estimate of how much force the drivers can put on the rail at their current wheel speed. Grip drops when the set slips. |
+| **Max TE** | Railroader’s starting effort rating for that set. This rating stays the same when you switch modes. |
+| **FoA** | The factor of adhesion. Divide the weight on that set’s drivers by its **Max TE**. |
+| **Live FoA** | The same calculation using the size of the current **Rim TE**. A lower number means more demand for the same weight. At zero effort you’ll see a dash. |
+
+The **All sets** row uses the combined driver weight and combined effort. Watch **Slip** for each set to tell when the wheels lose grip. There’s no fixed FoA at which every engine slips.
+
+A throttle setting of 10% can still give you a strong start. At low speed, steam has time to build pressure. Each engine set can slip independently. To compare **Simple** and **Compound**, keep speed, boiler pressure, throttle and reverser as close as possible. Check valve travel each time. Automatic starting can keep the valve open even after you select **Compound**.
+
+#### Compare the two modes in RC3-AE
+
+The **RC3-AE tester build** adds the selected mode to `/bwte`. If you see **Automatic start**, the front cylinders are getting help from fresh steam. Wait for **Valve moving** to disappear before you compare readings.
+
+On an AE with the B&W steam plant, **Rated TE** and **FoA** now change with the selected mode. The rating uses a fresh boiler, full throttle and 85% cutoff after 10 seconds at 2.24 mph. Live effort can exceed that reference. Locomotives without a B&W plant still show Railroader’s fixed ratings.
+
+1. Compare **Boiler** with each set’s **inlet** pressure in gauge psi. At low speed, even a small throttle opening can bring the rear inlet close to boiler pressure.
+2. Compare **Wheel mph** with **Speed**. A faster wheel reading and **Slip** set to **Yes** tell you which drivers are spinning.
+3. If you report a slip, capture the whole window so the throttle, reverser, locomotive brake, grade and pressures are visible together.
+
+In **Simple**, **Separate exhaust** reaches 100%. Listen for the rear and front drivers making separate beats. In **Compound**, it returns to 0% and only the front set exhausts to the stack. Automatic starting alone keeps the rear exhaust routed to the receiver.
 
 **Preview 5 (in development).** The **Steam plant** readings in **Customize** now update in place so the menus stay put as the values change.
 
