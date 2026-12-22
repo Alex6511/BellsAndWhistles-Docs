@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-19",
+  "reviewedOn": "2026-12-21",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the upcoming B&W 0.4.2 sign API for Railroader 0.6.3. Checked the C# registration lifetime, the Relay runtime import and ownership checks, ID and text limits, and the distinction between registering a type and placing it. Kept the guide in Future plans and preserved all release snapshots.",
     "Checked the Preview 4 Developer Kit contents and tested Valve Gear Takes 1.1.4 in Blender 4.2, 4.3, 4.4, 4.5 and 5.3. Clarified which ZIP to install, how to recover from a folder registration error and which starter file to use in Blender 4.2.0. Reviewed connector troubleshooting, steam panel updates and how to read delivered effort.",
     "Reviewed the 29 current guides and their linked examples for players, pack authors and preview users. Checked the 0.3.1 fuel helpers, gear volume control, outlet conditions and settings results. Corrected the examples’ minimum version, distinguished optional parts from required ones and separated the proposed steam plant dimensions from the development units. Checked the guide images on desktop and mobile. Preserved all five frozen versions.",
     "Rewrote both parts of the valve gear guide and all 17 annotated illustrations for authors who already have a working locomotive. Checked the Blender and Unity control names, the four clip assignments, the A-19 cab example and the test with the wheels stopped. Kept the original game and editor captures, all guide links and the unreleased Preview 4 label. Archived guides are unchanged.",
