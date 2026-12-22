@@ -20,6 +20,7 @@ The planned version, behavior, defaults, tools and timing can change. Check each
 | [Valve gear reference](/BellsAndWhistles-Docs/future-plans/valve-gear/) | **0.4.1**, subject to change | Blender parenting and recording three takes on a conventional locomotive, plus proposed articulated setup, Railroader Asset Development Kit (ADK) preview, export and fallback. |
 | [Steam plants and realistic simpling](/BellsAndWhistles-Docs/future-plans/steam-plants/) | **0.4.1**, subject to change | Describing compound circuits and cylinder banks, binding cab controls, supplying physical data, and calibrating a locomotive with the Virginian Class AE as the first test locomotive. |
 | [Operate the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/) | **0.4.1**, unreleased | Try the controls on an equipped locomotive and compare the handle position with the actual valve travel. |
+| [Additional Sign Placement API](/BellsAndWhistles-Docs/future-plans/additional-sign-placement/) | **Coming soon in 0.4.2** | Add sign types to Place Sign using Relay or C#. |
 
 The target B&W version is separate from the Railroader and Unity versions a proposal expects to support. Each proposal states those targets and its validation limits.
 

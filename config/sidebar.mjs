@@ -7,6 +7,7 @@ const futurePlans = { label: 'Future plans', items: [
   { label: 'Valve gear reference (planned for 0.4.1)', slug: 'future-plans/valve-gear' },
   { label: 'Operate the simpling valve', slug: 'future-plans/simpling-operation' },
   { label: 'Steam plant proposal', slug: 'future-plans/steam-plants' },
+  { label: 'Additional Sign Placement API · Coming soon in 0.4.2', slug: 'future-plans/additional-sign-placement' },
 ] };
 
 const sidebar = [
