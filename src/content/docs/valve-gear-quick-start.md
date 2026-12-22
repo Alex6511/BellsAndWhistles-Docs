@@ -3,41 +3,41 @@ title: "B&W valve gear · Part 1 · Export the takes in Blender"
 description: "Record one wheel turn in reverse, neutral and forward so Bells and Whistles can move the valve gear as you move the reverser."
 ---
 
-**Bells and Whistles (B&W) 0.4.1 Preview 4 · Unreleased**
+**For Bells and Whistles (B&W) 0.4.1 and later**
 
 Your locomotive already has a wheel animation. Now you’ll give B&W three ways to move the valve gear as the wheels turn.
 
 Record one full wheel turn in reverse, one in neutral and one in forward. Each recording is a **take**. B&W uses the wheel angle to find the same moment in all three takes. When you move the reverser between stops, B&W blends the two nearest takes.
 
-[Already have all three takes? Go to Part 2 in Unity →](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
+[Already have all three takes? Go to Part 2 in Unity →](/BellsAndWhistles-Docs/valve-gear-a19/)
 
 ## What you need
 
 - A working locomotive pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82). In the matching Blender file, the wheels should turn and the reverser should move the valve gear.
-- The **B&W Preview 4 Developer Kit**. It includes **Bells and Whistles Valve Gear Takes**, an optional Blender add-on for authors. Players don’t need it. You can also [export the takes by hand](/BellsAndWhistles-Docs/future-plans/valve-gear/#export-the-takes-by-hand).
+- **Bells and Whistles Valve Gear Takes**, a Blender add-on for authors, and the **B&W 0.4.1 Developer Kit**. Both are on the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). Players don’t need them. You can also [export the takes by hand](/BellsAndWhistles-Docs/valve-gear/#export-the-takes-by-hand).
+- **Blender 4.2 or later**.
 
-The pictures show Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 American, called the A-19 here. Use your own locomotive or the kit’s practice files. You don’t need the A-19.
+The pictures show Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 American, called the A-19 here. Use your own locomotive. You don’t need the A-19.
 
-[Request preview access](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new?title=Valve+gear+preview+access) · [Updating an earlier kit?](#you-used-an-earlier-kit)
+**Want to practise first?** Extract the kit and open `Author Starter/Blender/ValveGearPractice.blend`. That file can crash Blender 4.2.0. For that version, open the copy in the kit’s `Blender 4.2.0` folder.
+
+[Updating from an earlier kit?](#you-used-an-earlier-kit)
 
 <span id="part-1-export-the-three-takes-from-blender"></span>
 <span id="1-install-the-add-on"></span>
 
 ## Install Valve Gear Takes
 
-Choose the add-on for your Blender version. Both ZIPs have the same name.
-
-- **Blender 4.2 to 4.4** — Ask your preview contact for **Valve Gear Takes 1.1.4** (in development). Use that ZIP even if you already have the Preview 4 kit.
-- **Blender 4.5 to 5.3** — You can use **1.1.3** from Preview 4 or **1.1.4**.
-
-1. If you received **1.1.4** separately, use that ZIP and go to step 2. For **1.1.3**, extract `BellsAndWhistles-0.4.1-preview.4-Developer-Kit.zip` and look for `bw_valve_gear_takes.zip` beside `Start here.txt`.
+1. Download the add-on, `bw_valve_gear_takes.zip`, from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). Nexus Mods can add numbers to the file name.
 2. In Blender, open **Edit → Preferences → Add-ons**.
-3. Open the menu at the top right. Choose **Install from Disk** and select `bw_valve_gear_takes.zip` without extracting it.
-4. Check the box beside **Bells and Whistles Valve Gear Takes**. Expand the entry to check the version.
+3. Open the menu at the top right. Choose **Install from Disk** and select the ZIP you downloaded without extracting it.
+4. Make sure the box beside **Bells and Whistles Valve Gear Takes** is checked. Expand the entry. The version should be **1.1.4**.
 
-**Can’t find the ZIP?** The Railroader runtime and the Author Starter don’t contain the add-on. Ask for the Developer Kit or the separate add-on.
+**Can’t find the ZIP?** `BellsAndWhistles-v0.4.1.zip` and the Developer Kit don’t contain the add-on. It’s a separate file on the Nexus Mods page.
 
-**Blender says `'folder' StringProperty could not register`?** Install **1.1.4** over the earlier copy. Check the box again if Blender left it off. You can keep your model and your current Blender version.
+**Have an earlier version of the add-on?** Follow the same steps. The new version replaces the old one. Then close Blender and open it again. The reverser positions you saved in your Blender files still work.
+
+**Blender says `'folder' StringProperty could not register`?** You have an earlier version that can’t start in Blender 4.2 to 4.4. Install **1.1.4** over it. Check the box again if Blender left it off. You can keep your model and your Blender version.
 
 [![The checked box shows that Valve Gear Takes is on.](/BellsAndWhistles-Docs/valve-gear/blender-add-on-installed.png)](/BellsAndWhistles-Docs/valve-gear/blender-add-on-installed.png)
 
@@ -73,8 +73,8 @@ Click **Show** beside each position. The linkage should move while the wheel sta
 
 1. On the timeline, set **Start** and **End** to one full wheel turn. The A-19 uses frames **0 to 60**. Watch the pin that joins the rod to the wheel. This **crankpin** should end where it started.
 2. Click **Select Moving Parts**. Keep **Only Selected Parts** on.
-3. Check **Selected Parts** and **Notes**. Include the rods, the outside gear and the parts that carry them.
-4. If a separate animation moves the cab lever, Ctrl-click its parts in the Outliner to deselect them. [See the A-19 cab example](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#cab-lever).
+3. Check **Selected Parts** and **Notes from the last check** at the bottom of the panel. Include the rods, the outside gear and the parts that carry them.
+4. If a separate animation moves the cab lever, Ctrl-click its parts in the Outliner to deselect them. [See the A-19 cab example](/BellsAndWhistles-Docs/valve-gear-a19/#cab-lever).
 
 Use the same starting angle and direction for all three takes as in the original wheel animation.
 
@@ -83,8 +83,8 @@ Use the same starting angle and direction for all three takes as in the original
 
 ## Export the takes to your pack
 
-1. Under **Folder**, choose the `Takes` folder in your ADK pack. For the A-19, that’s `Assets/AssetPacks/a19/Takes`.
-2. Click **Export Three Takes**.
+1. Under **Folder**, choose the `Takes` folder in your ADK pack. For the A-19, that’s `Assets/AssetPacks/a19/Takes`. If your pack has no `Takes` folder, make one first.
+2. Click **Export Three Takes**. If the folder already holds takes, Blender asks first. Click **Replace** to write the new ones.
 3. Under **Last export**, look for `Reverse.fbx`, `Neutral.fbx` and `Forward.fbx`.
 
 [![Last export lists all three FBX files in the pack’s Takes folder.](/BellsAndWhistles-Docs/valve-gear/a19/export.webp)](/BellsAndWhistles-Docs/valve-gear/a19/export.webp)
@@ -98,19 +98,19 @@ To add a part back later, select it and export again with **Only Selected Parts*
 
 </details>
 
-For an [articulated locomotive](/BellsAndWhistles-Docs/future-plans/valve-gear/#articulated-locomotives), export three takes for each engine section.
+For an [articulated locomotive](/BellsAndWhistles-Docs/valve-gear/#articulated-locomotives), export three takes for each engine section. Choose the section under **Top Part** before you click **Select Moving Parts**.
 
 ## You used an earlier kit
 
 Back up your pack and takes. Saved profiles are in the Unity project under `ProjectSettings/BellsAndWhistles/ValveGear/`, outside your pack. Keep a copy of that folder too.
 
-If you also use the steam plant, [check what resets in older preview saves](/BellsAndWhistles-Docs/future-plans/simpling-operation/#upgrading-a-steam-plant-save) before opening one.
+If you also use the steam plant, [check what resets in a save from an earlier kit](/BellsAndWhistles-Docs/simpling-operation/#upgrading-a-steam-plant-save) before you open one.
 
-1. If you use Valve Gear Takes, [update the Blender add-on](#install-valve-gear-takes) from this kit.
-2. [Replace the Unity companion](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#open-valve-gear-in-unity) and keep your existing profiles.
-3. Replace the old `bells-and-whistles` folder in the game’s `Mods` folder. If you installed the optional practice pack, replace `bw-valve-gear-practice` too. Keep one copy of each.
-4. Open your pack and [check the clips in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/#give-it-a-spin).
-5. Apply the setup and rebuild for Railroader 0.6.3.
+1. If you use Valve Gear Takes, [update the Blender add-on](#install-valve-gear-takes) to **1.1.4**.
+2. [Replace the Unity companion](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) and keep your existing profiles.
+3. Replace the old `bells-and-whistles` folder in the game’s `Mods` folder with the one from `BellsAndWhistles-v0.4.1.zip`. If you installed the optional practice pack, replace `bw-valve-gear-practice` with the one from the Developer Kit’s `Practice Locomotives` folder. Keep one copy of each.
+4. Open your pack and [check the clips in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#give-it-a-spin).
+5. Apply the setup and build the pack again for Railroader 0.6.3 or later.
 
 <span id="part-2-set-up-the-valve-gear-in-unity"></span>
 <span id="11-install-the-companion"></span>
@@ -129,4 +129,4 @@ If you also use the steam plant, [check what resets in older preview saves](/Bel
 <span id="23-move-the-reverser"></span>
 <span id="it-moves-what-next"></span>
 
-**[Continue to Part 2 · Connect the takes in Unity and test in Railroader →](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)**
+**[Continue to Part 2 · Connect the takes in Unity and test in Railroader →](/BellsAndWhistles-Docs/valve-gear-a19/)**

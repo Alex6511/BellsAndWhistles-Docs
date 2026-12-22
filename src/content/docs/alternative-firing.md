@@ -6,18 +6,16 @@ Bells and Whistles (B&W) lets a locomotive burn Bunker-C oil or wood in place of
 
 | Fuel | Set up in the pack | How players obtain it |
 | --- | --- | --- |
-| Oil | [Oil burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L62-L99) | Buy Bunker-C at a qualifying interchange in B&W 0.3.1 |
+| Oil | [Oil burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L62-L99) | Buy Bunker-C at an interchange that also sells diesel |
 | Wood | [Wood burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L101-L143) | Haul `rr/pulpwood` from a pulpwood supplier |
 
-B&W introduced both firing types in **0.3.0**.
+The firing settings are the same in every version since **0.3.0**. Require `alex6511/bells-and-whistles >=0.3.0`, or `>=0.3.1` if your players buy Bunker-C at an interchange. B&W 0.4.1 itself needs Railroader 0.6.3 or later. See [migration](/BellsAndWhistles-Docs/migration/) for existing provider dependencies and saved loads.
 
-This page describes the 0.3.0 interface. Require `alex6511/bells-and-whistles >=0.3.0` and `rr/game >=0.6.2`. See [migration](/BellsAndWhistles-Docs/migration/) for existing provider dependencies and saved loads.
-
-[Refill a locomotive or tender](/BellsAndWhistles-Docs/fuel-services/#refill-a-locomotive-or-tender) at an outlet that supplies the right fuel. If the outlet is empty, [deliver fuel to the receiving facility](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-031).
+[Refill a locomotive or tender](/BellsAndWhistles-Docs/fuel-services/#refill-a-locomotive-or-tender) at an outlet that supplies the right fuel. If the outlet is empty, [deliver fuel to the receiving facility](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader).
 
 **Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
 
-**Unreleased Unity companion.** In the [companion window](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack), open **B&W parts in this pack** and look for **Requires Bells and Whistles**. Choose **Review pack changes**, then **Apply** if you see changes. Check the version in `Info.json` yourself. The companion adds the mod identifier (ID) without a minimum version. Check the slots below before you build.
+**Using the Unity companion?** The companion in the 0.4.1 Developer Kit can write the dependency for you. In its window, go to [B&W parts in this pack](/BellsAndWhistles-Docs/valve-gear/#bw-parts-in-this-pack). For a pack with an oil or wood burner it offers **Requires Bells and Whistles** only. Choose **Review pack changes**, then **Apply** if you see changes. The companion adds the mod identifier (ID) without a minimum version, so add the version in `Info.json` yourself. It also reports a missing, duplicate or mismatched fuel or water slot. It leaves the slots alone.
 
 ## Declare the firing type
 
@@ -40,9 +38,11 @@ Add one enabled carrier to the **locomotive**, not its tender:
 | `fuelCarDefinition` | Empty | When supplied, the resolved fuel car must have this qualified definition ID. Empty allows the fuel car selected by the game's locomotive/tender relationship. |
 | `fuelPerCoalPound` | 0.043 for oil; 1.8 for wood | Oil **gallons** or wood **pounds** per pound of coal-equivalent demand. Must be positive and finite. |
 
-**Unreleased.** Parameter names are matched exactly, in every version: `fuelPerCoalPound`, not `FuelPerCoalPound`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+Parameter names are matched exactly: `fuelPerCoalPound`, not `FuelPerCoalPound`. A name in the wrong case is not read. B&W 0.4.1 logs a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
 For wood, change `fuel` to `wood` and supply the appropriate fuel-car ID. This is a fixed author setting. The application programming interface (API) reads firing state during play. It cannot switch a locomotive between coal, oil and wood.
+
+Don't combine this component with a [steam plant](/BellsAndWhistles-Docs/steam-plants/) on one locomotive. The steam plant leaves alone any locomotive that has an AlternativeFiring component, even one that is switched off.
 
 ## Configure the fuel car
 
@@ -81,14 +81,14 @@ This module supplies firing and service behavior, not a set of scenery models or
 
 ## Existing saves and declarations
 
-Known legacy `bunker-c` or `pulpwood` load IDs can be normalized to their qualified IDs while retaining the quantity only when their units are compatible. Unknown loads and coal are not converted by relabeling their quantities. An incompatible saved load requires an explicit migration; changing the definition alone does not convert it.
+An older save can hold the fuel under the load ID `bunker-c` or `pulpwood`. B&W reads it as the current fuel and keeps the quantity, but only while the old and the current load definition use the fuel's own unit and the same weight per unit. Unknown loads and coal are not converted by relabeling their quantities. An incompatible saved load requires an explicit migration; changing the definition alone does not convert it.
 
 Existing configured oil bindings remain a fallback. An explicit AlternativeFiring carrier wins. A malformed or duplicate explicit declaration is diagnosed and prevents fuel use rather than silently selecting the old binding.
 
 [The Relay reference](/BellsAndWhistles-Docs/relay-api/) describes firing snapshots, including fuel ID, fuel car, slot indexes, quantities, capacities, consumption rates, availability and diagnostics.
 
-## Saved loads in the development build
+<span id="saved-loads-in-the-development-build"></span>
 
-The gauge and the Relay script’s `snapshot` count only usable fuel and water. If the wrong commodity or an invalid quantity occupies a slot, the snapshot reports the problem. The host leaves the saved load intact.
+## Saved loads that can’t be used
 
-An older fuel definition can count as the current commodity only if its units and weight per unit match the tested definition.
+In B&W 0.4.1, `BWFiring.snapshot` counts only usable fuel and water. If the wrong commodity or an invalid quantity occupies a slot, the locomotive has no fuel available. The log and the snapshot’s `diagnostic` name the problem. The host leaves the saved load intact.

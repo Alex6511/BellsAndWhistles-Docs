@@ -18,7 +18,7 @@ As the car author, use `alex6511/AuxTender` to enable the transfer. B&W supplies
 3. Turn on **Feed Tender**. Check **Status** to see whether water is moving.
 4. To start before the water level drops below the usual threshold, click **Top Off Tender Now**.
 
-In B&W 0.3.0 and 0.3.1, a separate tender can refill from empty. A tank locomotive with a completely empty water slot needs some water first. [See the limits](#limitations).
+A separate tender can refill from empty. A tank locomotive with a completely empty water slot needs some water first. [See the limits](#limitations).
 
 | Control | Default | What it does |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ In B&W 0.3.0 and 0.3.1, a separate tender can refill from empty. A tank locomoti
 | Transfer Rate | 1,000 gal/min | How fast water moves, in game time. |
 | Top Off Tender Now | (button) | Starts filling the tender now, whatever its level, and keeps going at the transfer rate until it is full. |
 
-The section starts with a **Status** line. It shows one of these:
+The section starts with a **Status** line. An aux car is *linked* when it has found a tender, or a locomotive that carries the water itself. The line shows one of these:
 
 | Status | Meaning |
 | --- | --- |
@@ -35,9 +35,9 @@ The section starts with a **Status** line. It shows one of these:
 | Ready, tender needs no water | Linked, but the tender needs no water yet. |
 | Empty | Linked, but the aux car has no water left. |
 | Off | Linked, but **Feed Tender** is off. |
-| Not coupled toward an engine | Not linked to a locomotive. |
+| Not coupled toward an engine | Not linked: no tender found, and no locomotive that carries the water itself. |
 
-In the train strip at the bottom left of the screen, an aux car that is linked to a locomotive is drawn in these colours instead of the usual brake colours:
+In the train strip at the bottom left of the screen, an aux car that is linked is drawn in these colours instead of the usual brake colours:
 
 | Colour | Meaning |
 | --- | --- |
@@ -45,26 +45,30 @@ In the train strip at the bottom left of the screen, an aux car that is linked t
 | Light blue | Linked and holding water; the tender doesn't need any yet. |
 | Grey | Linked, but empty or switched off. |
 
-The tint fades toward the normal brake colour as its brakes apply. Derailed and handbrake colours are shown as usual, and an aux car that isn't linked to a locomotive looks like any other car.
+The tint fades toward the normal brake colour as its brakes apply. Derailed and handbrake colours are shown as usual, and an aux car that isn't linked looks like any other car.
 
 ## How water moves
 
 - The aux car feeds the car on the locomotive side: the locomotive's tender, or a locomotive that carries the load itself.
-- Aux cars pass water forward toward the locomotive, never back. The current search checks at most eight cars toward the engine.
+- Aux cars in a row pass water toward the tender, never back. The search looks at most eight cars away. A car in between that isn't an aux car for the same load ends the chain.
+- With a tender at each end of the chain, each aux car feeds toward the nearest one. At equal distances, B&W always picks the same tender, also after you turn the aux car round.
+- A transfer changes only the two slots that take part, and keeps where each load came from.
 - Transfer continues while the train is out of view.
+- If you save while the pump is feeding, it goes on feeding after you load the save, until the tender is full.
 - In multiplayer, only the host moves water.
 
-## Unreleased changes
+<span id="unreleased-changes"></span>
 
-With tenders on both sides of an auxiliary chain, each car feeds toward the nearest tender. At equal distances, the game uses a stable car identifier (ID) to choose the receiving tender. Reversing the auxiliary car keeps that choice consistent. Each transfer preserves existing load origins and changes only the two participating slots.
+## Upgrading from 0.3.1
 
-Enable exactly one `alex6511/AuxTender` component on each auxiliary car. Disabling or removing it stops the pump and hides the controls, even on a previously equipped car. Two enabled copies are an error: Bells and Whistles logs a warning once per definition in the mod's log naming the duplicate components, `BWAuxTender.snapshot` fails with `unavailable` and the duplicate-declaration message, controls stay hidden, and the pump does not run.
+B&W 0.4.1 saves the settings of an aux car under new names. You don't need to do anything. When you load a save from 0.3.0 or 0.3.1, the host copies each saved value to its new name, replacing any value there, and clears the old one. Other players get the new values from the host.
 
-After a save and reload, a pump that was actively feeding continues feeding until its stop condition.
+| Version | Saved car properties |
+| --- | --- |
+| 0.4.1 | `alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, `alex6511.bw.aux.state` |
+| 0.3.0 and 0.3.1 | The same names, beginning with `alex6511.aux.` |
 
-Development builds after 0.3.1 store auxiliary tender car properties under `alex6511.bw.aux.*` (`alex6511.bw.aux.equipped`, `alex6511.bw.aux.enabled`, `alex6511.bw.aux.start-below`, `alex6511.bw.aux.rate`, `alex6511.bw.aux.top-off`, and `alex6511.bw.aux.state`). In older builds these keys began with `alex6511.aux.`. On load, the host copies each stored old value to its new key, replacing any value there, then clears the old key. Multiplayer clients receive the migrated values from the host.
-
-If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from defaults. The settings you then change and save in 0.3.1 carry over on your next update.
+If you go back to 0.3.1 after saving with 0.4.1, 0.3.1 starts from its defaults. The settings you then change and save in 0.3.1 carry over the next time you update.
 
 ## Opt a car in
 
@@ -95,9 +99,11 @@ In `Definitions.json`, add this to the aux car's `components`:
 
 It must stay `"enabled": false` here. The game never builds a disabled component, so it never looks for the Bells and Whistles script and never warns when that mod is absent.
 
+Give each aux car exactly one of these components. Switching it off or removing it stops the pump and hides the controls. If two are switched on, the pump does not run and the **Auxiliary Tender** section stays hidden. The mod's log names both components, and `BWAuxTender.snapshot` fails with `unavailable` and the same message.
+
 `load` is optional and defaults to `rr/water`. The script can transfer another shared load, but its Customize panel labels rates in gallons per minute; the quantity arithmetic uses that load's native units. Both cars need compatible slots.
 
-**Unreleased.** The parameter name is matched exactly, in every version: `load`, not `Load`. A name in the wrong case is not read, so the car shares `rr/water`. Development builds after 0.3.1 log a warning once per definition in the mod's log that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+The parameter name is matched exactly: `load`, not `Load`. A name in the wrong case is not read, so the car shares `rr/water`. B&W 0.4.1 logs a warning once per definition that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
 The aux car itself needs a load slot for that load, for example:
 
@@ -155,7 +161,7 @@ Replace `your-domain/your-aux-car` with your aux car's identifier. Repeat the `d
 
 Use `alex6511/aux-tender-api-v1` to check whether the transfer script is available. Only B&W defines this marker. It’s an empty texture that never appears in the game menus. A missing marker returns no result and creates no log entry.
 
-**Unreleased change after 0.3.1.** The marker exists only when the auxiliary tender feature loads. Flexible connectors and driven animations have separate markers. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+In B&W 0.4.1, the marker exists only when the auxiliary tender feature has loaded. Flexible connectors, driven animations and the other optional parts have markers of their own. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 Write the lookup as `_getDefinition`, with the leading underscore. Railroader 0.6.3 has no `getDefinition`. A `Data.rl` that calls it stops with an error in the game's **Log** window, and the component stays off even when Bells and Whistles is installed. If you copied an earlier form of this example, change that one name.
 
@@ -168,9 +174,11 @@ The current contract consists of the script name `alex6511/AuxTender`, the marke
 ## Limitations
 
 - A tank locomotive whose water slot is completely empty is not refilled. While it is empty the game can't confirm it has a water slot, and writing anyway could put water into the wrong slot. Tenders are always refilled, even from empty.
-- In B&W 0.3.0 and 0.3.1, the settings are saved on the aux car as `alex6511.aux.*` properties (in development builds after 0.3.1, `alex6511.bw.aux.*`). They stay in a save if Bells and Whistles is removed later, and are simply ignored.
-- The Bells and Whistles dynamic-link library (DLL) draws the train-strip tint from the `alex6511.aux.state` property in B&W 0.3.0 and 0.3.1 (`alex6511.bw.aux.state` in development builds after 0.3.1), which Bells and Whistles keeps up to date.
+- The settings are saved on the aux car as `alex6511.bw.aux.*` properties. They stay in a save if Bells and Whistles is removed later, and are simply ignored.
+- The train-strip tint follows the `alex6511.bw.aux.state` property, which Bells and Whistles keeps up to date.
 
-## Empty tenders in the development build
+<span id="empty-tenders-in-the-development-build"></span>
 
-An auxiliary tender can begin filling an empty, compatible slot at its configured transfer rate. It reads the slot capacity before moving water. If it cannot determine a capacity, both inventories keep their original quantities.
+## Empty tenders
+
+An auxiliary tender can begin filling an empty, compatible slot at its transfer rate. It reads the slot's capacity before it moves water. If it can't work out a capacity, both cars keep what they have.

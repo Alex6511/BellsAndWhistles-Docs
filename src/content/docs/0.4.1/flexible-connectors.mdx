@@ -1,0 +1,429 @@
+---
+title: "Flexible Connectors"
+editUrl: false
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Use Flexible Connectors to draw a hose, cable or semi-rigid pipe between two points on a vehicle or between coupled vehicles. The connection is visual. It carries no air, steam, water or electricity.
+
+| Choose | How Bells and Whistles (B&W) uses it |
+| --- | --- |
+| Start and end | Each points to a transform, a named object in the model such as `BranchPipeSocket_L`. |
+| Shape | B&W simulates a chain of points between the two ends and draws a tube along it. |
+| Movement | The tube follows both ends as the vehicles move. |
+
+## How a connector works
+
+B&W creates each connector when the car model loads. It simulates and redraws a connector only while that is needed. B&W 0.3.1 and earlier do both for every visible connector on every frame.
+
+| When the connector… | What B&W does |
+| --- | --- |
+| Has settled and the ends hold their relative positions | Stops calculating and redrawing the shape. A tilt, a change of more than one millimetre at an end, or an end that turns wakes it. |
+| Swings with a train without changing shape | Draws the swing without recalculating the chain, regardless of length, set length or end direction. |
+| Changes shape because of slack, a coupling, a grade or a sharp curve | Resumes the simulation until the connector hangs evenly again. |
+
+Some connectors stay in the simulation while they swing. These are connectors with `damping` above 0.93, ends on a slope steeper than 45 degrees or no `gravity`. A few metres from the camera, the same can apply to a rigid preset with a direction set at either end. They still come to rest on a standing train.
+
+**If a hose takes a long time to settle**, check for a low `gravity`. The configured `damping` applies while the ends move and for at least one second after they stop within 25 m of the camera. Farther away, the wait is at least three seconds. Many moving connectors can extend both times. B&W can then settle the hose faster without changing its final shape. A slack hose with the steam pipe settings below could otherwise take one to two minutes to settle.
+
+**If a connector keeps spinning**, increase `gravity` or `maxBendDegrees`, or reduce `slack`. The problem can affect slack connectors when gravity and the bend limit are low and the ends point at each other.
+
+If such a connector never settles, B&W lets it hang and stops its simulation. The log names the connector, once for each preset. Within 25 m of the camera, this happens between one and about six minutes after the ends stop moving. Farther away, it takes between three and about eighteen minutes. Many spinning connectors share the work, so each turns more slowly and takes longer to stop.
+
+These rules apply to every connector:
+
+- A connector looks for its two transforms when it comes into view, and again when a car model loads or a coupling opens or closes, on the host or on a multiplayer client. While a transform is missing, it also looks again when parts are added to or removed from the car that should hold it. With a `path` of two or more names, only parts directly under the last transform that it found count. If such changes follow each other quickly, it waits up to 8 seconds between two looks.
+- A connector hangs the same at every frame rate. Its simulation always steps 1/60 of a second at a time, so above 60 frames a second its sag moves 60 times a second, and its ends follow their transforms in every frame. In 0.3.1 and earlier, a connector hangs lower at low frame rates and higher at high ones.
+- Farther away a connector is simulated less often and drawn with fewer faces. See [detail by distance](#detail-by-distance).
+
+The [0.3.1 coupling fix](/BellsAndWhistles-Docs/0.4.1/runtime-validation/#fixes-found-through-native-testing) removes a cross-car connector when its coupling chain opens, even while the cars are still touching. Recoupling rebuilds the attachment.
+
+Connectors use the game's air-hose culling. Bells and Whistles doesn't simulate or draw a connector while it is off screen or far away.
+
+### Detail by distance
+
+The 25 m and 100 m distances are the game's own air-hose bands, so a connector changes level about where the stock air hoses on the same car do.
+
+| Distance from the camera | Mesh | Simulation |
+|---|---|---|
+| Up to 25 m | As authored: `axialSegments` faces, `bezier` smoothing | 60 steps a second while its shape changes |
+| 25 m to the far level | At most 4 faces, one ring per simulated point | 20 steps a second while its shape changes: it swings and settles three times slower, and hangs the same |
+| Far level, up to 100 m | 3 faces, one ring per simulated point | None: the last shape is kept |
+| Off screen or beyond 100 m | Not drawn | None |
+
+A connector moves to the far level when it is more than 65 m away, and back when it comes closer than 55 m. A far connector that has no shape yet, or whose ends moved more than a fifth closer or farther apart, shows a plain sag instead of the simulated one.
+
+The thinner meshes keep the tube's average width: their faces sit farther out, so the outline is as long as the round tube's. Seen from some angles a four-sided tube still looks up to a fifth narrower or a tenth wider than the round one. At every level the ends of the tube stay on their transforms in every frame.
+
+When many connectors close to the camera move at the same time, they share a fixed amount of simulation work per second of game time. The nearest ones get their turns first. A connector that waits for its turn is moved, turned and stretched along the line between its ends, so its ends stay on their transforms. Its sag catches up when it gets its turn, and it settles to the same shape as without waiting, only later.
+
+With the `bezier` curve, Bells and Whistles samples the mesh along a Catmull-Rom path through the simulated points. This makes the tube look smooth. The rigid presets use this curve by default.
+
+## Add a connector
+
+1. Add `alex6511/bells-and-whistles` under `dependencies.optional` in your pack's `Info.json`. A pack that still uses the [legacy kind](#legacy-flexibleconnector-components) needs `required` instead, as [For content authors](/BellsAndWhistles-Docs/0.4.1/authors/#set-up-your-packs-infojson) explains.
+2. Add a `Script` component to one of the cars that the connector joins. Set its `scriptAsset` to `alex6511/FlexibleConnector`.
+3. In the component's `parameters`, set `start`, `end` and any other [parameters](#parameters) you need.
+
+This `Script` component is a [carrier](/BellsAndWhistles-Docs/0.4.1/authors/#what-a-carrier-is). The game's own parser accepts carriers, so your cars still load for players who don't have Bells and Whistles. In that case, each car with an **enabled** carrier logs a script-resolution error. [Make connectors optional, with no warnings](#make-connectors-optional-with-no-warnings) shows how to avoid it.
+
+You can also set up connectors in Railroader's in-game car editor. The [in-game editor guide](/BellsAndWhistles-Docs/0.4.1/editor-authoring/#flexible-connector) shows which type to choose for each parameter. In B&W 0.4.1 and later, the editor shows the parameters of a `Script` carrier as fields, so you don't choose types. A flexible connector that is off in `Definitions.json` is shown in the preview when your pack has a `Data.rl`. A line above its **Enabled** box says so, and saving keeps it off.
+
+The examples on this page use the 0.6.0 object form of `components`. [Object and array forms of components](/BellsAndWhistles-Docs/0.4.1/authors/#object-and-array-forms-of-components) explains both.
+
+## Examples
+
+### Articulated branch pipe
+
+Add this carrier to the locomotive definition. It runs a rigid steam pipe from `BranchPipeSocket_L` under `Boiler` to `SteamChestSocket_L` on the engine set whose `identifier` is `front`. Neither endpoint names a `car`, so both ends are on the locomotive itself.
+
+The `@engineSet:front` entry needs B&W 0.4.1, as [Parts on an articulated locomotive's engine set](#parts-on-an-articulated-locomotives-engine-set) explains. Write the entry in `Info.json` as `alex6511/bells-and-whistles >=0.4.1`.
+
+```json
+"left-branch-pipe": {
+  "kind": "Script",
+  "name": "Left Branch Pipe",
+  "scriptAsset": "alex6511/FlexibleConnector",
+  "parameters": {
+    "start": { "path": ["Boiler", "BranchPipeSocket_L"], "rotation": [0.0, 0.0, 0.0] },
+    "end": { "path": ["@engineSet:front", "SteamChestSocket_L"], "rotation": [0.0, 180.0, 0.0] },
+    "preset": "RigidSteamPipe",
+    "curve": "bezier",
+    "smoothing": 4,
+    "radius": 0.055,
+    "segments": 10,
+    "stiffness": 0.98,
+    "damping": 0.68,
+    "gravity": 0.15,
+    "maxBendDegrees": 12,
+    "solverIterations": 18,
+    "color": "#55524d"
+  }
+}
+```
+
+### Tender-to-locomotive line
+
+Add this carrier to the tender definition.
+
+```json
+"tender-water-line-left": {
+  "kind": "Script",
+  "name": "Tender Water Line Left",
+  "scriptAsset": "alex6511/FlexibleConnector",
+  "parameters": {
+    "start": { "car": "self", "path": ["WaterLineSocket_L"] },
+    "end": { "car": "locomotive", "path": ["TenderWaterLineSocket_L"] },
+    "preset": "AirLine",
+    "material": "airHose",
+    "radius": 0.025,
+    "slack": 1.12,
+    "segments": 12
+  }
+}
+```
+
+The start is on the tender itself. The end is on the locomotive, which Bells and Whistles finds through the coupled tender chain.
+
+## Parts on an articulated locomotive's engine set
+
+This needs B&W 0.4.1 or later. In 0.3.1 and earlier, an endpoint can't reach a part on an additional engine set, and such a connector is not drawn.
+
+In Railroader 0.6.x, each additional engine set of an `ArticulatedSteamLocomotive` has its own body. That body sits beside the main body, not under it. A path from the main body therefore never reaches it.
+
+To name a part on an engine set, start the `path` with `@engineSet:<identifier>`. The game's own components name an engine set in the same way. `<identifier>` is the engine set's `identifier` in the locomotive definition, and its capital letters must match.
+
+```json
+"start": { "path": ["Boiler", "LubricatorSocket"] },
+"end": { "path": ["@engineSet:low_pressure", "Frame", "OilPipeSocket"] }
+```
+
+- The names after `@engineSet:<identifier>` start from that engine set's body. A single name is searched for anywhere under it.
+- It works with every `car`. A tender can reach the locomotive's engine set with `"car": "locomotive"` and a path that starts with `@engineSet:<identifier>`.
+- You can write `"car": "@engineSet:<identifier>"` instead. It means that engine set on the car that has the component, so it can't name another car.
+- If the car has no engine set with that identifier, the connector is not drawn. When the endpoint is on the car that has the component, Bells and Whistles logs a warning. If the identifier differs from one of the car's engine sets only in letter case, the warning goes on with a sentence that names that engine set, for example `"Low_Pressure" differs from the engine set "low_pressure" only in letter case. Engine set names must match exactly: write "low_pressure".`
+
+The connector follows both bodies as they move apart on a curve, in the same way as a connector between two coupled cars.
+
+## Add connectors to another pack's cars
+
+Your pack's `Scripts/Data.rl` can add a carrier to a car that your pack doesn't own. You don't need to edit the other pack.
+
+```
+func modifyDefinitions(definitions) {
+    definitions.merge("someone/their-tender", {
+        "definition": {
+            "components": {
+                "bw-water-line-left": {
+                    "kind": "Script",
+                    "name": "Water Line Left",
+                    "scriptAsset": "alex6511/FlexibleConnector",
+                    "parameters": {
+                        "start": { "car": "self", "path": ["WaterLineSocket_L"] },
+                        "end": { "car": "locomotive", "path": ["TenderWaterLineSocket_L"] },
+                        "preset": "AirLine"
+                    }
+                }
+            }
+        }
+    })
+}
+```
+
+Replace `someone/their-tender` with the identifier of the car you want to change.
+
+## Parameters
+
+Every parameter except `start` and `end` is optional. The preset fills in the rest.
+
+### Endpoints
+
+`start` and `end` are the two endpoints. Each endpoint is either a path string, such as `"Boiler/BranchPipeSocket_L"`, or an object. These two forms point to the same transform:
+
+<Tabs>
+
+<TabItem label="Path string">
+
+
+```json
+"start": "Boiler/BranchPipeSocket_L"
+```
+
+</TabItem>
+
+
+<TabItem label="Object">
+
+
+```json
+"start": { "car": "self", "path": ["Boiler", "BranchPipeSocket_L"] }
+```
+
+</TabItem>
+
+</Tabs>
+
+A path string always names a transform on the car that has the component. To reach another car, use the object form. An object has these fields:
+
+| Field | Meaning |
+| --- | --- |
+| `car` | Which car the transform is on, relative to the car that has the component. Use `self` (default), `front`/`f`, `rear`/`r`, `a`/`logicalA`, `b`/`logicalB`, `tender` or `locomotive`. In B&W 0.4.1 and later, also `@engineSet:<identifier>` for an engine set on the car itself. |
+| `path` | Transform names from the car's main body, as an array or a `/`-separated string. With two or more names, each must sit directly under the one before it. A single name is also searched for anywhere under that body. In B&W 0.4.1 and later, start with `@engineSet:<identifier>` to use an [articulated locomotive's engine set body](#parts-on-an-articulated-locomotives-engine-set) instead. |
+| `rotation` | Optional Euler angles in degrees, as a list of three numbers or a group with `x`, `y` and `z`. The endpoint's local +Z is the direction in which the connector leaves it. For the end endpoint, +Z usually points back toward the connector. |
+| `useTransformRotation` | `true` honours the transform's own rotation: the connector leaves the endpoint along the transform's own +Z, turned by `rotation`. It is `true` by default when you set `rotation`, and `false` otherwise. With `false`, `rotation` has no effect. |
+
+In the in-game editor of B&W 0.4.1 and later, a rotation you change while **Use Transform Rotation** isn't ticked is saved, with the box saved unticked. It isn't used until you tick the box. Set it back to zero and it is taken out again.
+
+### Other parameters
+
+These also go in `parameters`, next to `start` and `end`.
+
+| Parameter | Meaning |
+| --- | --- |
+| `name` | Display name. Defaults to the component's `name`, then its id. |
+| `preset` | Base tuning: `Hose`, `AirLine`, `Cable`, `RigidPipe`, `RigidSteamPipe` or `Chain`. Bells and Whistles uses `Hose` when you leave `preset` out or give a name it doesn't know. |
+| `curve` | `linear` (faceted), `bezier`/`catmull` (smooth), or `none` (no mesh). Rigid presets default to `bezier`, the rest to `linear`. |
+| `smoothing` | Render subdivisions per simulated segment for `bezier`, from `1` to `16`. Used only up to 25 m from the camera; see [detail by distance](#detail-by-distance). |
+| `radius` | Tube radius in metres. |
+| `length` | Fixed length. Without it, the length is the distance between the endpoints times `slack`. |
+| `slack` | Length multiplier when you leave out `length`, at least `1.0`. |
+| `segments` | Number of simulated segments along the connector. |
+| `axialSegments` | Number of faces around the tube's circumference. Used up to 25 m from the camera; farther away the tube has at most 4 faces. |
+| `stiffness` | Constraint strength, from `0.0` to `1.0`. |
+| `damping` | Motion damping, from `0.0` to `1.0`. A lower value stops a swing sooner. It applies in full while the ends move and for at least one second after they stop (three seconds beyond 25 m). See [how a connector works](#how-a-connector-works). |
+| `gravity` | Downward pull. Use low values for rigid steam pipes. |
+| `maxBendDegrees` | How sharply adjacent segments may bend, in degrees. |
+| `solverIterations` | Constraint passes per simulation step of 1/60 of a second. A higher value is stiffer and costs more. In 0.3.1 and earlier a step runs in every frame. |
+| `color` | `"#rrggbb"`, `"#rrggbbaa"` or `[r, g, b, a]` with each number from 0 to 1. With `material: "airHose"`, it tints the borrowed material. |
+| `material` | `generated` (the default, a flat lit colour) or `airHose` (the car's stock air-hose material). |
+
+### Ranges
+
+Bells and Whistles moves a number outside its range to the nearest end of the range. Zero and negative numbers can mean something else: see [Leave a parameter to the preset](#leave-a-parameter-to-the-preset).
+
+| Parameter | Range |
+| --- | --- |
+| `segments` | 1 to 64 |
+| `axialSegments` | 3 to 16 |
+| `smoothing` | 1 to 16 |
+| `solverIterations` | 1 to 32 |
+| `stiffness`, `damping` | 0 to 1 |
+| `maxBendDegrees` | 0 to 179. Both 0 and 179 mean no bend limit. |
+| `slack` | 1 or more |
+
+`radius`, `length` and `gravity` have no upper limit. `smoothing` counts only with the `bezier` curve. A `length` shorter than the distance between the ends is stretched to just over that distance.
+
+### Leave a parameter to the preset
+
+To use the preset's value, leave the parameter out. These values mean the same as leaving it out:
+
+- Zero or less for `radius`, `length`, `slack`, `segments`, `axialSegments`, `smoothing` or `solverIterations`.
+- A negative number for `stiffness`, `damping`, `gravity` or `maxBendDegrees`. Zero is a real value for these four: it means no stiffness, no damping, no gravity or no bend limit.
+- An empty `preset`, `curve`, `material` or `color`.
+
+The legacy kind has always worked this way, because the in-game editor saves `-1` or `0` in every field you leave alone. In B&W 0.4.1 and later, the editor shows the same fields for a `Script` carrier, but saves only the fields you change. A field that you change and then set back to `-1` is saved as `-1`, which means the same as leaving it out.
+
+**Changed in 0.4.1.** In B&W 0.3.0 and 0.3.1, a `Script` carrier uses a zero or a negative number as written, held to the range above. A legacy component copied into a carrier with its `-1` and `0` values therefore changes shape. B&W 0.4.1 reads both forms by the rule above.
+
+### Preset values
+
+| Parameter | `Hose` | `AirLine` | `Cable` | `RigidPipe` | `RigidSteamPipe` | `Chain` |
+| --- | --- | --- | --- | --- | --- | --- |
+| `radius` | 0.022 | 0.018 | 0.012 | 0.04 | 0.055 | 0.016 |
+| `slack` | 1.14 | 1.12 | 1.08 | 1.01 | 1.005 | 1.18 |
+| `segments` | 9 | 10 | 12 | 8 | 10 | 14 |
+| `axialSegments` | 8 | 8 | 8 | 10 | 12 | 6 |
+| `stiffness` | 0.55 | 0.58 | 0.62 | 0.94 | 0.98 | 0.48 |
+| `damping` | 0.88 | 0.88 | 0.88 | 0.72 | 0.68 | 0.82 |
+| `gravity` | 8 | 7.5 | 4.5 | 0.4 | 0.15 | 9 |
+| `maxBendDegrees` | 65 | 60 | 55 | 18 | 12 | 70 |
+| `solverIterations` | 5 | 5 | 5 | 12 | 18 | 6 |
+| `curve` | `linear` | `linear` | `linear` | `bezier` | `bezier` | `linear` |
+| `smoothing` | 1 | 1 | 1 | 4 | 4 | 1 |
+| `color` | `#030303` | `#040404` | `#050505` | `#6b6b63` | `#575752` | `#2e2e2b` |
+
+No preset sets `length`. If you set `curve` to `bezier` on `Hose`, `AirLine`, `Cable` or `Chain`, set `smoothing` too. With their value of 1, the tube stays faceted.
+
+### Warnings for settings that are not used as written
+
+B&W 0.4.1 and later log a warning when a connector setting cannot be used as written. The connector still loads. Each warning names the car definition, the component and the setting, and says what is used instead. It appears once for each component and setting.
+
+Bells and Whistles warns about:
+
+- A `preset`, `curve`, `material` or endpoint `car` that it doesn't know.
+- A number outside its range.
+- A value that isn't a number, such as `"segments": 9.5` or `"radius": "thick"`, and a `color` it can't read.
+- An endpoint that names an engine set the car doesn't have, or two different engine sets in `car` and `path`.
+
+There is one exception. A connector does not load when the list in its `rotation` or `color` has an entry that isn't a number, such as `[0, "left", 0]`. The log then says why, once.
+
+A `Script` carrier and a legacy `FlexibleConnector` component are read by the same rules, so both get the same warnings. For a legacy component, the game refuses most values of the wrong type before B&W reads them. B&W warns about the ones that reach it, such as an unreadable `segmentCount` or `sides`.
+
+An endpoint `car` that is left blank means `self`, in every version. B&W 0.4.1 reports it as `self` in the `connectors` snapshot. For a `Script` carrier, B&W 0.3.0 and 0.3.1 report the blank text.
+
+B&W 0.3.0 and 0.3.1 make the same substitutions without a warning.
+
+## Turn a connector off
+
+To leave a connector out of the definition, set `"enabled": false` on the `Script` component itself, not inside `parameters`.
+
+At runtime, `BWConnectors.setEnabled(car, enabled)` controls all attached B&W connectors on that car through the `alex6511.bw.connectors.enabled` property. It does not edit the declaration. See [Relay application programming interfaces (APIs)](/BellsAndWhistles-Docs/0.4.1/relay-api/).
+
+## Make connectors optional, with no warnings
+
+An enabled carrier logs a script-resolution error on each car when the player doesn't have Bells and Whistles. To avoid that, keep each connector switched off in `Definitions.json`, and switch it on from your pack's `Scripts/Data.rl` only when Bells and Whistles is installed.
+
+1. In `Definitions.json`, write each connector as a `Script` carrier with `"enabled": false`. Put `enabled` on the component, not inside `parameters`.
+
+    ```json
+    "oil-line-front": {
+      "kind": "Script",
+      "name": "Oil Line Front",
+      "scriptAsset": "alex6511/FlexibleConnector",
+      "enabled": false,
+      "parameters": {
+        "start": { "car": "self", "path": ["LubricatorSocket"] },
+        "end": { "car": "self", "path": ["OilPipeSocket"] },
+        "preset": "Hose",
+        "radius": 0.015,
+        "color": "#55524d"
+      }
+    }
+    ```
+
+2. In `Scripts/Data.rl`, switch each connector on behind a check that Bells and Whistles is installed. Use the component's key from `Definitions.json`.
+
+    ```
+    func modifyDefinitions(definitions) {
+        if definitions._getDefinition("alex6511/flexible-connector-api-v1") != null {
+            definitions.merge("yourname/your-locomotive", {
+                "definition": { "components": {
+                    "oil-line-front": { "enabled": true }
+                } }
+            })
+        }
+    }
+    ```
+
+    `alex6511/flexible-connector-api-v1` is a definition that only Bells and Whistles adds. It needs B&W 0.4.1 or later, and exists only while flexible connectors have loaded. To switch the connector on for players with 0.3.0 or 0.3.1 too, check `alex6511/aux-tender-api-v1` instead. Those versions have only that marker. [Auxiliary Tenders](/BellsAndWhistles-Docs/0.4.1/aux-tender/#opt-a-car-in) explains this kind of check.
+
+3. In `Info.json`, make your pack load after Bells and Whistles, so the check can see it:
+
+    ```json
+    "load": { "after": ["alex6511/bells-and-whistles"] }
+    ```
+
+Without Bells and Whistles, the game reads the disabled carriers and skips them. The car loads with no error and no warning, and has no connectors. With Bells and Whistles, the connectors are drawn as if they were enabled in `Definitions.json`.
+
+Both cases were checked in the game on Railroader 0.6.3, on a pack whose `Info.json` has this `load` entry and no `dependencies` entry for Bells and Whistles.
+
+If you move a connector from the legacy kind into a carrier, leave out the fields that the in-game editor saved as `-1`, `0` or empty text. B&W 0.4.1 treats them as left out, but 0.3.0 and 0.3.1 use those values as written in a carrier, as [Leave a parameter to the preset](#leave-a-parameter-to-the-preset) explains.
+
+## Legacy `FlexibleConnector` components
+
+Entries written before 0.3.0 use `"kind": "FlexibleConnector"`, with the same fields at the top level of the component. They still load, in both the 2025.1 array form and the 0.6.0 object form of `components`. The older spellings `startPath`, `endPath`, `startRotation`, `endRotation`, `segmentCount` and `sides` still work too.
+
+The tabs below show the same connector in both forms.
+
+<Tabs>
+
+<TabItem label="Script carrier">
+
+
+```json
+"left-branch-pipe": {
+  "kind": "Script",
+  "name": "Left Branch Pipe",
+  "scriptAsset": "alex6511/FlexibleConnector",
+  "parameters": {
+    "start": "Boiler/BranchPipeSocket_L",
+    "end": "Smokebox/SteamPipeSocket_L",
+    "preset": "RigidSteamPipe"
+  }
+}
+```
+
+</TabItem>
+
+
+<TabItem label="Legacy FlexibleConnector">
+
+
+```json
+"left-branch-pipe": {
+  "kind": "FlexibleConnector",
+  "name": "Left Branch Pipe",
+  "start": "Boiler/BranchPipeSocket_L",
+  "end": "Smokebox/SteamPipeSocket_L",
+  "preset": "RigidSteamPipe"
+}
+```
+
+</TabItem>
+
+</Tabs>
+
+:::caution[This kind makes your pack depend on Bells and Whistles]
+
+
+A pack that uses this kind can't load its cars without Bells and Whistles. List Bells and Whistles as `required` in your `Info.json`. For new content, prefer the `Script` carrier.
+
+:::
+
+Bells and Whistles registers this kind with the game's own component parser. These entries therefore also work from another pack's `Data.rl`. You don't need Library of Stuff or any other mod.
+
+The in-game editor lists this kind under **Add Component** as **Flexible Connector (pack needs B&W)**. In 0.3.1 and earlier, the name is **Flexible Connector**. The editor can edit and save these entries.
+
+In B&W 0.4.1 and later, for each end, the editor saves the rotation when **Use Transform Rotation** is ticked. It also saves the rotation when the box isn't ticked and the rotation isn't zero, so a rotation you set before ticking the box is kept; it isn't used until you tick the box. If the component also has the older `startRotation` or `endRotation`, a rotation with the box unticked isn't saved, so the older rotation still applies.
+
+If the game ever rejects the registration, Bells and Whistles uses a fallback. It removes these entries from the `Definitions.json` text before the game's own parser reads it. The connectors still draw, but the editor and `Data.rl` can't use them in that case.
+
+## Current limitations
+
+- **Hose bent back on itself at a fitting?** Check that the fitting’s local +Z axis points along the hose toward the other end. [Check the endpoint settings](#endpoints). If you tick **Use Transform Rotation** at just one end, the tube keeps that end’s turn along its whole length, so it isn’t twisted flat there.
+- **Hose missing?** B&W hides the hose while either fitting is 500 m or more from the origin of the body of the car that has the component. That can happen for a moment while both halves of an articulated engine load. If the hose stays missing, check which part each end points to under [Endpoints](#endpoints).
+- **No collision.** Connectors don't collide with anything.
+- **No end caps or collars.** Bells and Whistles adds no end caps or collar prefabs.
+- **Two kinds of material.** A material is either generated or borrowed from the stock air hose. Asset-pack textures aren't supported.
+- **Visual simulation.** Mesh motion is local. The optional runtime enabled toggle uses a synchronized car property; the connector still transfers no water, air, steam or electricity.

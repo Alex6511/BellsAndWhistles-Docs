@@ -13,11 +13,11 @@ Use Railroader’s car editor to add these Bells and Whistles (B&W) features wit
 
 Driven Animation can play a clip as speed, throttle, reverser position, fuel use or water use changes. Choose the form that matches your pack.
 
-For a pack that requires B&W, use **Add Component → Driven Animation**. Development builds after 0.3.1 label it **Driven Animation (pack needs B&W)**. See [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) for the settings.
+For a pack that requires B&W, use **Add Component → Driven Animation (pack needs B&W)**. In 0.3.1 and earlier, the entry is named **Driven Animation**. See [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) for the settings.
 
 If your pack needs to load without B&W, use a **Script** component with Script Asset `alex6511/DrivenAnimation` and follow [Keep the animation optional](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional).
 
-The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) on locomotives, and [FuelStorage/FuelOutlet](/BellsAndWhistles-Docs/fuel-services/) on props. Their guides give the nested parameters and prerequisites. [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) can construct these declarations in Data.rl.
+Other features use enabled Script components too: [GearedSteam](/BellsAndWhistles-Docs/geared-steam/) and [AlternativeFiring](/BellsAndWhistles-Docs/alternative-firing/) on locomotives, [SteamPlant](/BellsAndWhistles-Docs/steam-plants/) on locomotives with B&W 0.4.1 or later, and [FuelStorage/FuelOutlet](/BellsAndWhistles-Docs/fuel-services/) on props. Their guides give the nested parameters and prerequisites. [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) can construct these declarations in Data.rl. For [valve gear](/BellsAndWhistles-Docs/valve-gear/), start with the Unity companion, then use the [valve gear fields](#valve-gear-fields) for changes.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ The new 0.3.0 integrations use additional enabled Script carriers: [GearedSteam]
 
 ### Fields for the B&W Script Assets
 
-**Unreleased.** In development builds after 0.3.1, the editor shows **Parameters** as fields for four Script Assets: `alex6511/FlexibleConnector`, `alex6511/DrivenAnimation`, `alex6511/AuxTender` and `alex6511/ValveGear`. You don't add entries or choose types for them. Each field shows the value that is written, or the default when nothing is written. Fill in the fields you need in step 5.
+In B&W 0.4.1 and later, the editor shows **Parameters** as fields for four Script Assets: `alex6511/FlexibleConnector`, `alex6511/DrivenAnimation`, `alex6511/AuxTender` and `alex6511/ValveGear`. You don't add entries or choose types for them. Each field shows the value that is written, or the default when nothing is written. Fill in the fields you need in step 5.
 
 - A key that has no field, such as a connector's `name`, is listed under **OtherParameters** in the same group, with its key, type and value.
 - When you save, the editor writes only the settings whose fields you changed. Every other key stays as it was written.
@@ -63,7 +63,7 @@ The three valve gear fields use degrees. Enter **Take Throw**, **Neutral Offset*
 | The old value returns when you leave a field | The editor could not save the text as a number. |
 | A quoted value such as `"30"` or `"NaN"` | The file contains text. Read the message above the fields, then enter a number of degrees. |
 
-Valve gear is a [future plan](/BellsAndWhistles-Docs/future-plans/valve-gear/). [Throw settings](/BellsAndWhistles-Docs/future-plans/valve-gear/#throw-settings) explains the three numbers.
+[Throw settings](/BellsAndWhistles-Docs/valve-gear/#throw-settings) explains the three numbers. The [valve gear guide](/BellsAndWhistles-Docs/valve-gear/) explains the three takes that **Forward**, **Neutral** and **Reverse** name.
 
 ## Tender bell
 
@@ -78,15 +78,15 @@ With that, Bells and Whistles already rings the tender bell with the locomotive'
 
 Set `enabled` under **Parameters**. Unticking the component's **Enabled** box doesn't do the same. Bells and Whistles then ignores the component, and the tender bell behaves as if the tender had no TenderBell component.
 
-**Unreleased.** In the in-game editor of development builds after 0.3.1, a TenderBell component that is off in `Definitions.json` is shown in the preview when the pack that holds the tender's definition has a `Data.rl`.
+In the in-game editor of B&W 0.4.1 and later, a TenderBell component that is off in `Definitions.json` is shown in the preview when the pack that holds the tender's definition has a `Data.rl`.
 
 ## Flexible connector
 
-**Unreleased.** In development builds after 0.3.1, these parameters are [fields](#fields-for-the-bw-script-assets): **Start** and **End** each have **Car**, a **Path** list, **Rotation** with X, Y and Z, and **Use Transform Rotation**. The table gives the types to choose in earlier versions.
+In B&W 0.4.1 and later, these parameters are [fields](#fields-for-the-bw-script-assets): **Start** and **End** each have **Car**, a **Path** list, **Rotation** with X, Y and Z, and **Use Transform Rotation**. The table gives the types to choose in earlier versions.
 
 | Parameter | Type | Meaning |
 | --- | --- | --- |
-| `start`, `end` | group, or text | Each end of the connector. As a group: `car` (text: `self`, `front`, `rear`, `a`, `b`, `tender` or `locomotive`), `path` (list of text: transform names from the car's main body), optional `rotation` (list of 3 decimals). As text: a path such as `Boiler/BranchPipeSocket_L` on the same car. |
+| `start`, `end` | group, or text | Each end of the connector. As a group: `car` (text: `self`, `front`, `rear`, `a`, `b`, `tender` or `locomotive`), `path` (list of text: transform names from the car's main body), optional `rotation` (list of 3 decimals), optional `useTransformRotation` (true/false). As text: a path such as `Boiler/BranchPipeSocket_L` on the same car. |
 | `preset` | text | `Hose`, `AirLine`, `Cable`, `RigidPipe`, `RigidSteamPipe` or `Chain`. |
 | `curve` | text | `linear`, `bezier` or `none`. |
 | `smoothing` | whole number | Render subdivisions per segment for `bezier`, 1 to 16. |
@@ -95,17 +95,17 @@ Set `enabled` under **Parameters**. Unticking the component's **Enabled** box do
 | `segments` / `axialSegments` | whole number | Simulated segments along the tube / faces around it. |
 | `stiffness`, `damping` | decimal | 0.0 to 1.0. |
 | `gravity`, `maxBendDegrees` | decimal | Downward pull; sharpest bend allowed between segments. |
-| `solverIterations` | whole number | Constraint passes per frame. |
+| `solverIterations` | whole number | Constraint passes per simulation step. |
 | `color` | text | `#rrggbb` or `#rrggbbaa`. |
 | `material` | text | `generated` (default) or `airHose` to borrow the car's air-hose material. |
 
 Every parameter except `start` and `end` is optional; the preset fills in the rest. [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#parameters) explains each one in more detail.
 
-**Unreleased.** A rotation you change while **Use Transform Rotation** isn't ticked is saved, with the box saved unticked. It isn't used until you tick the box. Set it back to zero and it is taken out again.
+In B&W 0.4.1 and later, a rotation you change while **Use Transform Rotation** isn't ticked is saved, with the box saved unticked. It isn't used until you tick the box. Set it back to zero and it is taken out again.
 
 ### A part on an articulated locomotive's engine set
 
-**Unreleased.** This needs a development build after 0.3.1.
+This needs B&W 0.4.1 or later.
 
 Enter `car` and each name in `path` by hand. The editor has no transform picker.
 
@@ -115,7 +115,7 @@ This is the text the game saves when you choose **EngineSet: …** in another co
 
 Typing `@engineSet:<identifier>` into `car` also works, for an engine set on the car that has the component. See [Parts on an articulated locomotive's engine set](/BellsAndWhistles-Docs/flexible-connectors/#parts-on-an-articulated-locomotives-engine-set).
 
-With Bells and Whistles installed, **Add Component** also lists **Flexible Connector**, in development builds after 0.3.1 as **Flexible Connector (pack needs B&W)**. That is the older component kind, with the settings as fields instead of parameters. A pack that uses it can't load its cars without Bells and Whistles, so use the Script component instead. In development builds after 0.3.1, the Script component has the same fields.
+With Bells and Whistles installed, **Add Component** also lists **Flexible Connector (pack needs B&W)**. In 0.3.1 and earlier, the entry is named **Flexible Connector**. That is the older component kind, with the settings as fields instead of parameters. A pack that uses it can't load its cars without Bells and Whistles, so use the Script component instead. In B&W 0.4.1 and later, the Script component has the same fields.
 
 ## Horn selector
 
@@ -139,7 +139,7 @@ Put this on the aux water car, not on the locomotive's own tender.
 | --- | --- | --- | --- |
 | `load` | text | `rr/water` | The load to pass forward. The aux car and the receiving tender or locomotive must both carry it. |
 
-Type the key as `load`, in lower case. The script matches the name exactly, so a `Load` entry is not read and the car shares `rr/water`. **Unreleased:** in development builds after 0.3.1, the **Load** field writes the key `load` for you. [Opt a car in](/BellsAndWhistles-Docs/aux-tender/#1-add-a-disabled-script-component-to-the-aux-car) says which versions warn about it.
+Type the key as `load`, in lower case. The script matches the name exactly, so a `Load` entry is not read and the car shares `rr/water`. In B&W 0.4.1 and later, the **Load** field writes the key `load` for you. [Opt a car in](/BellsAndWhistles-Docs/aux-tender/#1-add-a-disabled-script-component-to-the-aux-car) says which versions warn about it.
 
 The car also needs:
 
@@ -173,13 +173,13 @@ Do all three steps. They also keep the car loading cleanly for players without B
     }
     ```
 
-    `alex6511/aux-tender-api-v1` only exists when Bells and Whistles is installed. So the component turns on exactly when the script is there to run it.
+    `alex6511/aux-tender-api-v1` only exists when Bells and Whistles is installed. In B&W 0.4.1 and later, the auxiliary tender part must also have loaded. So the component turns on exactly when the script is there to run it.
 
     Keep the leading underscore in `_getDefinition`. Railroader 0.6.3 has no `getDefinition`, and a script that calls it stops with an error.
 
     When you save in the editor, your `Definitions.json` keeps the component disabled. That is what you want: `Data.rl` turns it on each time the game loads definitions.
 
-    The game doesn't run any pack's `Data.rl` in its editor. It logs `Data.rl doesn't run in the editor.` for each pack that has one. **Unreleased:** in development builds after 0.3.1, the editor's preview still shows the aux tender, because your pack has a `Data.rl`. See [Optional parts in the editor's preview](#optional-parts-in-the-editors-preview).
+    The game doesn't run any pack's `Data.rl` in its editor. It logs `Data.rl doesn't run in the editor.` for each pack that has one. In B&W 0.4.1 and later, the editor's preview still shows the aux tender, because your pack has a `Data.rl`. See [Optional parts in the editor's preview](#optional-parts-in-the-editors-preview).
 
 [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) describes what players then get: an **Auxiliary Tender** section in Customize (status, feed on/off, refill threshold, transfer rate, top-off button) and blue tints in the train strip.
 
@@ -187,7 +187,7 @@ Do all three steps. They also keep the car loading cleanly for players without B
 
 The game doesn't run any pack's `Data.rl` in its editor. A part that your `Data.rl` switches on is therefore off in the editor, and a part that `Data.rl` adds as a whole component isn't in the editor at all.
 
-**Unreleased change after 0.3.1.** If the pack contains `Data.rl`, the editor shows disabled valve gear, flexible connector, auxiliary tender, driven animation and tender bell scripts as active in the preview. Saving leaves them disabled in `Definitions.json`.
+In B&W 0.4.1 and later, if the pack contains `Data.rl`, the editor shows disabled valve gear, flexible connector, auxiliary tender, driven animation and tender bell scripts as active in the preview. Saving leaves them disabled in `Definitions.json`.
 
 The editor never runs `Data.rl`. Check in the game that the script enables the parts you intended. The message above **Enabled** reads "Off in Definitions.json. The editor doesn't run this pack's Data.rl, which can switch it on, so the preview shows it. Saving keeps it off."
 

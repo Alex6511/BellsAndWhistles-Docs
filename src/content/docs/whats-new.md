@@ -1,59 +1,83 @@
 ---
-title: "0.3.1 changes and native features"
+title: "What's new in 0.4.1"
 ---
 
-Bells and Whistles (B&W) 0.3.1 adds fuel supply options and fixes how the mod handles settings, scripts and reloaded models.
+Bells and Whistles (B&W) 0.4.1 adds variable valve gear, simulated steam plants with a working simpling valve, and a live tractive effort window. It also improves hoses and pipes, the in-game editor and the Relay scripting tools.
 
 | Check | Version |
 | --- | --- |
-| Minimum game version | Railroader 0.6.2, using the native mod system introduced for B&W in 0.3.0 |
-| Tested game build | Railroader 0.6.3 experimental build 26740326, including support for a relocated game home |
+| Minimum game version | Railroader 0.6.3. B&W 0.3.1 also accepted 0.6.2. |
+| Game build it was checked on | Railroader 0.6.3 experimental build 26740326 |
 
-The maintainer confirmed earlier in-game testing of 0.3.0. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) separates those results from the final 0.3.1 checks. Testing with multiple players remains open.
-
-If you play Railroader 2025.1, the combined package won’t work with that version.
+[Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the checks. Testing with multiple players remains open.
 
 | Your situation | Next step |
 | --- | --- |
 | First installation | [Install B&W and check a feature](/BellsAndWhistles-Docs/installing/#install-the-mod) |
-| Replacing an older mod | [Protect your save and check pack requirements](/BellsAndWhistles-Docs/migration/#before-you-change-mods) |
-| Adding an oil or wood supply | [Adapt the 0.3.1 examples](/BellsAndWhistles-Docs/feature-examples/) |
+| Moving from 0.3.x, a preview build or an older standalone mod | [Protect your save and check pack requirements](/BellsAndWhistles-Docs/migration/#before-you-change-mods) |
+| Making or updating a pack | [Get the Developer Kit](/BellsAndWhistles-Docs/installing/#what-is-in-each-download) and [see what to change](/BellsAndWhistles-Docs/migration/#updating-native-030-packs) |
 
-## Native authoring
+## New for players
 
-- **Native pack:** the package identifier (ID) is `alex6511/bells-and-whistles`. B&W no longer uses Unity Mod Manager or requires Library of Stuff.
-- **Script carriers:** connectors, tender-bell settings and other feature declarations use the game's native Script component and its parameters.
-- **Legacy connector kind:** `kind: "FlexibleConnector"` remains supported, including older array-form component data. Packs using that custom kind must require B&W.
-- **Legacy bell routing:** the `[BellsAndWhistles:HeadlightDirection]` and `[TenderBells:HeadlightDirection]` tokens remain recognized.
+Valve gear, steam plants and other equipment features come from your content packs. You see them on a locomotive whose pack includes them.
 
-## Features in 0.3.0
+- **Valve gear that follows the reverser.** Move the reverser, and the rods change their motion between full reverse, mid-gear and full forward. You need only B&W and a locomotive pack that has the feature.
+- **Steam plants and simpling.** B&W can simulate the boiler, fire, receivers and cylinders that a locomotive pack describes. In **Customize**, the **Steam plant** section shows live readings and lets you set the simpling valve, firing, feedwater, cylinder cocks and auxiliaries. If the plant has a separate high-pressure exhaust, each engine set has its own beat in simple working. [Operate the simpling valve](/BellsAndWhistles-Docs/simpling-operation/)
+- **Live tractive effort.** Enter `/bwte` in the console to see the pulling force and wheel slip of the selected locomotive, with a row for each engine set. It works on locomotives without a B&W steam plant too. [Watch live tractive effort](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort)
+- **Calmer hoses and pipes that cost less.** A connector comes to rest after its cars stop, and connectors farther from the camera are drawn with less detail. They hang the same at every frame rate and stay in place when a model reloads. [How a connector works](/BellsAndWhistles-Docs/flexible-connectors/#how-a-connector-works)
+- **One failed feature no longer stops the mod.** If a feature can't start, the rest of B&W still runs. The mod's log names what is missing and why.
+- **Safer gear volume settings.** If the settings file is damaged, B&W uses its last backup. [If the settings file is damaged](/BellsAndWhistles-Docs/geared-steam/#if-the-settings-file-is-damaged)
 
-- [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) drives clips from car speed or locomotive controls and native demand rates. Its guide includes the Better Rolling Stock field mapping.
-- [Horn and Whistle](/BellsAndWhistles-Docs/horn-and-whistle/) lets a locomotive carry both instruments, choose one in Customize and use that selection for Auto Engineer crossing signals.
-- [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) transfer water toward the locomotive, with host-owned transfers, player controls and train-strip status colors.
-- [Custom component kinds](/BellsAndWhistles-Docs/component-kinds/) give pack-owned Relay scripts typed fields and editor entries.
+Your horn choice and auxiliary tender settings carry over from 0.3.x saves.
 
-## Combined integrations in 0.3.0
+## New for pack authors
 
-- [Geared Steam](/BellsAndWhistles-Docs/geared-steam/) adds definition-bound geared profiles, performance and response tuning, chuff timing, native mechanical-audio references and per-car local volume. Retained but inactive settings are identified in the guide.
-- [Oil and wood firing](/BellsAndWhistles-Docs/alternative-firing/) adds fixed Bunker-C or wood declarations, distinct fuel/water accounting and guarded migration of known compatible legacy load IDs.
-- [Fuel storage and outlets](/BellsAndWhistles-Docs/fuel-services/) connect authored props to finite industry stock or explicitly infinite supplies. They respect stock, target capacity, rate, reach, speed and ownership settings.
-- [Relay application programming interfaces (APIs)](/BellsAndWhistles-Docs/relay-api/) provide definition helpers, state queries, disposable observers, local audio volume and supported car/facility controls.
+| Feature | What you can do | Guide |
+| --- | --- | --- |
+| Variable valve gear | Record three takes in Blender with the add-on, then assign, preview and apply them in Unity with the companion. Adjust the throw in the game's editor. | [Part 1 · Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/), [Part 2 · Unity and Railroader](/BellsAndWhistles-Docs/valve-gear-a19/), [Reference](/BellsAndWhistles-Docs/valve-gear/) |
+| Steam plants | Describe a boiler, its firing, receivers, valves and cylinders for your locomotive, including simpling and a separate high-pressure exhaust. | [Steam plants](/BellsAndWhistles-Docs/steam-plants/) |
+| Simpling from a script | Read a plant and request simple or compound working. | [`BWSteamPlant`](/BellsAndWhistles-Docs/steam-plants/#read-and-control-the-plant-from-a-script) |
+| Connectors on articulated locomotives | Attach an end to a part on an additional engine set with `@engineSet:<identifier>`. | [Parts on an articulated locomotive's engine set](/BellsAndWhistles-Docs/flexible-connectors/#parts-on-an-articulated-locomotives-engine-set) |
+| Connector settings | Leave a value to the preset in either component form. The log names each setting that can't be used as written. | [Leave a parameter to the preset](/BellsAndWhistles-Docs/flexible-connectors/#leave-a-parameter-to-the-preset) |
+| In-game editor | Fill in fields instead of typing parameter names for the flexible connector, driven animation, valve gear and auxiliary tender scripts. See parts that `Data.rl` switches on in the preview. | [Fields for the B&W Script Assets](/BellsAndWhistles-Docs/editor-authoring/#fields-for-the-bw-script-assets) |
+| Optional parts | Check a marker for each feature, so your pack loads without B&W and logs no warnings. | [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional) |
+| Driven animations | The `reverser` input follows the cab lever on a steam locomotive, so parts move together with the lever and the valve gear. | [How the output is worked out](/BellsAndWhistles-Docs/driven-animation/#how-the-output-is-worked-out) |
+| Relay | Build valve gear and steam plant declarations and observe valve gear. Every successful control now returns `value`, and failures use a fixed set of error codes. | [Relay APIs](/BellsAndWhistles-Docs/relay-api/) |
 
-The mechanical loop uses an author-supplied AudioClip; the original Geared Steam recording is not bundled. Coal towers do not become oil or wood outlets. Runtime application programming interfaces (APIs) do not switch profiles or firing types.
+B&W now logs a warning when a parameter name of a geared, firing, fuel or auxiliary tender component is written in the wrong letter case. It isn't read in any version.
 
 ## Changes in 0.3.1
 
-B&W reads your gear preferences from the game home selected in Railroader 0.6.3. It falls back to the older way of locating the folder when necessary.
+- [Buy Bunker-C](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader) at interchanges that supply diesel. The default price is $0.27 a gallon. Loader examples show oil and wood receiving, storage and locomotive outlets.
+- Gear preferences are read from the game home you selected in Railroader 0.6.3.
+- Inline scripts in packs that require B&W can import its Relay modules.
+- Fuel outlets find every native fuel target on a car.
+- Driven Animation scripts keep working after the model reloads.
+- Connectors and tender bells detach when a coupler opens.
 
-The final 0.3.1 dynamic-link library (DLL) passed 8,518 offline tests, 13 executable integration checks and 430 in-game checks on build 26740326. The offline suite skipped 16 existing cases. In-game tests covered the moving Climax’s sound, custom clips, world and model reloads, Relay scripts, firing, finite facilities, fuel supply and the editor operations listed in the test record.
+## Features in 0.3.0
 
-The follow-up also adds Bunker-C purchase destinations alongside native diesel interchange suppliers, with a default $0.27/gallon price and native handling/return behavior. [Oil and wood loader examples](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader-unreleased-follow-up) show freight receiving, finite storage and locomotive outlets. Wood uses existing `rr/pulpwood` providers. New data-only Relay helpers support receiving declarations and later-authored interchanges.
+B&W 0.3.0 was the first version for Railroader's native mod system.
 
-Version 0.3.1 fixes relocated-home geared settings, inline Relay imports in dependent packs, native fuel-target discovery, Driven Animation Script lifetime, and connector/bell detachment when couplers open. These fixes are not in the 0.3.0 download. See [runtime validation](/BellsAndWhistles-Docs/runtime-validation/) for the scope and limits of these results.
+- [Driven Animation](/BellsAndWhistles-Docs/driven-animation/) plays clips from car speed, locomotive controls or consumption rates.
+- [Horn and Whistle](/BellsAndWhistles-Docs/horn-and-whistle/) lets a locomotive carry both instruments. The one you choose also sounds the Auto Engineer's crossing signals.
+- [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) transfer water toward the locomotive.
+- [Custom component kinds](/BellsAndWhistles-Docs/component-kinds/) give a pack's own Relay scripts typed fields in the editor.
+
+## Combined integrations in 0.3.0
+
+- [Geared Steam](/BellsAndWhistles-Docs/geared-steam/) sets performance, response, chuff timing and mechanical audio for a geared locomotive. You supply the gear recording.
+- [Oil and wood firing](/BellsAndWhistles-Docs/alternative-firing/) lets a locomotive burn Bunker-C or wood.
+- [Fuel storage and outlets](/BellsAndWhistles-Docs/fuel-services/) refill locomotives from industry stock or an infinite supply. Coal towers do not become oil or wood outlets.
+- [Relay APIs](/BellsAndWhistles-Docs/relay-api/) read and control these features from a script.
+
+## Native authoring
+
+- **Package identifier:** `alex6511/bells-and-whistles`, since 0.3.0. B&W needs neither Unity Mod Manager nor Library of Stuff.
+- **Script carriers:** feature declarations use the game's native Script component and its parameters.
+- **Older connector kind:** `kind: "FlexibleConnector"` still works, including the older array form of components. A pack that uses it must require B&W.
+- **Older bell tokens:** `[BellsAndWhistles:HeadlightDirection]` and `[TenderBells:HeadlightDirection]` in a bell's name still work.
 
 ## Upgrade content
 
-Follow [Migrating to 0.3.1](/BellsAndWhistles-Docs/migration/) for provider replacement, dependencies, saved loads and audio references. A native Script carrier may still require B&W for its intended gameplay behavior. Unconditional imports of B&W modules require it too.
-
-Use [Installing](/BellsAndWhistles-Docs/installing/) for player setup and [Versions and audits](/BellsAndWhistles-Docs/versions/) for the frozen documentation attached to a release.
+[Migrating to 0.4.1](/BellsAndWhistles-Docs/migration/) covers dependencies, saved loads, replaced mods and the changes an existing pack may need. Use the version menu to open the guides for an older release.

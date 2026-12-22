@@ -2,7 +2,7 @@
 title: Geared Steam
 ---
 
-Geared Steam lets authors set how a steam locomotive pulls, responds to the controls and sounds. Bells and Whistles (B&W) introduced it in **0.3.0**. Use the [guide for your installed version](/BellsAndWhistles-Docs/versions/).
+Geared Steam lets authors set how a steam locomotive pulls, responds to the controls and sounds. Bells and Whistles (B&W) has had it since **0.3.0**.
 
 | You want to change | Where to start |
 | --- | --- |
@@ -10,7 +10,7 @@ Geared Steam lets authors set how a steam locomotive pulls, responds to the cont
 | Chuff timing or gear sound | [Compare the coal example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L4-L33) with the [custom audio example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L248-L280) |
 | How loud the gears sound for you | [Change the gear volume](#change-the-gear-volume) |
 
-This changes locomotive behavior. Require `alex6511/bells-and-whistles >=0.3.0` and `rr/game >=0.6.2` in your pack. See [migration](/BellsAndWhistles-Docs/migration/) before replacing a standalone Geared Steam provider.
+This changes locomotive behavior. Require `alex6511/bells-and-whistles >=0.3.0` in your pack. B&W 0.4.1 itself needs Railroader 0.6.3 or later. See [migration](/BellsAndWhistles-Docs/migration/) before replacing a standalone Geared Steam provider.
 
 ## Change the gear volume
 
@@ -59,7 +59,9 @@ The numbers are an authoring example, not a historical specification. Replace th
 
 `profile` is required. A supplied `identity.definitionId` must match the locomotive receiving the component; when omitted, the carrier reader fills in that definition’s identifier (ID). Types are `Shay`, `Heisler`, `Climax` and `OtherGeared`. Do not add several GearedSteam carriers to one definition.
 
-**Unreleased.** The carrier's two parameter names, `profile` and `assetPack`, are matched exactly, in every version: `assetPack`, not `AssetPack`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+Don't combine Geared Steam with a [steam plant](/BellsAndWhistles-Docs/steam-plants/) on one locomotive. The steam plant leaves alone any locomotive that has a GearedSteam component, even one that is switched off.
+
+The carrier's two parameter names, `profile` and `assetPack`, are matched exactly: `assetPack`, not `AssetPack`. A name in the wrong case is not read. B&W 0.4.1 logs a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
 ## Profile settings
 
@@ -77,16 +79,16 @@ The nested profile accepts schema `1.0` and `1.1`. Use `1.1` for new declaration
 
 Consumption fields include `coalConsumptionMultiplier` and `waterConsumptionMultiplier` (both 1), `lowSpeedSteamDemandBias` and `highEffortConsumptionBias` (both 0), `idleCoalBurnPerHour` and `idleWaterUseGallonsPerHour` (both 0), and `consumptionUsesPublishedTEReference` (true). Fuel-type conversion is a separate [Alternative Firing](/BellsAndWhistles-Docs/alternative-firing/) declaration.
 
-Values are normalized to the implementation's allowed ranges before the profile is used. For example, historical maximum speed is clamped to 4–40 mph and cylinder count to 1–8. An explicit tractive-effort curve needs at least two points with strictly ascending, distinct speeds. Check diagnostics after editing; accepting a field does not guarantee that an out-of-range value was retained.
+Values are normalized to the implementation's allowed ranges before the profile is used. For example, historical maximum speed is clamped to 4–40 mph and cylinder count to 1–8. An explicit tractive-effort curve needs at least two points with strictly ascending, distinct speeds.
 
-**Unreleased.** Development builds after 0.3.1 log a warning for each setting they don't use as written. The profile still loads, with the same values as in 0.3.1. Each warning names the profile's source, the setting, and the value used. Bells and Whistles warns about:
+B&W 0.4.1 logs a warning for each setting that it doesn't use as written, so check the log after editing. The profile still loads, with the same values as in 0.3.1. Each warning names the profile's source, the setting, and the value used. Bells and Whistles warns about:
 
 - A number outside its allowed range. The warning gives the range.
 - A `chuffTiming.mode` other than `Stock` or `EngineBased`. Stock is used.
 - An `audio.gearRolloffMode` other than `Linear` or `Logarithmic`. Logarithmic is used.
-- An `audio.gearMaxPitch` that isn't above `audio.gearMinPitch`. It is raised just above the minimum.
+- An `audio.gearMaxPitch` that isn't more than 0.01 above `audio.gearMinPitch`. The minimum plus 0.05 is used.
 
-A value that isn't a number still makes the whole profile unusable. The log now names that setting.
+A value that isn't a number makes the whole profile unusable. The log names that setting.
 
 ### Retained fields that do not change behavior
 
@@ -124,8 +126,7 @@ Additional audio defaults are `chuffRateMultiplier: 1`, `chuffSmoothness: 1`, `c
 
 The slider covers **0% to 300%**. Relay scripts use a value from **0 to 3**, with **1** for normal volume. The multiplayer save doesn’t store this preference.
 
-- **0.3.1** stores the setting in `ModSettings\bells-and-whistles-geared.json` under your selected Railroader home. The usual home is `Documents\Railroader`. If the new file is missing, B&W imports compatible settings from `geared-steam.json` in that home’s `ModSettings` folder. It leaves the old file intact.
-- **0.3.0** always uses the normal Documents path. See the [0.3.1 settings fix](/BellsAndWhistles-Docs/runtime-validation/) for the change.
+B&W stores the setting in `ModSettings\bells-and-whistles-geared.json` under your selected Railroader home. The usual home is `Documents\Railroader`. If neither this file nor its backup exists, B&W imports compatible settings from `geared-steam.json` in the same `ModSettings` folder. It leaves the old file intact. B&W 0.3.0 always uses the normal Documents path.
 
 ## Existing profiles
 
@@ -133,6 +134,8 @@ Enabled native packs can still supply `*.gearedsteam.json` sidecars, including t
 
 Use [BWAuthoring](/BellsAndWhistles-Docs/relay-api/#definition-time-helpers) to generate declarations in `Data.rl`, and [BWGeared](/BellsAndWhistles-Docs/relay-api/#runtime-modules) to read state or change local volume.
 
-## Local settings recovery in the development build
+<span id="local-settings-recovery-in-the-development-build"></span>
 
-If B&W cannot read its primary settings file, it tries the last B&W backup in the same game home. If both files are unreadable, the session starts with defaults. Loading or closing that session preserves the files. Saving a changed preference preserves the damaged primary separately.
+## If the settings file is damaged
+
+When B&W 0.4.1 can't read `bells-and-whistles-geared.json`, it uses the last backup, `bells-and-whistles-geared.json.bak`, in the same folder. If it can't read the backup either, the session starts with defaults. Loading or closing that session leaves both files as they are. When you next change a setting, B&W keeps the damaged file under a name that contains `.damaged-` and writes a new one.

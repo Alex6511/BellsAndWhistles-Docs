@@ -14,14 +14,12 @@ Use Bells and Whistles (B&W) to add a feature to a locomotive, car or fuel facil
 
 For scripts, use [Relay](/BellsAndWhistles-Docs/relay-api/), Railroader’s scripting language. [Choose an example to adapt](/BellsAndWhistles-Docs/feature-examples/) for a pack you already own.
 
-These development guides document **0.3.1**. This version keeps the 0.3.0 authoring interfaces and adds Bunker-C interchange purchases, wood and oil receiving examples, and related Relay helpers.
+These guides describe **B&W 0.4.1**. Compared with 0.3.1, it adds variable valve gear, steam plants with a simpling valve, and a marker for each optional feature. Packs written for 0.3.0 or 0.3.1 keep their component formats.
 
 ## Pick a feature
 
-**B&W valve gear · 0.4.1 Preview 4 · Unreleased**
-
-[Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) → [Part 2 · Connect them in Unity and test in Railroader](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/)
-
+- Variable valve gear, new in 0.4.1: move the rods and levers with the reverser as the wheels turn. Start with [Part 1 · Export the takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/), then [Part 2 · Connect them in Unity and test in Railroader](/BellsAndWhistles-Docs/valve-gear-a19/). The [valve gear reference](/BellsAndWhistles-Docs/valve-gear/) has the details.
+- [Steam plants](/BellsAndWhistles-Docs/steam-plants/), new in 0.4.1: describe the boiler, cylinders and valves of a compound locomotive, so B&W simulates its steam and the player can work the [simpling valve](/BellsAndWhistles-Docs/simpling-operation/).
 - [Tender Bells](/BellsAndWhistles-Docs/tender-bells/): ring the `Bell` component on a steam locomotive's tender together with the locomotive's bell. Optionally, the locomotive's headlights pick one bell to ring.
 - [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/): draw simulated hoses, cables and semi-rigid pipes between named transforms on one car or on coupled cars.
 - [Driven Animation](/BellsAndWhistles-Docs/driven-animation/): play an animation clip driven by a car's speed or a locomotive's throttle, reverser, fuel use or water use.
@@ -35,15 +33,26 @@ These development guides document **0.3.1**. This version keeps the 0.3.0 author
 
 To set up features in Railroader's in-game car editor instead of editing `Definitions.json`, see the [In-game editor guide](/BellsAndWhistles-Docs/editor-authoring/).
 
+To check a steam locomotive's pulling force while you drive it, enter `/bwte` in the game's console. See [Watch live tractive effort](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort).
+
+## Get the Developer Kit
+
+Download `BellsAndWhistles-v0.4.1-Developer-Kit.zip` from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). You need it to add valve gear. To export takes from Blender 4.2 or later, also download the add-on, `bw_valve_gear_takes.zip`. To test your pack, [install the mod](/BellsAndWhistles-Docs/installing/#install-the-mod). Players only need the mod.
+
+| In the kit | Use it to |
+| --- | --- |
+| `Start here.txt` | Find the right file for your task. |
+| `Companion/com.alex6511.bells-and-whistles.valve-gear` | Set up valve gear in Unity and choose whether your pack [also loads without B&W](/BellsAndWhistles-Docs/valve-gear/#bw-parts-in-this-pack). The package version reads `0.4.1-preview.4`. That is the right one for B&W 0.4.1. |
+| `Author Starter` | Practise recording the takes in Blender and connecting them in Unity. In Blender 4.2.0, open the copy of the practice file in the `Blender 4.2.0` folder. |
+| `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` | [Practise rigging valve gear](/BellsAndWhistles-Docs/valve-gear-rig/). |
+| `Practice Locomotives` | Try finished valve gear in the game. |
+
 ## What a carrier is
 
-A *carrier* is a native `Script` component pointing to a B&W export, with settings under `parameters`. The feature exports are `alex6511/FlexibleConnector`, `alex6511/DrivenAnimation`, `alex6511/TenderBell`, `alex6511/HornSelector`, `alex6511/AuxTender`, `alex6511/GearedSteam`, `alex6511/AlternativeFiring`, `alex6511/FuelStorage` and `alex6511/FuelOutlet`.
-
-The way you enable a carrier depends on the feature.
+A *carrier* is a native `Script` component pointing to a B&W export, with settings under `parameters`. The feature exports are `alex6511/ValveGear`, `alex6511/SteamPlant`, `alex6511/FlexibleConnector`, `alex6511/DrivenAnimation`, `alex6511/TenderBell`, `alex6511/HornSelector`, `alex6511/AuxTender`, `alex6511/GearedSteam`, `alex6511/AlternativeFiring`, `alex6511/FuelStorage` and `alex6511/FuelOutlet`. Write the names exactly like this. In the wrong letter case the part does nothing; B&W 0.4.1 logs a warning with the right spelling.
 
 - B&W reads `HornSelector` even when it is disabled.
-- For an optional `AuxTender`, `DrivenAnimation` or connector, check the [marker for your version](#make-bw-parts-optional) before you enable the script.
-- Enable the other carriers for them to run.
+- Every other carrier runs only while it is enabled. If your pack should also load without B&W, ship it disabled and [switch it on behind its marker](#make-bw-parts-optional).
 
 Using the game’s `Script` format alone does not make a dependency optional.
 
@@ -57,12 +66,22 @@ Add `alex6511/bells-and-whistles` to your pack's `Info.json`. The entry you need
 | Horn and Whistle (with or without a carrier) | `optional` (recommended) | Your locomotive still loads, but only one of its two instruments sounds. A `HornSelector` carrier shipped disabled logs nothing. |
 | The legacy `"kind": "FlexibleConnector"` | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
 | [Driven Animation as a disabled Script](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional) | Use the load-order hint and the marker check below. | The car loads without the extra animation. |
+| [Valve gear as a disabled Script](/BellsAndWhistles-Docs/valve-gear/#optional-activation-and-ordinary-fallback) | Use the load-order hint and the marker check below. The Unity companion writes both. | The wheels and rods play the locomotive's ordinary driver animation. |
+| [A steam plant as a disabled Script](/BellsAndWhistles-Docs/steam-plants/) | Use the load-order hint and the marker check below. | The locomotive runs on the game's own steam physics. |
 | Driven Animation, as the `alex6511.DrivenAnimation` kind | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. |
 | Your own component kinds | `required` | The game can't read your pack's `Definitions.json`, so none of its definitions load. Listing Bells and Whistles as `required` shows players a clear missing-mod message instead. [Before you choose this](/BellsAndWhistles-Docs/component-kinds/#before-you-choose-this) lists the costs. |
 | Geared Steam, Alternative Firing, fuel facilities or B&W Relay module imports | `required` | The intended gameplay behavior or imported module is unavailable. |
 | An aux tender using only the optional marker pattern | No B&W dependency. Add a load-order hint instead. | The car loads as a plain water car, with no warnings. [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) shows the full setup. |
 
-If any feature requires B&W, list it as required for the whole pack. Use `>=0.3.1` for the new fuel supply helpers or fixes that depend on 0.3.1. Importing a B&W Relay module makes B&W a requirement even if a component starts disabled.
+If any feature requires B&W, list it as required for the whole pack. Ask for the oldest version that has what you use:
+
+| Your pack uses | Version |
+| --- | --- |
+| Valve gear or a steam plant, including their Relay functions | `>=0.4.1` |
+| The Relay helpers `addBunkerCInterchanges` and `fuelReceiver`, or Driven Animation as a `Script` | `>=0.3.1` |
+| Anything else on this page | `>=0.3.0` |
+
+B&W 0.4.1 itself needs `rr/game >=0.6.3`. Importing a B&W Relay module makes B&W a requirement even if a component starts disabled.
 
 Tender Bells works with just a `Bell` component on the tender. You need a carrier only to change the routing, or to stop Bells and Whistles from driving that tender's bells.
 
@@ -99,7 +118,7 @@ Copy the entry that matches your pack:
 </TabItem>
 
 
-<TabItem label="Aux tender load-order hint">
+<TabItem label="Load-order hint">
 
 
 ```json title="Info.json"
@@ -121,7 +140,7 @@ A pack can load cleanly both with and without Bells and Whistles. For that, writ
 
     ```text title="Scripts/Data.rl"
     func modifyDefinitions(definitions) {
-        if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+        if definitions._getDefinition("alex6511/flexible-connector-api-v1") != null {
             definitions.merge("yourname/your-locomotive", {
                 "definition": { "components": { "oil-line-front": { "enabled": true } } }
             })
@@ -129,27 +148,36 @@ A pack can load cleanly both with and without Bells and Whistles. For that, writ
     }
     ```
 
+    In this example `oil-line-front` is a flexible connector. For another part, use its marker from the table below.
+
     If your pack already has a `modifyDefinitions` function, copy only the `if` block into it. Keep unrelated changes outside that block. See the [water car example](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl).
 3. In `Info.json`, add the load-order hint from the tab above, so your pack loads after Bells and Whistles and the check can see the marker. Without it, a pack whose identifier sorts before `alex6511` can load first and never see the marker.
 
-| Marker | When it exists | Check it before switching on |
-| --- | --- | --- |
-| `alex6511/aux-tender-api-v1` | Up to 0.3.1: whenever Bells and Whistles is installed. Unreleased: in development builds, only after the aux tender part has loaded. | An auxiliary tender. On 0.3.1 you can also use it for a [driven animation](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional) or a flexible connector. See [Auxiliary Tenders](/BellsAndWhistles-Docs/aux-tender/) and [Flexible Connectors](/BellsAndWhistles-Docs/flexible-connectors/#make-connectors-optional-with-no-warnings). |
-| `alex6511/flexible-connector-api-v1` | Unreleased: in development builds, only after flexible connectors have loaded. | A flexible connector. With B&W 0.3.1 and earlier, check the aux tender marker instead. |
-| `alex6511/driven-animation-api-v1` | Unreleased: in development builds, only after driven animation has loaded. | A driven animation in the `Script` form. |
-| `alex6511/tender-bell-api-v1` | Unreleased: in development builds, only after tender bells have loaded. | A TenderBell carrier. |
-| `alex6511/valve-gear-api-v1` | Unreleased: in development builds, only after the valve gear part of Bells and Whistles has loaded. | Valve gear. The editor companion's **Apply** writes this check for you; see [the valve gear proposal](/BellsAndWhistles-Docs/future-plans/valve-gear/#optional-activation-and-ordinary-fallback). |
-| `alex6511/steam-plant-api-v1` | Unreleased: in development builds with the steam plant. | A steam plant; see [Operating the simpling valve](/BellsAndWhistles-Docs/future-plans/simpling-operation/). |
+In B&W 0.4.1, each marker exists only while its own feature has loaded. If one feature can't start, its marker is missing and your part stays off.
 
-**Unreleased.** In the Unity project, the development editor companion does these steps for you: see [B&W parts in this pack](/BellsAndWhistles-Docs/future-plans/valve-gear/#bw-parts-in-this-pack).
+| Marker | Check it before switching on |
+| --- | --- |
+| `alex6511/valve-gear-api-v1` | Valve gear. The Unity companion's **Apply** writes this check for you. See [Optional activation and ordinary fallback](/BellsAndWhistles-Docs/valve-gear/#optional-activation-and-ordinary-fallback). |
+| `alex6511/steam-plant-api-v1` | A [steam plant](/BellsAndWhistles-Docs/steam-plants/). |
+| `alex6511/aux-tender-api-v1` | An [auxiliary tender](/BellsAndWhistles-Docs/aux-tender/). |
+| `alex6511/flexible-connector-api-v1` | A [flexible connector](/BellsAndWhistles-Docs/flexible-connectors/#make-connectors-optional-with-no-warnings). |
+| `alex6511/driven-animation-api-v1` | A [driven animation](/BellsAndWhistles-Docs/driven-animation/#keep-the-animation-optional) in the `Script` form. |
+| `alex6511/tender-bell-api-v1` | A [TenderBell carrier](/BellsAndWhistles-Docs/tender-bells/#routing-with-the-tenderbell-carrier). |
+| `alex6511/geared-steam-api-v1` | A GearedSteam carrier. |
+| `alex6511/alternative-firing-api-v1` | An AlternativeFiring carrier. Packs that burn oil or wood should still require B&W: without it, the game looks for coal. |
+| `alex6511/fuel-service-api-v1` | A FuelStorage or FuelOutlet carrier. |
+
+**To support B&W 0.3.1 as well,** check `alex6511/aux-tender-api-v1` for an auxiliary tender, a flexible connector or a driven animation. It is the only marker 0.3.1 has, and there it exists whenever B&W is installed. With any other marker, the part stays off on 0.3.1.
+
+The Unity companion in the [Developer Kit](#get-the-developer-kit) can do these steps for you. See [B&W parts in this pack](/BellsAndWhistles-Docs/valve-gear/#bw-parts-in-this-pack).
 
 Keep these points in mind:
 
 - **Check the component kind before making B&W optional.** The game needs B&W to read `alex6511.DrivenAnimation` and the legacy `FlexibleConnector` kind. Without B&W, either kind prevents the game from loading any definitions in the pack’s `Definitions.json`, even if you turn the component off. For optional support, use `Script` with Script Asset `alex6511/DrivenAnimation` or `alex6511/FlexibleConnector`.
 - **Don't switch the part on by hand.** If you set `"enabled": true` in `Definitions.json` on a part that `Data.rl` switches on, players without Bells and Whistles get an error for that component, because the game then builds it and can't find its script.
-- **The game's editor doesn't run `Data.rl`.** A part that `Data.rl` adds as a whole component isn't in the editor, so you can't see or edit it there. A part written switched off in `Definitions.json` is in the editor. Unreleased: in development builds after 0.3.1, the editor's preview shows it, and saving keeps it off. See [Optional parts in the editor's preview](/BellsAndWhistles-Docs/editor-authoring/#optional-parts-in-the-editors-preview).
+- **The game's editor doesn't run `Data.rl`.** A part that `Data.rl` adds as a whole component isn't in the editor, so you can't see or edit it there. A part written switched off in `Definitions.json` is in the editor. In B&W 0.4.1, the preview shows valve gear, flexible connectors, aux tenders, driven animations and tender bells as switched on when the pack has a `Data.rl`. Other parts stay off there. Saving keeps all of them off in the file. See [Optional parts in the editor's preview](/BellsAndWhistles-Docs/editor-authoring/#optional-parts-in-the-editors-preview).
 - **Keep the valve gear component where Apply writes it.** If you move it into `Data.rl` as a whole component and then run **Apply** again, Apply writes it into `Definitions.json` again. With Bells and Whistles, the section then has two valve gear declarations, and the runtime rejects them as duplicates.
 
 ## Object and array forms of components
 
-Most component examples on this site use the Railroader 0.6.0 object form of `definition.components`. In that form, `components` is an object, and each key is a component id, such as `"tender-bell"`. The older array form is still accepted by the component reader; that is data-format compatibility, not support for running B&W 0.3.0 on Railroader 2025.1. `BWAuthoring.add` expects object-form components.
+Most component examples on this site use the Railroader 0.6.0 object form of `definition.components`. In that form, `components` is an object, and each key is a component id, such as `"tender-bell"`. The older array form is still accepted by the component reader; that is data-format compatibility, not support for running B&W on Railroader 2025.1. `BWAuthoring.add` expects object-form components.

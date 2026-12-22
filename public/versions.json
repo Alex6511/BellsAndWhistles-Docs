@@ -1,14 +1,28 @@
 {
   "schemaVersion": 1,
   "current": {
-    "version": "0.3.1",
-    "label": "0.3.1 (development)",
+    "version": "0.4.1",
+    "label": "0.4.1 (development)",
     "status": "development",
     "path": "/BellsAndWhistles-Docs/",
-    "railroader": ">=0.6.2; current compatibility qualification on 0.6.3 experimental build 26740326",
-    "validation": "Final 0.3.1 DLL: 8,518 offline tests, 13 executable integration checks and 430 native assertions passed on 2026-11-17. Sixteen existing skips; real multiplayer remains unqualified. See runtime-validation for editor and other scope limits."
+    "railroader": ">=0.6.3; checked on 0.6.3 experimental build 26740326",
+    "validation": "Final 0.4.1 DLL: 11,407 core tests, 1,511 geared tests, 146 feature checks and 104 Mono parity cases passed, with 14 native curve/reload and 18 author audio checks in the game player, on 2026-12-22. Sixteen existing skips; the maintainer tested the release candidate in-game. Real multiplayer remains unqualified; see runtime-validation for scope."
   },
   "releases": [
+    {
+      "version": "0.4.1",
+      "tag": "v0.4.1",
+      "product": "BellsAndWhistles",
+      "slug": "0.4.1",
+      "label": "0.4.1 (prerelease)",
+      "channel": "prerelease",
+      "path": "/BellsAndWhistles-Docs/0.4.1/",
+      "railroader": "Railroader >=0.6.3; qualified on 0.6.3 experimental build 26740326",
+      "validation": "Final DLL: 11,407 core tests, 1,511 geared tests, 146 feature checks and 104 Mono parity cases passed, with 14 native curve/reload and 18 author audio checks in the game player; 16 existing skips. The maintainer tested the release candidate in-game. Real multiplayer remains unqualified; see runtime-validation for scope.",
+      "frozen": true,
+      "revision": 1,
+      "sha256": "ac34980e2d12f83ffc6ea6212a89e99dc14a979a69ef786e630e8bf745f2ce0b"
+    },
     {
       "version": "0.3.1",
       "tag": "v0.3.1",

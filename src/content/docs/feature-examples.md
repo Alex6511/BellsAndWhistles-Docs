@@ -25,7 +25,9 @@ The downloadable pack requires **B&W 0.3.1 or later**. If you use 0.3.0, open it
 
 The definitions cover geared coal, geared oil with a separate tender, wood with a separate tender, an oil tank engine, finite oil and wood facilities, and author-supplied audio. The inspector covers geared, firing, connectors, bells, auxiliary tenders, Driven Animation and Horn/Whistle. Facility inspection uses `BWFuelService`; see the [settings and application programming interface (API) coverage table](/BellsAndWhistles-Docs/settings-api-coverage/).
 
-The receiving examples connect interchange-bought `toolshed/bunker-c` and provider-sourced `rr/pulpwood` to finite native stock. The [adaptation notes](/BellsAndWhistles-Docs/feature-examples/README.md) cover track locations, freight waybills, separate prop placement, capacities, day-versus-second rates and outlet servicing. The new oil purchase path requires B&W 0.3.1 or later.
+The receiving examples connect interchange-bought `toolshed/bunker-c` and provider-sourced `rr/pulpwood` to finite native stock. The [adaptation notes](/BellsAndWhistles-Docs/feature-examples/README.md) cover track locations, freight waybills, separate prop placement, capacities, day-versus-second rates and outlet servicing. The oil purchase path requires B&W 0.3.1 or later.
+
+These templates don't include valve gear or a steam plant, which need B&W 0.4.1. Start with the [valve gear guide](/BellsAndWhistles-Docs/valve-gear-quick-start/) or [Steam plants](/BellsAndWhistles-Docs/steam-plants/).
 
 The game’s definition reader loaded the templates. Its Relay interpreter parsed the scripts. Separate tests called the exported functions from Main, file and inline scripts. They also ran the authoring helpers in an interpreter limited to data scripts.
 

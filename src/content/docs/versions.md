@@ -6,11 +6,11 @@ Choose the Bells and Whistles (B&W) version you installed from the menu at the t
 
 | If you need | Choose |
 | --- | --- |
-| The current working guides for Railroader 0.6.2 or later | **0.3.1 (development)** |
-| The exact instructions and examples for your download | The matching frozen release |
+| The guides for B&W 0.4.1, the current version, on Railroader 0.6.3 or later | The entry that begins with **0.4.1** |
+| The instructions and examples for an older download | The matching release |
 | The original standalone bell mod | **Tender Bells 1.0.0**, which predates the combined mod |
 
-Check the game version separately. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the tested builds for B&W 0.3.1 and earlier results. The maintainer confirmed in-game testing of 0.3.0. Versions 0.2.1 and 0.2.0 were prereleases. The first archives reproduce the guides from their release tags.
+Check the game version separately. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists what was checked for B&W 0.4.1, with the earlier results below it. The maintainer confirmed in-game testing of 0.3.0. Versions 0.2.1 and 0.2.0 were prereleases. The first archives reproduce the guides from their release tags.
 
 ## When to audit
 
@@ -27,7 +27,7 @@ GitHub can disable scheduled runs when a public repository is inactive. After a 
 
 ## Future plans
 
-**Future plans** includes [unreleased proposals and preview instructions](/BellsAndWhistles-Docs/future-plans/). For example, the valve gear guide covers **B&W 0.4.1 Preview 4**. B&W 0.3.1 doesn’t include valve gear. The proposed features, interfaces and release dates can change.
+**Future plans** holds [proposals for features that no release has yet](/BellsAndWhistles-Docs/future-plans/). For example, the Additional Sign Placement API is planned for **B&W 0.4.2**. B&W 0.4.1 doesn’t include it. The proposed features, interfaces and release dates can change.
 
 The snapshot command excludes `future-plans/` content and its navigation from release archives. Before documenting a delivered feature, review its implemented behavior and validation evidence, then move the accepted guide into the appropriate authoring documentation. Preserve existing archived versions.
 
@@ -38,7 +38,7 @@ The snapshot command excludes `future-plans/` content and its navigation from re
 3. Freeze the reviewed content. For example:
 
 ```sh
-npm run version:snapshot -- 0.3.0 prerelease "Railroader >=0.6.2" "Tested in-game; confirmed by the maintainer"
+npm run version:snapshot -- 0.4.1 prerelease "Railroader >=0.6.3" "Tested in-game; confirmed by the maintainer"
 ```
 
 This creates a separate content tree, sidebar, and copy of downloadable assets. Internal links point into that version. It refuses to overwrite an existing archive and records a SHA-256 digest of the snapshot. Use the actual compatibility and validation evidence, not the example text blindly.

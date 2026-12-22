@@ -40,7 +40,7 @@ npm run build
 
 The build verifies frozen version hashes, all local page and asset links, section anchors, version navigation, and search output. Generated files go in `dist/`. The maintenance check fails when a substantive review is overdue.
 
-Base testing claims on recorded results or maintainer reports. The maintainer confirmed in-game testing of Bells and Whistles (B&W) 0.3.0. The current guides cover B&W 0.3.1 and target Railroader 0.6.2 or later. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the exact tests and the remaining multiplayer checks. Keep each claim with the version it covers.
+Base testing claims on recorded results or maintainer reports. The current guides cover Bells and Whistles (B&W) 0.4.1 and Railroader 0.6.3 or later. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the recorded checks and the remaining multiplayer checks. Keep each claim with the version it covers.
 
 ## Publish
 
