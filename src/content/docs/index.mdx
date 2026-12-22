@@ -4,36 +4,34 @@ title: "Bells and Whistles"
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Bells and Whistles (B&W) adds features to Railroader locomotives, cars and fuel facilities.
+Bells and Whistles (B&W) adds features to Railroader locomotives, cars and fuel facilities. It moves valve gear with the reverser, simulates steam plants, draws hoses and pipes, rings tender bells, shares water between tenders and supplies oil and wood.
 
 | If you… | Start here |
 | --- | --- |
 | Play with a pack that needs B&W | [Install the mod](/BellsAndWhistles-Docs/installing/) |
 | Make locomotives, cars or scenery | [Choose a feature and its dependencies](/BellsAndWhistles-Docs/authors/) |
-| Have a Preview 4 developer kit | [Export valve gear takes in Blender](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) or [assign existing takes in Unity](/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) |
-
-The combined 0.3.0 release brought together tender bells, hoses and pipes, driven animations, horn and whistle selection, water tenders, geared steam, oil and wood firing, fuel services and Relay scripting tools.
+| Want valve gear on your locomotive | [Export the takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/), or [assign takes you already have in Unity](/BellsAndWhistles-Docs/valve-gear-a19/) |
 
 :::note[Version and compatibility]
 
-These development guides cover **B&W 0.3.1**. Use the version menu for the guide that matches your installed release. Preview 4 is still in development.
+These guides cover **B&W 0.4.1**, a prerelease for **Railroader 0.6.3 or later**. It was checked on Railroader 0.6.3 experimental build 26740326. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) lists the checks. Testing with multiple players remains open.
 
-The combined package uses Railroader’s native mod system and requires **Railroader 0.6.2 or later**. The team checked 0.3.1 on Railroader 0.6.3 experimental build 26740326. [Runtime validation](/BellsAndWhistles-Docs/runtime-validation/) covers gameplay, editing, saving, reloading and audio. Testing with multiple players remains open. The maintainer also confirmed earlier in-game testing of 0.3.0 on its original game build.
+Download it from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). B&W uses Railroader’s built-in mod system. It won’t work with Railroader 2025.1 or Unity Mod Manager.
 
-The combined package uses the built-in mod system. It won’t work with Railroader 2025.1 or Unity Mod Manager.
-
-[See what changed in 0.3.1](/BellsAndWhistles-Docs/whats-new/) or choose an older release from the version selector.
+[See what’s new in 0.4.1](/BellsAndWhistles-Docs/whats-new/). For an older release, choose it in the version menu.
 
 :::
 
 ## Get started
 
-- **Upgrading a pack?** Follow [Migrating to 0.3.1](/BellsAndWhistles-Docs/migration/) before replacing an older mod.
-- **Adding a feature?** Use the examples below, the [in-game editor](/BellsAndWhistles-Docs/editor-authoring/) or [Relay scripting tools](/BellsAndWhistles-Docs/relay-api/).
+- **Upgrading the mod or a pack?** Follow [Migrating to 0.4.1](/BellsAndWhistles-Docs/migration/) before you replace anything.
+- **Adding a feature?** Use the guides below, the [in-game editor](/BellsAndWhistles-Docs/editor-authoring/) or [Relay scripting tools](/BellsAndWhistles-Docs/relay-api/).
 
 ## Features
 
 <CardGrid>
+<LinkCard title="Variable valve gear" href="/BellsAndWhistles-Docs/valve-gear-quick-start/" description="Blend three recorded takes so the rods follow the reverser." />
+<LinkCard title="Steam plants" href="/BellsAndWhistles-Docs/steam-plants/" description="Describe a boiler, its firing, receivers, valves and cylinders for B&W to simulate, with simpling for compounds." />
 <LinkCard title="Tender Bells" href="/BellsAndWhistles-Docs/tender-bells/" description="Connect tender-mounted bells to the locomotive's bell control, with optional headlight-based routing." />
 <LinkCard title="Flexible Connectors" href="/BellsAndWhistles-Docs/flexible-connectors/" description="Draw simulated hoses, cables and pipes between transforms on one car or coupled cars." />
 <LinkCard title="Driven Animation" href="/BellsAndWhistles-Docs/driven-animation/" description="Drive animation clips from speed, throttle, reverser or engine consumption rates." />
@@ -50,13 +48,15 @@ The combined package uses the built-in mod system. It won’t work with Railroad
 
 | What you want to do | Where to start |
 | --- | --- |
+| See how hard the locomotive pulls | [Enter `/bwte` in the console](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort) |
+| Start a heavy compound in simple | [Open the Steam plant section in Customize](/BellsAndWhistles-Docs/simpling-operation/) |
 | Choose the horn or whistle | [Open Customize on a locomotive with both instruments](/BellsAndWhistles-Docs/horn-and-whistle/#what-players-get) |
 | Change how loud the gears sound | [Adjust Gear noise volume for that locomotive](/BellsAndWhistles-Docs/geared-steam/#change-the-gear-volume) |
 | Work out which bell should ring | [Check how the pack uses the headlights](/BellsAndWhistles-Docs/tender-bells/) |
 | Get water from an extra tender | [Check Feed Tender and Status on the water car](/BellsAndWhistles-Docs/aux-tender/#what-players-see) |
 | Refill a wood or oil burner | [Stop the fuel car at a matching outlet](/BellsAndWhistles-Docs/fuel-services/#refill-a-locomotive-or-tender) |
 
-The controls you see depend on your equipment. Bells, connectors and driven animations change what you hear or see. Water transfer, gearing, firing and fuel services also affect how the train runs.
+The controls you see depend on your equipment. Bells, connectors, driven animations and valve gear change what you hear or see. Steam plants, water transfer, gearing, firing and fuel services also affect how the train runs.
 
 In multiplayer, everyone needs the same B&W package and version.
 

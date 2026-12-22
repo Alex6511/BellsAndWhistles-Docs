@@ -10,7 +10,7 @@ This repository publishes the player guides, author guides and examples for Bell
 | --- | --- |
 | Use the mod | [Installation](src/content/docs/installing.md) |
 | Build a content pack | [Author guide](src/content/docs/authors.mdx) |
-| Set up valve gear in the unreleased Preview 4 kit | [Part 1 in Blender](https://alex6511.github.io/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) or [Part 2 in Unity](https://alex6511.github.io/BellsAndWhistles-Docs/future-plans/valve-gear-a19/) |
+| Set up valve gear on a locomotive | [Part 1 in Blender](src/content/docs/valve-gear-quick-start.md) or [Part 2 in Unity](src/content/docs/valve-gear-a19.md) |
 | Edit this site | [Contributor guide](src/content/docs/development.md) |
 
 The site uses **Astro and Starlight**, matching the framework used by the official Railroader documentation. Starlight Versions adds release-specific navigation and search.
@@ -35,9 +35,9 @@ The build verifies frozen archive hashes, internal links and anchors, version na
 
 ## Versions and maintenance
 
-The development pages describe **B&W 0.3.1**. Check the game version separately. The [version manifest](public/versions.json) lists the minimum Railroader version and the build used for testing.
+The current pages describe **B&W 0.4.1**. Check the game version separately. The [version manifest](public/versions.json) lists the minimum Railroader version and the build used for testing.
 
-Use the version selector for the frozen 0.3.1, 0.3.0, 0.2.1 and 0.2.0 guides or the earlier Tender Bells 1.0.0 guide. Each archive keeps that release’s examples and interfaces. The maintainer confirmed in-game testing of 0.3.0.
+Use the version selector for the frozen 0.4.1, 0.3.1, 0.3.0, 0.2.1 and 0.2.0 guides or the earlier Tender Bells 1.0.0 guide. Each archive keeps that release’s examples and interfaces. The maintainer confirmed in-game testing of 0.3.0.
 
 - [Maintenance and versioning guide](src/content/docs/versions.md)
 - [Contributor guide](src/content/docs/development.md)

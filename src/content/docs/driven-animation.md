@@ -11,24 +11,24 @@ Driven Animation plays a clip as a car’s speed or a locomotive’s throttle, r
 
 Without B&W the game cannot read the custom kind in `Definitions.json`. Even a disabled component of that kind prevents all definitions in the pack from loading.
 
-[Keep the animation optional](#keep-the-animation-optional) shows the 0.3.1 setup. **Unreleased change after 0.3.1.** The marker `alex6511/driven-animation-api-v1` exists only when driven animation has loaded. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+[Keep the animation optional](#keep-the-animation-optional) shows the second setup step by step.
 
 ## What the model needs
 
 The built-in **Script** form stores its settings under `parameters`. The custom kind stores the same settings directly on the component. Both use the same clip on your model.
 
-The [0.3.1 fix](/BellsAndWhistles-Docs/runtime-validation/) creates the script component when the model’s animation map exists and recreates it when the model reloads. The published 0.3.0 build lacks this fix.
+Use the `Script` form with B&W 0.3.1 or later. B&W creates the component once the model’s animation map exists and recreates it when the model reloads. B&W 0.3.0 doesn't do this.
 
 Call `BWAnimation.snapshot(car)` to read the active settings and loaded instances. Use `setEnabled(car, enabled)` to control what players see through the car’s normal property system.
 
 - The clip must be in the **AnimationMap** of the model part the component is on, the same as for the game's PropertyAnimation and ToggleAnimation components.
 - For continuous motion (Speed mode), set the clip to loop in Unity. Bells and Whistles only sets how fast the clip plays; a clip that doesn't loop stops at its last frame.
 
-**Unreleased.** In the in-game editor of development builds after 0.3.1, a Script component with Script Asset `alex6511/DrivenAnimation` shows the settings below as fields, the same as the component kind. See [Fields for the B&W Script Assets](/BellsAndWhistles-Docs/editor-authoring/#fields-for-the-bw-script-assets).
+In the in-game editor of B&W 0.4.1, a Script component with Script Asset `alex6511/DrivenAnimation` shows the settings below as fields, the same as the component kind. See [Fields for the B&W Script Assets](/BellsAndWhistles-Docs/editor-authoring/#fields-for-the-bw-script-assets).
 
 The **Animation** field lists the clips of the model. If the clip named in `Definitions.json` isn't one of them, the field shows `<None>`, or `Loading...` until the model's clips are loaded, but the file keeps the name you wrote until you choose an entry. Check that the name matches a clip in the model's AnimationMap.
 
-**Unreleased editor preview.** A driven animation that is off in `Definitions.json` is built in the editor's preview when your pack has a `Data.rl`, and it follows its input there. A line above its **Enabled** box says so, and saving keeps it off.
+A driven animation in the `Script` form that is off in `Definitions.json` still plays in the editor's preview when your pack has a `Data.rl`. A line above its **Enabled** box says so, and saving keeps it off. See [Optional parts in the editor's preview](/BellsAndWhistles-Docs/editor-authoring/#optional-parts-in-the-editors-preview).
 
 ## Keep the animation optional
 
@@ -54,17 +54,28 @@ Use this setup for a pack that should still load without B&W. A **marker** is a 
 ```
 
 2. Add the [load-order hint](/BellsAndWhistles-Docs/authors/#set-up-your-packs-infojson) to `Info.json` so B&W loads first when installed.
-3. In `Scripts/Data.rl`, follow the [marker check example](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional). Replace `oil-line-front` with `lubricator` and use your locomotive’s identifier.
-4. On **0.3.1**, use `alex6511/aux-tender-api-v1` as shown. That version loads B&W features together. In **development builds with separate feature markers**, check `alex6511/driven-animation-api-v1` instead.
+3. In `Scripts/Data.rl`, turn the component on when the marker `alex6511/driven-animation-api-v1` exists. Use your own locomotive’s identifier.
+
+```text title="Scripts/Data.rl"
+func modifyDefinitions(definitions) {
+    if definitions._getDefinition("alex6511/driven-animation-api-v1") != null {
+        definitions.merge("yourname/your-locomotive", {
+            "definition": { "components": { "lubricator": { "enabled": true } } }
+        })
+    }
+}
+```
+
+4. Choose the oldest B&W version you support. The marker above needs B&W 0.4.1, so on 0.3.1 the animation stays off. To support 0.3.1 as well, check `alex6511/aux-tender-api-v1` instead: 0.3.1 has only that marker, and 0.4.1 has it too. See [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 5. Try the car in a running game. With B&W, this clip plays at normal speed at 30 mph. Without B&W, the car should load with the animation off.
 
-Keep the script disabled in `Definitions.json`. The game’s editor skips `Data.rl`. Importing `BWAuthoring` would make B&W a required dependency.
+Keep the script disabled in `Definitions.json`: only `Data.rl` turns it on. Importing `BWAuthoring` would make B&W a required dependency.
 
 ## Add a Driven Animation component
 
 For a pack that requires B&W, you can also call `BWAuthoring.drivenAnimation(parameters)` in `Data.rl` to build a Script component.
 
-In the editor, choose **Add Component → Driven Animation**. In development builds after 0.3.1, the entry is called **Driven Animation (pack needs B&W)**. In `Definitions.json`, add a component with `"kind": "alex6511.DrivenAnimation"`. A pack that uses this kind does not load without Bells and Whistles, even when the component is switched off. For a pack that must also load without it, use the Script form above, and see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
+In the editor, choose **Add Component → Driven Animation (pack needs B&W)**. B&W 0.3.1 calls the entry **Driven Animation**. In `Definitions.json`, add a component with `"kind": "alex6511.DrivenAnimation"`. A pack that uses this kind does not load without Bells and Whistles, even when the component is switched off. For a pack that must also load without it, use the Script form above, and see [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional).
 
 ```json
 "lubricator": {
@@ -84,7 +95,7 @@ Here `"mode": "speed"` means that the output sets how fast the clip plays. `"inp
 
 This plays the lubricator clip at normal speed at 30 mph and twice as fast at 60 mph. It stands still when the car stands still.
 
-Moving the reverser at the same speed leaves this example’s stroke unchanged. If a rod takes motion from the valve gear, its stroke may depend on both wheel angle and reverser position. The [development valve gear guide](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) shows how to record that motion for the proposed three-clip feature.
+Moving the reverser at the same speed leaves this example’s stroke unchanged. If a rod takes motion from the valve gear, its stroke may depend on both wheel angle and reverser position. The [valve gear guide](/BellsAndWhistles-Docs/valve-gear/#connect-a-lubricator-or-another-moving-link) shows how to record that motion in the valve gear’s three clips.
 
 ## Settings
 
@@ -97,7 +108,7 @@ Moving the reverser at the same speed leaves this example’s stroke unchanged. 
 | `keyframes` | none | A list of `{ "input": ..., "output": ... }` pairs. |
 | `extrapolate` | `false` | Below the first keyframe or above the last, `false` keeps that keyframe's output. `true` continues the slope of the end segment. |
 | `mirrorNegative` | `false` | `true` reads a negative input as positive and negates the output, so reversing plays the same motion backwards. |
-| `timeTolerance` | `0.01` | Time mode only: how close, in seconds, the clip must get to its target before it stops. Unreleased: not used for input `reverser` on a steam locomotive. |
+| `timeTolerance` | `0.01` | Time mode only: how close, in seconds, the clip must get to its target before it stops. B&W 0.4.1 doesn't use it for input `reverser` on a steam locomotive. |
 
 `mode`, `input` and `source` can be written as names (`"fuelConsumption"`) or as numbers. The table above gives the numbers for `mode` and `source`, and the [Inputs](#inputs) table gives them for `input`. The editor saves all three as names.
 
@@ -108,7 +119,7 @@ Moving the reverser at the same speed leaves this example’s stroke unchanged. 
 | `speed` | 0 | Speed in mph. Never negative. |
 | `velocity` | 1 | Speed in mph, positive when the car moves toward its F end and negative toward its R end. |
 | `throttle` | 2 | Throttle from 0 to 1. On a steam engine this is the regulator; on a diesel, the notch divided by 8. |
-| `reverser` | 3 | Reverser from -1 to 1. Unreleased: on a steam locomotive, this is the value the cab reverser lever shows, so a part moves with the lever and the valve gear. |
+| `reverser` | 3 | Reverser from -1 to 1. On a steam locomotive, B&W 0.4.1 reads the value the cab reverser lever shows, so a part moves with the lever and the valve gear. |
 | `fuelConsumption` | 4 | The steam engine's coal-equivalent demand rate, or the diesel prime mover's fuel rate. This is not an oil/wood load debit. |
 | `waterConsumption` | 5 | How fast a steam engine is using water. |
 
@@ -125,12 +136,12 @@ Start with a keyframe at input 0, such as `{ "input": 0, "output": 0 }`. Then ad
 3. In Speed mode, the result is how fast the clip plays: `1` is normal speed, `2` is twice as fast, `0` is stopped, and a negative number plays it backwards.
 4. In Time mode, the result is a point in the clip, in seconds. The part plays at normal speed, forwards or backwards, until it's within `timeTolerance` of that point, then stops. Points before the start or after the end of the clip are moved to the start or end.
 
-**Unreleased change after 0.3.1.** On steam locomotives, `reverser` follows the lever you see in the cab. The lever takes about a quarter of a second to reach its new position.
+On steam locomotives, `reverser` follows the lever you see in the cab. The lever takes about a quarter of a second to reach its new position.
 
-- **Time mode** moves the part to the lever’s current position on every frame. You can’t use this mode to slow the part below the lever’s speed.
+- **Time mode** moves the part to the point for the lever’s current position on every frame, instead of playing the clip toward it. You can’t use this mode to slow the part below the lever’s speed.
 - **Speed mode** adjusts playback speed smoothly as the lever moves.
 
-The diesel reverser and all other inputs keep their previous behavior.
+This is new in B&W 0.4.1. In 0.3.1 and earlier, `reverser` jumps to the new setting at once, and a Time mode part plays toward it at normal speed. The diesel reverser and all other inputs work the same in both versions.
 
 ## Performance and multiplayer
 
@@ -156,7 +167,7 @@ A stoker on a tender, driven by the locomotive's coal use:
 }
 ```
 
-A cab indicator that follows the reverser. Its clip is 2 seconds long: the start shows full reverse, the middle shows mid gear and the end shows full forward. Unreleased: on a steam locomotive, the indicator moves with the cab lever, so a full change takes about a quarter of a second.
+A cab indicator that follows the reverser. Its clip is 2 seconds long: the start shows full reverse, the middle shows mid gear and the end shows full forward. On a steam locomotive, the indicator moves with the cab lever, so a full change takes about a quarter of a second.
 
 ```json
 "cutoff-indicator": {
@@ -226,5 +237,5 @@ A few things work differently:
 
 - `throttle` and `reverser` on a car that isn't a locomotive read 0 instead of failing.
 - In Time mode, targets outside the clip are moved to its start or end, so the clip never keeps running past them.
-- Unreleased: a Time mode part driven by a steam locomotive's `reverser` follows the cab lever instead of playing at normal speed. See [How the output is worked out](#how-the-output-is-worked-out).
+- A Time mode part driven by a steam locomotive's `reverser` follows the cab lever instead of playing at normal speed. See [How the output is worked out](#how-the-output-is-worked-out).
 - `source: "locomotive"` is new. It lets a part on a tender follow the locomotive's throttle, reverser, fuel or water use.

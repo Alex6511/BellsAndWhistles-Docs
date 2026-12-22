@@ -1,0 +1,67 @@
+---
+title: "Bells and Whistles"
+editUrl: false
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+Bells and Whistles (B&W) adds features to Railroader locomotives, cars and fuel facilities. It moves valve gear with the reverser, simulates steam plants, draws hoses and pipes, rings tender bells, shares water between tenders and supplies oil and wood.
+
+| If you… | Start here |
+| --- | --- |
+| Play with a pack that needs B&W | [Install the mod](/BellsAndWhistles-Docs/0.4.1/installing/) |
+| Make locomotives, cars or scenery | [Choose a feature and its dependencies](/BellsAndWhistles-Docs/0.4.1/authors/) |
+| Want valve gear on your locomotive | [Export the takes in Blender](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/), or [assign takes you already have in Unity](/BellsAndWhistles-Docs/0.4.1/valve-gear-a19/) |
+
+:::note[Version and compatibility]
+
+These guides cover **B&W 0.4.1**, a prerelease for **Railroader 0.6.3 or later**. It was checked on Railroader 0.6.3 experimental build 26740326. [Runtime validation](/BellsAndWhistles-Docs/0.4.1/runtime-validation/) lists the checks. Testing with multiple players remains open.
+
+Download it from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). B&W uses Railroader’s built-in mod system. It won’t work with Railroader 2025.1 or Unity Mod Manager.
+
+[See what’s new in 0.4.1](/BellsAndWhistles-Docs/0.4.1/whats-new/). For an older release, choose it in the version menu.
+
+:::
+
+## Get started
+
+- **Upgrading the mod or a pack?** Follow [Migrating to 0.4.1](/BellsAndWhistles-Docs/0.4.1/migration/) before you replace anything.
+- **Adding a feature?** Use the guides below, the [in-game editor](/BellsAndWhistles-Docs/0.4.1/editor-authoring/) or [Relay scripting tools](/BellsAndWhistles-Docs/0.4.1/relay-api/).
+
+## Features
+
+<CardGrid>
+<LinkCard title="Variable valve gear" href="/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/" description="Blend three recorded takes so the rods follow the reverser." />
+<LinkCard title="Steam plants" href="/BellsAndWhistles-Docs/0.4.1/steam-plants/" description="Describe a boiler, its firing, receivers, valves and cylinders for B&W to simulate, with simpling for compounds." />
+<LinkCard title="Tender Bells" href="/BellsAndWhistles-Docs/0.4.1/tender-bells/" description="Connect tender-mounted bells to the locomotive's bell control, with optional headlight-based routing." />
+<LinkCard title="Flexible Connectors" href="/BellsAndWhistles-Docs/0.4.1/flexible-connectors/" description="Draw simulated hoses, cables and pipes between transforms on one car or coupled cars." />
+<LinkCard title="Driven Animation" href="/BellsAndWhistles-Docs/0.4.1/driven-animation/" description="Drive animation clips from speed, throttle, reverser or engine consumption rates." />
+<LinkCard title="Horn and Whistle" href="/BellsAndWhistles-Docs/0.4.1/horn-and-whistle/" description="Let players select which instrument the horn control plays on a locomotive with both." />
+<LinkCard title="Auxiliary Tenders" href="/BellsAndWhistles-Docs/0.4.1/aux-tender/" description="Transfer water toward the locomotive from an opted-in auxiliary car." />
+<LinkCard title="Geared Steam" href="/BellsAndWhistles-Docs/0.4.1/geared-steam/" description="Configure geared performance, chuff timing and author-supplied mechanical audio." />
+<LinkCard title="Oil and wood firing" href="/BellsAndWhistles-Docs/0.4.1/alternative-firing/" description="Declare Bunker-C or wood fuel and compatible fuel/water slots." />
+<LinkCard title="Fuel storage and outlets" href="/BellsAndWhistles-Docs/0.4.1/fuel-services/" description="Supply authored outlets from native industry stock or an explicitly infinite source." />
+<LinkCard title="Relay APIs" href="/BellsAndWhistles-Docs/0.4.1/relay-api/" description="Build declarations, inspect feature state, observe changes and use supported controls." />
+<LinkCard title="Your own component kinds" href="/BellsAndWhistles-Docs/0.4.1/component-kinds/" description="Declare typed component settings and expose your Relay scripts in the editor." />
+</CardGrid>
+
+## Find a control in the game
+
+| What you want to do | Where to start |
+| --- | --- |
+| See how hard the locomotive pulls | [Enter `/bwte` in the console](/BellsAndWhistles-Docs/0.4.1/simpling-operation/#watch-live-tractive-effort) |
+| Start a heavy compound in simple | [Open the Steam plant section in Customize](/BellsAndWhistles-Docs/0.4.1/simpling-operation/) |
+| Choose the horn or whistle | [Open Customize on a locomotive with both instruments](/BellsAndWhistles-Docs/0.4.1/horn-and-whistle/#what-players-get) |
+| Change how loud the gears sound | [Adjust Gear noise volume for that locomotive](/BellsAndWhistles-Docs/0.4.1/geared-steam/#change-the-gear-volume) |
+| Work out which bell should ring | [Check how the pack uses the headlights](/BellsAndWhistles-Docs/0.4.1/tender-bells/) |
+| Get water from an extra tender | [Check Feed Tender and Status on the water car](/BellsAndWhistles-Docs/0.4.1/aux-tender/#what-players-see) |
+| Refill a wood or oil burner | [Stop the fuel car at a matching outlet](/BellsAndWhistles-Docs/0.4.1/fuel-services/#refill-a-locomotive-or-tender) |
+
+The controls you see depend on your equipment. Bells, connectors, driven animations and valve gear change what you hear or see. Steam plants, water transfer, gearing, firing and fuel services also affect how the train runs.
+
+In multiplayer, everyone needs the same B&W package and version.
+
+
+---
+
+Bells and Whistles. All rights reserved. [Practice files and third-party rights](/BellsAndWhistles-Docs/0.4.1/versions/#rights-and-practice-files)

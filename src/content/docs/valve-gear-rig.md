@@ -1,21 +1,18 @@
 ---
 title: "Optional practice · Rigging the example valve gear"
-description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example. Development documentation, subject to change."
+description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example."
 ---
-
-:::caution[Bells and Whistles (B&W) 0.4.1 Preview 4 is still in development. It hasn’t been released.]
-:::
 
 This optional exercise shows how one control, the **reverser**, can move a locomotive’s rods and levers together. That link between the control and the moving parts is the **rig**.
 
 | Your starting point | Where to begin |
 | --- | --- |
-| A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) |
-| A teaching rig from the kit | Follow the practice steps below. |
+| A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/valve-gear-quick-start/) |
+| A teaching rig from the Developer Kit | Follow the practice steps below. |
 
 ## What you need
 
-Pick a starting file. Save a copy before you edit it.
+Pick a starting file. The two practice files are in the B&W 0.4.1 Developer Kit on the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). They open in **Blender 4.5 or later**. Save a copy before you edit a file.
 
 | To practise | Open |
 | --- | --- |
@@ -263,7 +260,7 @@ In the Outliner, close the eye beside each rig still showing, including `Stem ri
 - The stem swings with the rod on a fixed guide? Check the six switches in [line 15](#a-part-that-slides).
 - It slips off the guide's line? Check the three locks in line 12. If it happens when you turn the reverser, check that the rig follows the guide's carrier and the stem has just one **Child Of**, targeting `Stem pin` on a [moving guide](#moving-guide).
 - The stem stands still while the rod moves? In line 14 the bone must be `Valve rod`. On a moving guide check that same bone in **Copy Location** on `Stem pin`.
-- A gap opens at either pin? Start with [An end comes off its pin](#an-end-comes-off-its-pin), even if the panel says the bones cannot reach.
+- A gap opens at either pin? Start with [An end comes off its pin](#an-end-comes-off-its-pin).
 
 ![The rod at frames 0, 15, 30 and 45 of one turn](/BellsAndWhistles-Docs/valve-gear/rig-19-side.png)
 
@@ -334,7 +331,7 @@ Seen from the front, a rod or a lever leans when its bones are not at one depth.
 23. Do the same for the rod: click it in the Outliner, then click **Set Inverse**.
 24. Press **Numpad 1** and drag through the timeline: check for sideways movement as in [step 20](#20-look-from-the-front).
 
-**Came here from the add-on?** Press **Select Moving Parts** again: the note about the lean is gone. Then export again.
+**Came here from the add-on?** Press **Select Moving Parts** again: the note that these joints open is gone. Then export again.
 
 ### An end comes off its pin
 
@@ -403,6 +400,6 @@ Does an end come off even with the reverser at 0? For a rod and lever, check the
 
 ## It moves. What next?
 
-- [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
-- [See how a real locomotive is put together](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-the-parenting-in-blender), the Lunar Locomotive Works (LLW) 440-19 American.
-- [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.
+- [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/valve-gear-quick-start/).
+- [See how a real locomotive is put together](/BellsAndWhistles-Docs/valve-gear/#check-the-parenting-in-blender), the Lunar Locomotive Works (LLW) 440-19 American.
+- [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.

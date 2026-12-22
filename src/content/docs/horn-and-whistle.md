@@ -35,11 +35,13 @@ In Relay, Railroader’s scripting language, import `alex6511/BWHornWhistle`. Th
 
 The game checks permissions for these writes. When you finish, dispose of each observer returned by `observe(car, callback)`.
 
-## Unreleased changes
+<span id="unreleased-changes"></span>
 
-Development builds after 0.3.1 store the saved instrument choice on the locomotive as `alex6511.bw.horn.selected`. B&W 0.3.0 and 0.3.1 use `alex6511.horn.selected`. On load, if the old key holds a choice, the host copies it to the new key, replacing any choice there, then clears the old key. Multiplayer clients receive the migrated choice from the host.
+## Upgrading from 0.3.1
 
-If you go back to B&W 0.3.1 after playing and saving with a newer build, 0.3.1 starts from the locomotive's default instrument. If you then select an instrument and save in 0.3.1, that choice carries over on your next update.
+Players keep the instrument they chose. B&W 0.4.1 stores the choice on the locomotive as `alex6511.bw.horn.selected`. B&W 0.3.0 and 0.3.1 use `alex6511.horn.selected`. When a save loads, the host copies a choice from the old key to the new one, replacing any choice there, then clears the old key. In multiplayer, the other players receive the choice from the host.
+
+If you go back to B&W 0.3.1 after saving with 0.4.1, the locomotive starts with its default instrument. If you then select an instrument and save in 0.3.1, that choice carries over when you update again.
 
 ## Give a locomotive both instruments
 
