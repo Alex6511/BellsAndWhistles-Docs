@@ -24,7 +24,7 @@ test('release snapshots preserve old versions and assets, reject overwrite, and 
     await writeFile(path.join(fixture, 'public/versions.json'), JSON.stringify(before));
     const historical = before.releases[0].slug;
     const linksFile = path.join(fixture, 'src/content/docs/version-links.md');
-    await writeFile(linksFile, `---\ntitle: Link fixture\n---\n[Old](/BellsAndWhistles-Docs/${historical}/)\n[Proposal](/BellsAndWhistles-Docs/future-plans/additional-sign-placement/)\n[Current](/BellsAndWhistles-Docs/installing/)\n`);
+    await writeFile(linksFile, `---\ntitle: Link fixture\n---\n[Old](/BellsAndWhistles-Docs/${historical}/)\n[Proposal](/BellsAndWhistles-Docs/future-plans/additional-sign-placement/)\n[Current](/BellsAndWhistles-Docs/installing/)\n[Issue](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new)\n`);
     const run = (script, args) => spawnSync(process.execPath, [path.join(fixture, 'scripts', script), ...args], {
       cwd: fixture, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8',
     });
@@ -43,6 +43,7 @@ test('release snapshots preserve old versions and assets, reject overwrite, and 
     assert.ok(!links.includes(`/BellsAndWhistles-Docs/${version}/${historical}/`));
     assert.ok(links.includes('/BellsAndWhistles-Docs/future-plans/additional-sign-placement/'));
     assert.ok(links.includes(`/BellsAndWhistles-Docs/${version}/installing/`));
+    assert.ok(links.includes('https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new'));
     // Review proposals stay available at the development root, not in a release.
     await access(path.join(fixture, 'src/content/docs/future-plans/additional-sign-placement.md'));
     await assert.rejects(access(path.join(fixture, 'src/content/docs', version, 'future-plans')), { code: 'ENOENT' });

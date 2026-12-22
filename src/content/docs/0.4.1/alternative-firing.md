@@ -7,8 +7,8 @@ Bells and Whistles (B&W) lets a locomotive burn Bunker-C oil or wood in place of
 
 | Fuel | Set up in the pack | How players obtain it |
 | --- | --- | --- |
-| Oil | [Oil burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L62-L99) | Buy Bunker-C at an interchange that also sells diesel |
-| Wood | [Wood burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L101-L143) | Haul `rr/pulpwood` from a pulpwood supplier |
+| Oil | [Oil burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L62-L99) | Buy Bunker-C at an interchange that also sells diesel |
+| Wood | [Wood burner and tender](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L101-L143) | Haul `rr/pulpwood` from a pulpwood supplier |
 
 The firing settings are the same in every version since **0.3.0**. Require `alex6511/bells-and-whistles >=0.3.0`, or `>=0.3.1` if your players buy Bunker-C at an interchange. B&W 0.4.1 itself needs Railroader 0.6.3 or later. See [migration](/BellsAndWhistles-Docs/0.4.1/migration/) for existing provider dependencies and saved loads.
 

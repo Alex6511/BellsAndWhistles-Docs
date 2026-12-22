@@ -69,6 +69,8 @@ Small openings help you build up force slowly. Even 10% throttle can give a stro
 
 Open cylinder cocks use up much of the steam at small openings. Close them, or open the throttle further.
 
+<span id="check-the-pulling-force"></span>
+
 ## Watch live tractive effort
 
 The **B&W Tractive Effort** window shows how hard the selected locomotive pulls. It works on every locomotive, with or without a steam plant.
@@ -97,7 +99,8 @@ These lines appear only on a locomotive with a working plant.
 | **Separate exhaust** | How far the valve sends the high-pressure exhaust to the stack: 100% in simple, 0% in compound. Only on a two-engine compound with this exhaust. |
 | **Boiler** | Boiler pressure in psi, as on a cab gauge |
 | *Set* **inlet** | Steam pressure at that engine set's cylinders, in psi. It is left out if the set has no single steam chest. |
-| **Throttle**, **Loco brake** | From 0 to 100% |
+| **Throttle** | From 0 to 100% |
+| **Loco brake** | 0% when released. A full application or a set handbrake can read above 100%. |
 | **Reverser** | Up to 100% forward and -100% in reverse |
 | **Grade** | In percent. A minus means the front of the locomotive points uphill, whichever way you drive. A plus means it points downhill. |
 

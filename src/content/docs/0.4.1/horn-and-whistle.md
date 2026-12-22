@@ -28,7 +28,7 @@ The choice is stored on the locomotive, so it's saved with your game. In multipl
 
 **For script authors**
 
-In Relay, Railroader’s scripting language, import `alex6511/BWHornWhistle`. The [inspector example](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) shows the import and how to observe changes.
+In Relay, Railroader’s scripting language, import `alex6511/BWHornWhistle`. The [inspector example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) shows the import and how to observe changes.
 
 - Call `snapshot(car)` to see which instrument is selected and which is playing.
 - Use `select(car, "horn")` or `select(car, "whistle")` to set the selection.

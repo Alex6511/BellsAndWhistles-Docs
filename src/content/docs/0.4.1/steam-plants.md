@@ -667,4 +667,4 @@ An unset key means `"auto"`. B&W treats any other value as `"auto"` too and logs
 
 ## Ask a question or report a gap
 
-[Open a documentation issue](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/issues) if you can't describe your locomotive with these fields. Name the valve or exhaust arrangement that is missing, and link the drawing if you may share it.
+[Open a documentation issue](https://github.com/Alex6511/BellsAndWhistles-Docs/issues) if you can't describe your locomotive with these fields. Name the valve or exhaust arrangement that is missing, and link the drawing if you may share it.

@@ -25,7 +25,7 @@ A fuel service lets a nearby locomotive or tender take Bunker-C oil or wood from
 
 ## Set up a facility in your pack
 
-Provide the model, its placement, the industry storage and the load targets. See the [oil facility](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L180-L212) and [wood facility](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L214-L246) examples.
+Provide the model, its placement, the industry storage and the load targets. See the [oil facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L180-L212) and [wood facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L214-L246) examples.
 
 Your pack must require B&W. Use `alex6511/bells-and-whistles >=0.3.1` for the supply features below. B&W 0.4.1 itself needs Railroader 0.6.3 or later. Give each facility an explicit storage and outlet setup. Names and distance alone won’t connect an existing facility.
 

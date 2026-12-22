@@ -8,7 +8,7 @@ Geared Steam lets authors set how a steam locomotive pulls, responds to the cont
 | You want to change | Where to start |
 | --- | --- |
 | Pulling force, response or top speed | [Configure the locomotive profile](#profile-settings) |
-| Chuff timing or gear sound | [Compare the coal example](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L4-L33) with the [custom audio example](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L248-L280) |
+| Chuff timing or gear sound | [Compare the coal example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L4-L33) with the [custom audio example](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L248-L280) |
 | How loud the gears sound for you | [Change the gear volume](#change-the-gear-volume) |
 
 This changes locomotive behavior. Require `alex6511/bells-and-whistles >=0.3.0` in your pack. B&W 0.4.1 itself needs Railroader 0.6.3 or later. See [migration](/BellsAndWhistles-Docs/0.4.1/migration/) before replacing a standalone Geared Steam provider.

@@ -15,12 +15,12 @@ Record one full wheel turn in reverse, one in neutral and one in forward. Each r
 ## What you need
 
 - A working locomotive pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82). In the matching Blender file, the wheels should turn and the reverser should move the valve gear.
-- The **B&W 0.4.1 Developer Kit** from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). It includes **Bells and Whistles Valve Gear Takes**, a Blender add-on for authors. Players don’t need it. You can also [export the takes by hand](/BellsAndWhistles-Docs/0.4.1/valve-gear/#export-the-takes-by-hand).
+- **Bells and Whistles Valve Gear Takes**, a Blender add-on for authors, and the **B&W 0.4.1 Developer Kit**. Both are on the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). Players don’t need them. You can also [export the takes by hand](/BellsAndWhistles-Docs/0.4.1/valve-gear/#export-the-takes-by-hand).
 - **Blender 4.2 or later**.
 
 The pictures show Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 American, called the A-19 here. Use your own locomotive. You don’t need the A-19.
 
-**Want to practise first?** Extract `ValveGear-Author-Starter-1.0.4.zip` from the kit and open `Blender/ValveGearPractice.blend`. That file can crash Blender 4.2.0. For that version, open the copy in the kit’s `Blender 4.2.0` folder.
+**Want to practise first?** Extract the kit and open `Author Starter/Blender/ValveGearPractice.blend`. That file can crash Blender 4.2.0. For that version, open the copy in the kit’s `Blender 4.2.0` folder.
 
 [Updating from an earlier kit?](#you-used-an-earlier-kit)
 
@@ -29,12 +29,12 @@ The pictures show Blender 5.3.1 and the Lunar Locomotive Works (LLW) 440-19 Amer
 
 ## Install Valve Gear Takes
 
-1. Download `BellsAndWhistles-v0.4.1-Developer-Kit.zip` from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742) and extract it. Look for `bw_valve_gear_takes.zip` beside `Start here.txt`.
+1. Download the add-on, `bw_valve_gear_takes.zip`, from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). Nexus Mods can add numbers to the file name.
 2. In Blender, open **Edit → Preferences → Add-ons**.
-3. Open the menu at the top right. Choose **Install from Disk** and select `bw_valve_gear_takes.zip` without extracting it.
+3. Open the menu at the top right. Choose **Install from Disk** and select the ZIP you downloaded without extracting it.
 4. Make sure the box beside **Bells and Whistles Valve Gear Takes** is checked. Expand the entry. The version should be **1.1.4**.
 
-**Can’t find the ZIP?** `BellsAndWhistles-v0.4.1.zip` and the Author Starter don’t contain the add-on. It’s in the Developer Kit.
+**Can’t find the ZIP?** `BellsAndWhistles-v0.4.1.zip` and the Developer Kit don’t contain the add-on. It’s a separate file on the Nexus Mods page.
 
 **Have an earlier version of the add-on?** Follow the same steps. The new version replaces the old one. Then close Blender and open it again. The reverser positions you saved in your Blender files still work.
 
@@ -109,7 +109,7 @@ If you also use the steam plant, [check what resets in a save from an earlier ki
 
 1. If you use Valve Gear Takes, [update the Blender add-on](#install-valve-gear-takes) to **1.1.4**.
 2. [Replace the Unity companion](/BellsAndWhistles-Docs/0.4.1/valve-gear-a19/#open-valve-gear-in-unity) and keep your existing profiles.
-3. Replace the old `bells-and-whistles` folder in the game’s `Mods` folder with the one from `BellsAndWhistles-v0.4.1.zip`. If you installed the optional practice pack, replace `bw-valve-gear-practice` with the one from `ValveGear-Practice-Locomotives-1.0.2.zip`. Keep one copy of each.
+3. Replace the old `bells-and-whistles` folder in the game’s `Mods` folder with the one from `BellsAndWhistles-v0.4.1.zip`. If you installed the optional practice pack, replace `bw-valve-gear-practice` with the one from the Developer Kit’s `Practice Locomotives` folder. Keep one copy of each.
 4. Open your pack and [check the clips in Unity](/BellsAndWhistles-Docs/0.4.1/valve-gear-a19/#give-it-a-spin).
 5. Apply the setup and build the pack again for Railroader 0.6.3 or later.
 

@@ -21,7 +21,7 @@
       "validation": "Final DLL: 11,407 core tests, 1,511 geared tests, 146 feature checks and 104 Mono parity cases passed, with 14 native curve/reload and 18 author audio checks in the game player; 16 existing skips. The maintainer tested the release candidate in-game. Real multiplayer remains unqualified; see runtime-validation for scope.",
       "frozen": true,
       "revision": 1,
-      "sha256": "92c20cdf72e61bef75499dff8cd018846f800e8c2776ca77fbf85f935ebe05c1"
+      "sha256": "ac34980e2d12f83ffc6ea6212a89e99dc14a979a69ef786e630e8bf745f2ce0b"
     },
     {
       "version": "0.3.1",

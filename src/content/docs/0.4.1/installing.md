@@ -28,7 +28,10 @@ A later game update can break a mod even if the version number is high enough. I
 | Download | Who needs it |
 | --- | --- |
 | `BellsAndWhistles-v0.4.1.zip` | Everyone who plays with a pack that uses B&W |
-| `BellsAndWhistles-v0.4.1-Developer-Kit.zip` | Authors who set up valve gear on a locomotive. It includes the mod ZIP. |
+| `BellsAndWhistles-v0.4.1-Developer-Kit.zip` | Authors who set up valve gear on a locomotive |
+| `bw_valve_gear_takes.zip` | Authors who export valve gear takes from Blender 4.2 or later. This is the add-on Valve Gear Takes 1.1.4. [Install it in Blender](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/#install-valve-gear-takes). |
+
+Nexus Mods can add numbers to the name of a file you download. The contents are the same.
 
 **The mod ZIP**
 
@@ -44,14 +47,12 @@ A later game update can break a mod even if the version number is high enough. I
 | Item | Use |
 | --- | --- |
 | `Start here.txt` and `Changes.txt` | Where to begin and what changed |
-| `BellsAndWhistles-v0.4.1.zip` | The mod, to test your pack in the game |
-| `bw_valve_gear_takes.zip` | Valve Gear Takes 1.1.4, the add-on for Blender 4.2 or later. [Install it in Blender](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/#install-valve-gear-takes). |
 | `Companion/com.alex6511.bells-and-whistles.valve-gear` | The Unity companion. Its `package.json` reads `0.4.1-preview.4`, which is the right one for 0.4.1. [Open it in Unity](/BellsAndWhistles-Docs/0.4.1/valve-gear-a19/#open-valve-gear-in-unity). |
-| `ValveGear-Author-Starter-1.0.4.zip` | A practice project with an editable Blender file and finished takes |
+| `Author Starter` | A practice project with an editable Blender file and finished takes |
 | `Blender 4.2.0/ValveGearPractice.blend` | The starter’s Blender file for Blender 4.2.0 |
-| `ValveGear-Practice-Locomotives-1.0.2.zip` | Two finished practice locomotives for the game, one conventional and one articulated |
+| `Practice Locomotives/bw-valve-gear-practice` | Two finished practice locomotives for the game, one conventional and one articulated |
 | `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` | Files for the [rigging practice](/BellsAndWhistles-Docs/0.4.1/valve-gear-rig/), for Blender 4.5 or later |
-| `Installation guide.url`, `Authoring guide.url`, `Simpling guide.url` | Links to these guides |
+| `LICENSE.md` | The project’s rights and the practice files released under CC0 1.0 |
 | `SHA256SUMS.txt` | Checksums of the files in the kit |
 
 ## Install the mod

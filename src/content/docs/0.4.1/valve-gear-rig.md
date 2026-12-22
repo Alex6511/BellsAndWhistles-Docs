@@ -184,7 +184,7 @@ Does the pivot stay in place when the reverser turns? Then skip this step.
 
 Does your valve gear have neither of these two? Go on with [step 19](#19-turn-the-wheels). To practise them, open `ValveGear-Rig-Practice-2.blend` from the kit: parts 1 and 2 are done there.
 
-Does it have yet another joint, such as a block in a curved link? [Tell us which one](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/issues/new).
+Does it have yet another joint, such as a block in a curved link? [Tell us which one](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new).
 
 For both lists: look from the side, set the reverser to 0 and go to the first frame.
 

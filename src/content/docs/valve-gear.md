@@ -28,17 +28,17 @@ Each **take** records one wheel turn at a fixed reverser position. In the Railro
 
 ## Kits and versions
 
-The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has two files. `BellsAndWhistles-v0.4.1.zip` is the mod that runs in Railroader. `BellsAndWhistles-v0.4.1-Developer-Kit.zip` is for authors. These parts of the Developer Kit belong to 0.4.1:
+The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has three files. `BellsAndWhistles-v0.4.1.zip` is the mod that runs in Railroader. `BellsAndWhistles-v0.4.1-Developer-Kit.zip` and the Blender add-on, `bw_valve_gear_takes.zip`, are for authors. These parts belong to 0.4.1:
 
-| Task | In the Developer Kit |
+| Task | What to use |
 | --- | --- |
-| [Export the three takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) | `bw_valve_gear_takes.zip`, the add-on Valve Gear Takes **1.1.4** |
-| [Set up and preview your loco in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) | The folder `com.alex6511.bells-and-whistles.valve-gear` in `Companion`. Its own version number still reads `0.4.1-preview.4`. It is the right companion for 0.4.1. |
-| Try the optional Blender lesson with an editable project | `ValveGear-Author-Starter-1.0.4.zip`. For Blender 4.2.0 there is also `Blender 4.2.0/ValveGearPractice.blend`. |
-| [Practise rigging in Blender](/BellsAndWhistles-Docs/valve-gear-rig/) | `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` |
-| Try variable gear in Railroader without a model of your own | `ValveGear-Practice-Locomotives-1.0.2.zip` |
+| [Export the three takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) | `bw_valve_gear_takes.zip`, the add-on Valve Gear Takes **1.1.4**. It is a separate download. |
+| [Set up and preview your loco in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) | In the Developer Kit, the folder `com.alex6511.bells-and-whistles.valve-gear` in `Companion`. Its own version number still reads `0.4.1-preview.4`. It is the right companion for 0.4.1. |
+| Try the optional Blender lesson with an editable project | The kit's `Author Starter` folder. For Blender 4.2.0 there is also `Blender 4.2.0/ValveGearPractice.blend`. |
+| [Practise rigging in Blender](/BellsAndWhistles-Docs/valve-gear-rig/) | The kit's `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` |
+| Try variable gear in Railroader without a model of your own | The kit's `Practice Locomotives` folder |
 
-**Used an earlier kit?** Keep your takes and profiles, and [follow the upgrade steps](/BellsAndWhistles-Docs/valve-gear-quick-start/#you-used-an-earlier-kit). Use the companion and the mod from the same download.
+**Used an earlier kit?** Keep your takes and profiles, and [follow the upgrade steps](/BellsAndWhistles-Docs/valve-gear-quick-start/#you-used-an-earlier-kit). Use the companion and the mod for the same B&W version.
 
 <span id="before-you-start-the-preview"></span>
 
@@ -46,7 +46,7 @@ The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has two
 
 **Try the practice locomotives.** The practice pack contains a conventional locomotive and an articulated one, both with working valve gear.
 
-1. Extract `ValveGear-Practice-Locomotives-1.0.2.zip` into the game home's `Mods` folder.
+1. Extract the Developer Kit. Copy `bw-valve-gear-practice` from its `Practice Locomotives` folder into the game home's `Mods` folder.
 2. Extract the `bells-and-whistles` folder from `BellsAndWhistles-v0.4.1.zip` into the same `Mods` folder. Keep one copy of B&W.
 3. B&W uses a dynamic-link library (DLL). For trusted mods, enable **Preferences → Features → Experimental → Allow DLL Mods**, restart Railroader and enable the packs.
 
@@ -58,7 +58,7 @@ The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has two
 
 ### Choose your starting point
 
-**First locomotive.** Use the Author Starter to build a single-engine practice pack from one wheel action. Unzip the starter outside Unity. You’ll also need the Unity companion. To export takes with the add-on, [install Valve Gear Takes](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) too.
+**First locomotive.** Use the Author Starter to build a single-engine practice pack from one wheel action. Keep the starter outside your Unity project. You’ll also need the Unity companion. To export takes with the add-on, [install Valve Gear Takes](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) too.
 
 **Using Blender 4.2.0?** This version can crash when it opens the starter's `ValveGearPractice.blend`. Open the copy in the kit's `Blender 4.2.0` folder instead. Blender 4.2.23 LTS opened the starter's file and exported all three takes.
 
@@ -207,7 +207,7 @@ On the practice rig, using local space for both left the shaft still. Pause on o
 
 ### The Blender add-on
 
-The [quick start](/BellsAndWhistles-Docs/valve-gear-quick-start/#part-1-export-the-three-takes-from-blender) exports the takes with the Developer Kit's Blender add-on, Valve Gear Takes. Here are its details.
+The [quick start](/BellsAndWhistles-Docs/valve-gear-quick-start/#part-1-export-the-three-takes-from-blender) exports the takes with the Blender add-on, Valve Gear Takes. Here are its details.
 
 **You have an earlier version of the add-on?** Do the install step again with the new file. It replaces the old version. Then close Blender and open it again.
 

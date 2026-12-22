@@ -7,8 +7,8 @@ Use Relay, Railroader’s scripting language, to configure a pack or read and co
 
 | When | What to use | Example |
 | --- | --- | --- |
-| While the pack loads | `BWAuthoring` in a data script | [Add a wood burner](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Data.rl.example#L1-L5) |
-| During play | Feature modules that read state, send commands or report changes | [Observe car features](https://github.com/Alex6511/BellsAndWhistles-Docs/0.4.1/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) |
+| While the pack loads | `BWAuthoring` in a data script | [Add a wood burner](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Data.rl.example#L1-L5) |
+| During play | Feature modules that read state, send commands or report changes | [Observe car features](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Scripts/Inspector.rl#L1-L24) |
 
 The [0.3.1 inline-script fix](/BellsAndWhistles-Docs/0.4.1/runtime-validation/#fixes-found-through-native-testing) lets an inline `Script` import B&W modules on the same terms as a script file. The declaring pack must list B&W as a required dependency. An optional dependency alone won’t work.
 
