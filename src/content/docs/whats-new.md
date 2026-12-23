@@ -46,6 +46,16 @@ Your horn choice and auxiliary tender settings carry over from 0.3.x saves.
 
 B&W now logs a warning when a parameter name of a geared, firing, fuel or auxiliary tender component is written in the wrong letter case. It isn't read in any version.
 
+## Fixed after 0.4.1
+
+These fixes are in development builds. They are not in a release yet.
+
+- **Sight glasses on a grade.** Where a pack makes the sight glass react to a grade, the water level now moves the right way, whichever way the locomotive faces in its train.
+- **Grade in `/bwte`.** A plus now means the front of the locomotive points uphill. [Steam plant readings](/BellsAndWhistles-Docs/simpling-operation/#steam-plant-readings)
+- **Connector rotation in the in-game editor.** If `useTransformRotation` is `null` in the file, it now stays off when you give that end a rotation.
+- **Valve gear messages.** The companion's list after **Apply** and the `Valve gear is off on` line in the log name the current buttons and settings.
+- **The mod's ZIP.** `README.txt` has the installation steps, and `Notices` lists the libraries inside `0Harmony.dll`.
+
 ## Changes in 0.3.1
 
 - [Buy Bunker-C](/BellsAndWhistles-Docs/fuel-services/#supplying-your-loader) at interchanges that supply diesel. The default price is $0.27 a gallon. Loader examples show oil and wood receiving, storage and locomotive outlets.
