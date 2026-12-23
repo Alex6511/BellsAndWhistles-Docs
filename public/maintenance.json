@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-12-22",
+  "reviewedOn": "2026-12-23",
   "maxAgeDays": 30,
   "scope": [
+    "Reviewed the development guides for the first fixes after B&W 0.4.1: the sight glass reading on a grade, the sign of the grade in /bwte, connector rotation in the in-game editor, and the names in the valve gear messages. Each changed guide says what 0.4.1 does. Checked the grade direction against how Railroader 0.6.3 measures it. The 0.4.1 snapshot and the earlier ones are unchanged.",
     "Prepared the B&W 0.4.1 release guides for Railroader 0.6.3 or later. Compared every current guide with the 0.4.1 scripts, settings, editor fields, Blender add-on and Unity companion. Moved the valve gear, steam plant and simpling guides out of Future plans and kept their old addresses working. Rewrote installation, migration, what's new and runtime validation for 0.4.1, checked the download names and author tools against the Developer Kit and the separate Blender add-on download, and corrected control names, defaults and messages that differed from the release. The sign API stays in Future plans for 0.4.2. Earlier snapshots are unchanged.",
     "Reviewed the upcoming B&W 0.4.2 sign API for Railroader 0.6.3. Checked the C# registration lifetime, the Relay runtime import and ownership checks, ID and text limits, and the distinction between registering a type and placing it. Kept the guide in Future plans and preserved all release snapshots.",
     "Checked the development simpling guide against the RC3-AE mode ratings, controller and pressure readings, wheel speeds and separate exhaust routing. Kept the original RC3 fixed rating instructions and existing release snapshots intact.",

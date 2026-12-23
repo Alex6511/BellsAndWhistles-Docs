@@ -1052,7 +1052,7 @@ After **Apply**, check these five things before you try your loco.
 1. Build the pack again in **Railroader → Asset Packs** and install that build. A build from before **Apply** has no valve gear in it.
 2. The game has **Bells and Whistles 0.4.1 or later**. Earlier public versions don't provide valve gear. Check `"version"` in `Info.json`, inside the `bells-and-whistles` folder in the game's `Mods` folder.
 3. The game's `Mods` folder holds **only one copy** of Bells and Whistles. Remove an earlier one before you install 0.4.1.
-4. In Railroader, **Preferences → Features → Experimental → Allow DLL Mods** is on. The companion's own list calls it **Allow Unsafe DLL Mods**. Restart the game after you change it.
+4. In Railroader, **Preferences → Features → Experimental → Allow DLL Mods** is on. In 0.4.1, the companion's own list calls it **Allow Unsafe DLL Mods**. Restart the game after you change it.
 5. Enable **Bells and Whistles** and the **locomotive pack** under **Mods** on the main menu.
 
 **Check `Player.log`.** Start the game, load a save, place the locomotive and close the game. On Windows, open `%USERPROFILE%\AppData\LocalLow\Giraffe Lab LLC\Railroader\Player.log` (you can paste that path into File Explorer). Search for `Bells and Whistles`, for `Valve gear` with a space and for `ValveGear` as one word. The lines use both spellings.
@@ -1077,7 +1077,7 @@ An optional pack ships its valve gear component switched off, and its `Scripts/D
 
 | After "For the author:" the line says | What to do |
 | --- | --- |
-| `nothing in the pack's Scripts/Data.rl switches component "<id>" on`, or `the pack has no Scripts/Data.rl, so nothing switches component "<id>" on` | In Unity, open **Railroader → Bells and Whistles → Valve Gear** and choose **Review pack changes** under **B&W parts in this pack**. The log line calls this button **Review and apply**. Read the changes and choose **Apply** if offered. Then build the pack again and install that build. |
+| `nothing in the pack's Scripts/Data.rl switches component "<id>" on`, or `the pack has no Scripts/Data.rl, so nothing switches component "<id>" on` | In Unity, open **Railroader → Bells and Whistles → Valve Gear** and choose **Review pack changes** under **B&W parts in this pack**. In 0.4.1, the log line calls this button **Review and apply**. Read the changes and choose **Apply** if offered. Then build the pack again and install that build. |
 | `the game loads this pack before Bells and Whistles, so its script finds no valve gear support`, or `…, which is too early for valve gear` | Follow the same steps. For optional packs, the companion adds Bells and Whistles to `load.after` in `Info.json`. |
 | `the game stopped the pack's Scripts/Data.rl with the error …, which may be the reason` | Correct the script at the line that the error names. Did the companion write that line? Then do the same as above instead. |
 | `the game also stopped the pack's Scripts/Data.rl with the error …` | Correct the script, and do the same as above. |

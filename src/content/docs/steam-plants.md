@@ -390,6 +390,8 @@ Check which position of your cab handle writes `true` before you choose `openWhe
 
 All sight glasses of a locomotive show the same level.
 
+In B&W 0.4.1, a grade can move the reading the wrong way. It depends on which way the locomotive faces in its train. This is fixed in development builds.
+
 <span id="4-attach-the-proposed-carrier-safely"></span>
 
 ## Attach the component
