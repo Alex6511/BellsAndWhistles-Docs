@@ -59,14 +59,22 @@ When you move a connected cab control, its setting changes to **Cab**. Choose **
 
 ### Open the throttle gently
 
-| Handle travel | What happens |
+The throttle works differently in development builds and in B&W 0.4.1.
+
+**In development builds** the pull follows the handle at every speed, also at a standstill. The throttle sets the steam pressure that reaches the cylinders.
+
+| Throttle | Pull, compared with full throttle at the same speed |
 | --- | --- |
-| First quarter | A small pilot valve opens, up to about 4% of the full opening. At a standstill the pressure behind the throttle can take several seconds to build. |
-| The rest | The main valve opens evenly to the full opening. |
+| 10% | About a tenth |
+| 20% | About a fifth |
+| 50% | About half |
+| 100% | All of it |
 
-Small openings help you build up force slowly. Even 10% throttle can give a strong start, because at low speed the steam has time to build pressure.
+To start a heavy train, open the throttle until the train moves. If the drivers slip, ease it until they grip.
 
-Open cylinder cocks use up much of the steam at small openings. Close them, or open the throttle further.
+Steam that is already in the steam chests stays there until the wheels turn. If you ease the throttle while the locomotive stands still, the pull stays until it moves.
+
+**In B&W 0.4.1** the throttle sets the size of the steam opening. At low speed the steam has time to build pressure behind any opening. Even 10% throttle can then give almost the full pull and make the drivers slip. Open the throttle a little and close it again before the drivers slip. Open cylinder cocks use up much of the steam at small openings.
 
 <span id="check-the-pulling-force"></span>
 
