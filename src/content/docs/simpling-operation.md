@@ -157,7 +157,7 @@ If you fire or feed from the cab, open the whole line. An injector gives water o
 
 Open **Cylinder cocks** to drain the steam chests.
 
-**Shut down the fire.** Close the throttle and set **Firing** to **Off**. The fuel that is already in the fire burns on. As the boiler cools, its pressure falls.
+**Shut down the fire.** Close the throttle and set **Firing** to **Off**. The fuel that is already in the fire burns on. In development builds a bed of coal or wood then rests and burns slowly, so the pressure of a large locomotive takes hours to fall. With **Auxiliaries** on **Off** it can stay up for several hours. In B&W 0.4.1 the bed burns out much sooner.
 
 **Restart a cold locomotive.**
 

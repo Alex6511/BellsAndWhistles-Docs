@@ -124,7 +124,7 @@ Every number and property key below is a made-up placeholder. It is not a real l
         "targetFill": 0.7,
         "maxFuelKgS": 1.3,
         "maxFeedKgS": 8,
-        "fuelHeatingValueJKg": 28000000,
+        "fuelHeatingValueJKg": 20000000,
         "ashFraction": 0.1,
         "bedResidenceS": 300,
         "initialBedKg": 200,
@@ -161,7 +161,7 @@ Every number and property key below is a made-up placeholder. It is not a real l
 
 - `profile` is an object inside `parameters`. It isn't a file name.
 - B&W matches field names exactly, including capital letters.
-- A required field with the wrong name is reported as missing. **An optional field with the wrong name is ignored without a message.** Check the spelling of `cab`, `instruments`, `automatic`, `reducedGaugePa`, `efficiency` and the names inside `cab` and `instruments`.
+- A required field with the wrong name is reported as missing. **An optional field with the wrong name is ignored without a message.** Check the spelling of `cab`, `instruments`, `automatic`, `reducedGaugePa`, `efficiency`, `clearance`, `exhaustAreaM2` and the names inside `cab` and `instruments`.
 - Write numbers as numbers, not as text. Write `cylinders` as a whole number without a decimal point.
 - B&W ignores fields it doesn't know, for example an `id` you add to a cylinder bank as a label.
 
@@ -192,7 +192,7 @@ A **cylinder bank** is a set of equal cylinders that take steam from one place a
 
 Bind the main engine and every additional engine set exactly once. A locomotive without additional engine sets has one group with `"kind": "main"`.
 
-**`cylinderBanks`** lists the cylinders. All fields except `efficiency` are required.
+**`cylinderBanks`** lists the cylinders. All fields except the last three are required.
 
 | Field | Unit | Allowed | Meaning |
 | --- | --- | --- | --- |
@@ -204,12 +204,16 @@ Bind the main engine and every additional engine set exactly once. A locomotive 
 | `driverDiameterM` | Metres | Above 0 | Diameter of the wheels the bank turns |
 | `expansionExponent` | | 1 to 2 | How fast pressure falls as the steam expands after cutoff. A higher number gives less work. |
 | `efficiency` | | Optional, above 0 and at most 1. Default 1. | **Development builds only.** The share of the cylinder work that reaches the wheel rim. The rest is lost in pipes, valves and machinery. The bank uses the same steam at any value. |
+| `clearance` | | Optional, 0 or more and below 1. Default 0. | **Development builds only.** The space at each end of the cylinder that the piston doesn't sweep, as a share of the space it does. Every stroke fills it with steam, so the bank uses more steam, most of all at a short cutoff. |
+| `exhaustAreaM2` | Square metres | Optional, above 0. Left out, the exhaust costs no pressure. | **Development builds only.** Flow area of the exhaust nozzle. The more steam leaves, the more the exhaust pushes back, so the pull falls with speed, most of all at a long cutoff. Use it on a bank whose `exhaust` is `stack`. If your nozzle is already a volume with a connection to the stack, leave this field out, or the plant counts the nozzle twice. |
 
 The reverser sets the cutoff for all banks: none below 10% reverser, then 15% to 85%.
 
 The force B&W calculates is the cylinder work at the wheel rim. Without `efficiency` nothing is lost on the way, so a bank that takes steam straight from the boiler starts with about 98% of the pull that full boiler pressure would give. Published ratings usually count on 85%. [Match a published rating](#match-a-published-rating) shows the value to use.
 
-B&W 0.4.1 ignores `efficiency` and calculates with 1.
+Without `clearance` and `exhaustAreaM2` a plant uses less steam than a real locomotive and pulls too hard when it runs fast with a long cutoff. [Match the pull at speed](#match-the-pull-at-speed) shows the values to start with.
+
+B&W 0.4.1 ignores these three fields. It calculates with an `efficiency` of 1 and without the other two.
 
 <span id="3-define-what-the-valves-actually-connect"></span>
 
@@ -320,9 +324,9 @@ All fields of `generator` are required.
 | `targetFill` | Share of `shellM3` | Between 0 and 1 | Normal water level. A new plant starts with it, and **Assisted** feedwater keeps it. |
 | `maxFuelKgS` | kg/s | Above 0 | Fuel fired at full firing rate |
 | `maxFeedKgS` | kg/s | Above 0 | Water fed at full feed. The draft on the fire is also strongest when this much steam leaves through the stack. |
-| `fuelHeatingValueJKg` | J/kg | Above 0 | Heat in the burnable part of the fuel |
+| `fuelHeatingValueJKg` | J/kg | Above 0 | Heat that the burnable part of the fuel brings into the boiler. Use less than the heating value in a table, because unburnt fuel and hot gas leave through the stack. For coal that is burnt hard, about 60% of it is right. |
 | `ashFraction` | Share | 0 or more, below 1 | Part of the fuel that is ash |
-| `bedResidenceS` | Seconds | Above 0 | How long fuel stays in the fire. Each second the fire burns the bed ÷ this time × (0.2 + draft), with a draft from 0 to 1. |
+| `bedResidenceS` | Seconds | Above 0 | How long fuel stays in the fire. Each second the fire burns the bed ÷ this time × (blower + draft). The draft comes from the exhaust steam and goes from 0 to 1. The blower adds 0.2 at full firing. Without firing, a bed of coal or wood rests and gets 0.01. An oil flame always gets 0.2. |
 | `initialBedKg` | Kilograms | 0 or more | Fuel on the grate in a new plant |
 | `evaporatorM2` | Square metres | Above 0 | Surface that heats the water |
 | `superheaterM2` | Square metres | 0 or more | Surface that superheats the steam. `0` means saturated steam. |
@@ -344,7 +348,9 @@ Choose a `targetFill` well inside these levels, all given as a share of `shellM3
 | Above 0.90 | Water leaves with the steam and reduces the throttle's effect. |
 | Above 0.92 | Feedwater starts to run to the overflow. |
 
-**Assisted** firing asks for full fire up to about 89% of `workingPressurePa`, then less, and none at 102%.
+**Assisted** firing asks for full fire up to 95% of `workingPressurePa`, then less, and none from `workingPressurePa` on. So a standing locomotive takes no more fuel from its tender than it needs to stay hot and to feed its auxiliaries.
+
+B&W 0.4.1 fires differently. Its bed always gets 0.2 from the blower. **Assisted** asks for full fire up to about 89% and for none at 102%, so a standing locomotive burns more fuel and blows steam off through its safety valves.
 
 <span id="6-check-resources-and-compatibility"></span>
 
@@ -611,13 +617,26 @@ These steps need a development build. B&W 0.4.1 ignores `efficiency`, so a pack 
 3. Compare the simple rating of **All sets** last. If it is too low, raise `reducedGaugePa` of the valve that feeds the low-pressure cylinders. If it is too high, lower it. This doesn't change the compound rating.
 4. Look at **FoA** of each engine set, for simple and for compound. Below about 3.2 the set can slip on dry rail when you start with full throttle. If one set is well below the other, it pulls more than its share.
 
+### Match the pull at speed
+
+These steps need a development build too. Drive at a steady speed on a constant grade with full throttle. Compare the live **Rim TE** of **All sets** in `/bwte` with a published curve of the tractive effort. A locomotive with one engine set has no **All sets** row, so use its only row.
+
+A drawbar pull counts only what is left behind the tender. Before you compare, add what the engine and tender take for themselves: about 25 pounds for each ton on the drivers, and 20 pounds for each ton of engine and tender and each percent of grade. A ton here is 2,000 pounds. A tonnage rating in tons is the weight of a train, not a force, so you can't compare it directly.
+
+1. Set `clearance` on each bank. In 1917 the American Locomotive Company used 0.09 for the cylinders of a simple locomotive. For a compound in road service it used 0.14 for the high-pressure and 0.09 for the low-pressure cylinders. These figures are for superheated steam. Use the figure of your locomotive if you have it.
+2. Set `exhaustAreaM2` on each bank that exhausts to the stack. Start with 0.004 for each kilogram of steam that goes through this bank in a second at full power. If all the steam of the locomotive leaves through one bank, that is 0.04 for 10 kg/s, or about 80,000 pounds an hour. If two equal banks exhaust to the stack, each gets half of that. If the pull at speed is too high with a long cutoff, use a smaller area.
+3. Set `maxFuelKgS` to what the fireman or the stoker could fire. A stoker often gave 10,000 to 15,000 pounds an hour, which is 1.3 to 1.9 kg/s.
+4. Set `fuelHeatingValueJKg`. For a coal burner that is worked hard, 20,000,000 is a good start. If the locomotive uses too much coal for its work, raise the value. If it uses too little, lower it.
+5. Repeat [Match a published rating](#match-a-published-rating), because the clearance changes the compound rating a little.
+
 ### Change an estimate
 
-Four estimates usually change the result most. Change one at a time.
+Five estimates usually change the result most. Change one at a time.
 
 - **Starting pull:** `efficiency` of the cylinder banks.
 - **Simple effort:** `reducedGaugePa` limits the steam the low-pressure cylinders get.
-- **Pull at speed:** the `effectiveAreaM2` of the regulator and exhaust connections.
+- **Pull at speed:** `exhaustAreaM2` of the cylinder banks, and the `effectiveAreaM2` of the regulator and exhaust connections.
+- **Steam use:** `clearance` of the cylinder banks.
 - **Endurance:** `maxFuelKgS`, `heatTransferWM2K` and the two heating surfaces.
 
 ## Read and control the plant from a script
