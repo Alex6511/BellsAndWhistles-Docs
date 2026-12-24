@@ -24,7 +24,7 @@ Know these limits before you start:
 - One boiler for each locomotive. The fuel is coal, wood or Bunker-C.
 - All cylinders use the same cutoff, taken from the reverser. You can't set a separate cutoff for the low-pressure cylinders.
 - Nothing wears out or breaks. A boiler that ran dry can be filled again.
-- No field in the boiler, cylinder or pipe data has a default. B&W doesn't guess a missing number.
+- Only three fields in the boiler, cylinder and pipe data have a default: `efficiency`, `clearance` and `exhaustAreaM2` of a cylinder bank. B&W doesn't guess any other missing number.
 
 ## 1. Prepare the locomotive and its evidence
 
@@ -250,7 +250,7 @@ B&W 0.4.1 ignores these three fields. It calculates with an `efficiency` of 1 an
 
 ### What the throttle does
 
-**In development builds** the throttle sets a pressure. A `regulator` connection opens fully and closes as the pressure at `to` rises to the handle's share of the boiler's gauge pressure. At 50% throttle the chest holds about half of that pressure, so the locomotive pulls about half as hard. At 100% nothing is held back. A larger `effectiveAreaM2` fills the chest faster and keeps the pull up at speed. It doesn't change what the handle does.
+**In development builds** the throttle sets a pressure. A `regulator` connection opens fully and closes as the pressure at `to` rises to the handle's share of the boiler's gauge pressure. At 50% throttle the chest holds about half of that pressure, so the locomotive pulls about half as hard. At 100% nothing is held back. A larger `effectiveAreaM2` fills the chest faster and keeps the pull up at speed. It doesn't change what the handle does. If a bank has an `exhaustAreaM2`, a part opening gives more than its share at speed with a long cutoff, because the nozzle holds a full pull back more than a small one.
 
 A reducing valve that draws from a volume, such as a steam chest, follows the throttle too. At 50% throttle, one with a `reducedGaugePa` of 355,000 closes at about half of that. A reducing valve that draws straight from the `boiler` keeps its own pressure, unless its `control` is `regulator`.
 
@@ -619,7 +619,7 @@ These steps need a development build. B&W 0.4.1 ignores `efficiency`, so a pack 
 
 ### Match the pull at speed
 
-These steps need a development build too. Drive at a steady speed on a constant grade with full throttle. Compare the live **Rim TE** of **All sets** in `/bwte` with a published curve of the tractive effort. A locomotive with one engine set has no **All sets** row, so use its only row.
+These steps need a development build too. Drive at a steady speed on a constant grade with full throttle. At each speed, use the cutoff that gives the most pull while the boiler pressure holds. If you leave the reverser at full travel, the pressure falls at higher speeds and the pull drops below the curve. Compare the live **Rim TE** of **All sets** in `/bwte` with a published curve of the tractive effort. A locomotive with one engine set has no **All sets** row, so use its only row.
 
 A drawbar pull counts only what is left behind the tender. Before you compare, add what the engine and tender take for themselves: about 25 pounds for each ton on the drivers, and 20 pounds for each ton of engine and tender and each percent of grade. A ton here is 2,000 pounds. A tonnage rating in tons is the weight of a train, not a force, so you can't compare it directly.
 
