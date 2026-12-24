@@ -133,7 +133,7 @@ The **starting ratings** below don't change while you drive.
 | **FoA** | Driver weight divided by **Rated TE** |
 | **Driver weight (lb)** | The weight on this set's drivers |
 
-- **With a steam plant,** the heading reads **Simple starting ratings (lbf at 2.24 mph)** or **Compound starting ratings (lbf at 2.24 mph)**, for the mode you selected. B&W works them out for a boiler ready to work, full throttle and 85% cutoff, 10 seconds after the start. Live effort can be higher or lower. **Calculating** disappears after a moment. **Unavailable** usually means the valve doesn't settle within those 10 seconds.
+- **With a steam plant,** the heading reads **Simple starting ratings (lbf at 2.24 mph)** or **Compound starting ratings (lbf at 2.24 mph)**, for the mode you selected. B&W works them out for a boiler ready to work, full throttle and 85% cutoff, one minute after the start. Live effort can be higher or lower. **Calculating** disappears after a moment. **Unavailable** usually means the valve doesn't settle within that minute. B&W 0.4.1 uses 10 seconds instead of one minute, so its ratings for a compound differ.
 - **Without a plant,** the heading reads **Railroader starting ratings (lbf)**. These are the game's own ratings.
 
 **All sets** adds the sets together. It appears if the locomotive has more than one. Use the **Slip** column of each set, not a fixed FoA, to see when wheels lose their grip.

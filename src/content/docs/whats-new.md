@@ -51,6 +51,8 @@ B&W now logs a warning when a parameter name of a geared, firing, fuel or auxili
 These fixes are in development builds. They are not in a release yet.
 
 - **Throttle on locomotives with a steam plant.** The pull now follows the throttle at every speed: 20% throttle gives about a fifth of the full pull. In 0.4.1 even a small opening gives almost the full pull at low speed and can make the drivers slip. Full throttle is unchanged. [Open the throttle gently](/BellsAndWhistles-Docs/simpling-operation/#open-the-throttle-gently)
+- **Starting ratings in `/bwte`.** On a locomotive with a steam plant, they now show the pull after one minute instead of 10 seconds, when the receiver of a compound has filled. [Read the tractive effort window](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort)
+- **Cylinder losses, for pack authors.** The new optional field `efficiency` says how much of a cylinder bank's work reaches the wheels. With it you can match the starting pull to a published rating, so that a high-pressure engine doesn't start with more pull than its drivers can hold. Profiles without the field work as before. [Match a published rating](/BellsAndWhistles-Docs/steam-plants/#match-a-published-rating)
 - **Sight glasses on a grade.** Where a pack makes the sight glass react to a grade, the water level now moves the right way, whichever way the locomotive faces in its train.
 - **Grade in `/bwte`.** A plus now means the front of the locomotive points uphill. [Steam plant readings](/BellsAndWhistles-Docs/simpling-operation/#steam-plant-readings)
 - **Connector rotation in the in-game editor.** If `useTransformRotation` is `null` in the file, it now stays off when you give that end a rotation.
