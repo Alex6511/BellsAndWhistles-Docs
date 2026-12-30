@@ -8,11 +8,11 @@ This optional exercise shows how one control, the **reverser**, can move a locom
 | Your starting point | Where to begin |
 | --- | --- |
 | A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/valve-gear-quick-start/) |
-| A teaching rig from the Developer Kit | Follow the practice steps below. |
+| A teaching rig from the author files | Follow the practice steps below. |
 
 ## What you need
 
-Pick a starting file. The two practice files are in the B&W 0.4.1 Developer Kit on the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). They open in **Blender 4.5 or later**. Save a copy before you edit a file.
+Pick a starting file. The two practice files are in the `For authors` folder of `BellsAndWhistles-v0.4.1.zip`, which you get from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). They open in **Blender 4.5 or later**. Save a copy before you edit a file.
 
 | To practise | Open |
 | --- | --- |
@@ -181,7 +181,7 @@ Does the pivot stay in place when the reverser turns? Then skip this step.
 
 ## Part 3: Two other joints
 
-Does your valve gear have neither of these two? Go on with [step 19](#19-turn-the-wheels). To practise them, open `ValveGear-Rig-Practice-2.blend` from the kit: parts 1 and 2 are done there.
+Does your valve gear have neither of these two? Go on with [step 19](#19-turn-the-wheels). To practise them, open `ValveGear-Rig-Practice-2.blend` from `For authors`: parts 1 and 2 are done there.
 
 Does it have yet another joint, such as a block in a curved link? [Tell us which one](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new).
 

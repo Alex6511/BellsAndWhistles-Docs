@@ -15,7 +15,7 @@ The firing settings are the same in every version since **0.3.0**. Require `alex
 
 **Make B&W a required dependency.** Without it, the game looks for coal. Turning off the firing script leaves the same fuel slots on the engine or tender.
 
-**Using the Unity companion?** The companion in the 0.4.1 Developer Kit can write the dependency for you. In its window, go to [B&W parts in this pack](/BellsAndWhistles-Docs/valve-gear/#bw-parts-in-this-pack). For a pack with an oil or wood burner it offers **Requires Bells and Whistles** only. Choose **Review pack changes**, then **Apply** if you see changes. The companion adds the mod identifier (ID) without a minimum version, so add the version in `Info.json` yourself. It also reports a missing, duplicate or mismatched fuel or water slot. It leaves the slots alone.
+**Using the Unity companion?** The [0.4.1 companion](/BellsAndWhistles-Docs/authors/#get-the-author-files) can write the dependency for you. In its window, go to [B&W parts in this pack](/BellsAndWhistles-Docs/valve-gear/#bw-parts-in-this-pack). For a pack with an oil or wood burner it offers **Requires Bells and Whistles** only. Choose **Review pack changes**, then **Apply** if you see changes. The companion adds the mod identifier (ID) without a minimum version, so add the version in `Info.json` yourself. It also reports a missing, duplicate or mismatched fuel or water slot. It leaves the slots alone.
 
 ## Declare the firing type
 

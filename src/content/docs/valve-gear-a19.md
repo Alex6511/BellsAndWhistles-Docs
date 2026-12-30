@@ -9,17 +9,17 @@ description: "Connect the three takes to the reverser in Unity. Check that the r
 
 Keep your original wheel animation. It tells B&W where the wheel is in each turn. You’ll connect the three takes to the reverser and check that the valve gear moves without making the wheel jump.
 
-Start with your pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) and the three FBX files from Part 1. Each file contains an animation clip. To practice with finished takes, use the `Author Starter` folder in the Developer Kit. The pictures show the Lunar Locomotive Works (LLW) 440-19 American, or A-19.
+Start with your pack in the [Railroader Asset Development Kit (ADK)](https://github.com/giraffelab/railroader-adk/tree/dc2bd82) and the three FBX files from Part 1. Each file contains an animation clip. To practice with finished takes, use the `Author Starter` folder in the [author files](/BellsAndWhistles-Docs/authors/#get-the-author-files). The pictures show the Lunar Locomotive Works (LLW) 440-19 American, or A-19.
 
 ## Open Valve Gear in Unity
 
-1. Close Unity. Extract the Developer Kit from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742) if you haven’t yet. Open its `Companion` folder.
+1. Close Unity. If you haven’t yet, download `BellsAndWhistles-v0.4.1.zip` from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742) and extract it. Open `For authors`, then `Companion`.
 2. Copy the whole `com.alex6511.bells-and-whistles.valve-gear` folder into your ADK project’s `Packages` folder. Replace any earlier copy.
 3. Open the folder you copied. You should see `package.json` right inside it. It gives the version as `0.4.1-preview.4`. That’s the right companion for B&W 0.4.1.
 
 [![The companion folder sits directly inside Packages. Open it to find package.json.](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)](/BellsAndWhistles-Docs/valve-gear/a19/install.webp)
 
-**Did an earlier kit give you a `.tgz` package?** The new folder takes its place.
+**Did an earlier version give you a `.tgz` package?** The new folder takes its place.
 
 4. Reopen the project in **Unity 6000.3.28f1**. If you edited your pack in Railroader, review those changes under **Railroader → Asset Packs** and click **Pull** first.
 5. Back up your pack. In **Edit Mode**, open **Railroader → Bells and Whistles → Valve Gear**.
@@ -149,7 +149,7 @@ On the A-19, the valve stem moves **75 mm** over a full wheel turn in reverse or
 <details>
 <summary>Turn on B&W and your pack in Railroader 0.6.3</summary>
 
-1. Download `BellsAndWhistles-v0.4.1.zip` from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742) and extract it. Copy its `bells-and-whistles` folder into `Documents/Railroader/Mods`. Keep one copy there. Leave your own build in `ModDev`.
+1. Copy the `bells-and-whistles` folder from `BellsAndWhistles-v0.4.1.zip` into `Documents/Railroader/Mods`. Keep one copy there. Leave your own build in `ModDev`.
 2. B&W uses a dynamic-link library (DLL) to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**. In 0.4.1, the message in Unity calls this setting **Allow Unsafe DLL Mods**.
 3. Choose **Allow** and restart Railroader.
 4. Open **Mods**. Enable **Bells and Whistles** and your locomotive pack. The A-19 also needs LLW Volume 2. Click **Apply**.
