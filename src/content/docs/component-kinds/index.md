@@ -78,7 +78,7 @@ Put a `ComponentKinds.json` file next to `Info.json`:
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `kind` | yes | The name used in `"kind"`. It must start with your pack's domain and a dot, then a capital letter, using only letters and digits. For pack `example/car-greeting` the domain is `example`, so `example.CarGreeting` is valid. |
+| `kind` | yes | The name used in `"kind"`. It must start with your pack's domain and a dot, then a capital letter, using only letters and digits, up to 64 characters after the dot. For pack `example/car-greeting` the domain is `example`, so `example.CarGreeting` is valid. |
 | `displayName` | no | The name in the editor's **Add Component** menu. Use words made of letters and digits, each starting with a capital letter. Without it, the menu shows the part of `kind` after the dot, split into words. |
 | `script` | yes | The exported Relay module that runs the component, written like a `Script` component's `scriptAsset`: `domain/Export`, or `./Export` for your own pack. |
 | `appliesTo` | no | Where the editor offers the kind: `car` (the default), `prop`, `truck`, or `any`. Give one value or a list. |
@@ -101,7 +101,7 @@ Each setting has:
 | `trueFalse` | `true` or `false` | `false` |
 | `textList` | a list of text values | `["Body", "Lamp"]` |
 
-Capital letters, spaces, dashes and slashes in `type` are ignored, so `whole number` and `true/false` work too.
+Capital letters, spaces, dashes, underscores and slashes in `type` are ignored, so `whole number` and `true/false` work too.
 
 ### 3. Write the script
 

@@ -17,7 +17,7 @@ Railroader lets authors put a `Bell` on any car. Bells and Whistles (B&W) connec
 ## How Tender Bells works
 
 - It looks for loaded cars whose car type is a tender. Each one needs real `RollingStock.Bell` components in its body, built from the definition.
-- It finds the locomotive next to the tender. This also works through a chain of coupled tenders. The [0.3.1 coupling fix](/BellsAndWhistles-Docs/runtime-validation/) stops routing when a coupler opens, including while the cars remain touching, and restores it after recoupling.
+- It finds the locomotive next to the tender. This also works through a chain of coupled tenders. Routing stops when a coupler opens, even while the cars still touch, and starts again after recoupling.
 - Every frame, it copies the locomotive's bell state to the tender bell. As a result, the bell hotkey, the cab controls and Auto Engineer all work for the tender bell.
 - Optionally, the locomotive's headlights choose which bell rings. [Routing with the TenderBell carrier](#routing-with-the-tenderbell-carrier) explains how.
 
@@ -60,7 +60,7 @@ List `alex6511/bells-and-whistles` under `dependencies.optional` in your pack's 
 
 Without the mod, your cars still load, but each car with an **enabled** [carrier](/BellsAndWhistles-Docs/authors/#what-a-carrier-is) logs a script-resolution error.
 
-**Unreleased.** To ship a TenderBell carrier that logs nothing without Bells and Whistles, ship it with `"enabled": false` on the Script component, and switch it on in `Data.rl` when `alex6511/tender-bell-api-v1` exists. Development builds after 0.3.1 have that marker.
+To ship a TenderBell carrier that logs nothing without Bells and Whistles, put `"enabled": false` on the `Script` component and switch it on in `Data.rl` when the marker `alex6511/tender-bell-api-v1` exists. [Make B&W parts optional](/BellsAndWhistles-Docs/authors/#make-bw-parts-optional) shows the steps. The marker needs B&W 0.4.1. With 0.3.1 the carrier stays off, so the tender bell rings with the locomotive's bell.
 
 ## Routing with the TenderBell carrier
 
@@ -90,7 +90,7 @@ Put `enabled` inside `parameters`. If you set `"enabled": false` on the `Script`
 
 B&W ignores an invalid value in every version. If `routing` is invalid, B&W checks the next TenderBell carrier, then the [legacy markers](#legacy-routing-markers). If neither supplies a routing choice, it uses `mirror`. If `enabled` is neither `true` nor `false`, the tender bell still follows the locomotive.
 
-**Unreleased change after 0.3.1.** The log now warns you and shows the invalid value. Versions 0.3.0 and 0.3.1 ignore it silently.
+B&W 0.4.1 also logs a warning that shows the invalid value. Versions 0.3.0 and 0.3.1 ignore it silently.
 
 With `headlightDirection`, the locomotive's headlights choose which bell rings while its bell is on:
 
@@ -114,3 +114,4 @@ Without a carrier, the legacy markers still select headlight routing. Any one of
 - A `[BellsAndWhistles:HeadlightDirection]` token in the `name` of the tender's `Bell` component, for example `"name": "Tender Bell [BellsAndWhistles:HeadlightDirection]"`.
 - A `[TenderBells:HeadlightDirection]` token in that `name`.
 - A `BellsAndWhistles.HeadlightDirection` metadata tag on the tender.
+- A `TenderBells.HeadlightDirection` metadata tag on the tender.

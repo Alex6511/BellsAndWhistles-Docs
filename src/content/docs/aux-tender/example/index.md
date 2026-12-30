@@ -28,22 +28,28 @@ Check the identifiers and slot before editing. A later pack may use different va
 
 4. **Add Scripts/Data.rl.** Add this file to the pack. The pack's existing `Scripts/Main.rl` is unchanged.
 
-    This download assumes you’re adding a new file. If you already have `Data.rl`, keep it. [Put the water car change inside a marker check](/BellsAndWhistles-Docs/aux-tender/#3-turn-the-component-on-from-datarl) in your existing `modifyDefinitions` function. The download’s `return` would skip any later changes when B&W is missing.
+    If you already have `Data.rl`, keep it. Copy the whole `if` block into your existing `modifyDefinitions` function. Keep your other changes outside the block, so they also run for players without B&W.
 
     ```text title="Scripts/Data.rl"
     // Turns on the aux tender script only when Bells and Whistles provides it, so the car still
     // loads cleanly, with no warnings, for players who don't have that mod.
     func modifyDefinitions(definitions) {
-        if definitions._getDefinition("alex6511/aux-tender-api-v1") == null { return }
-        definitions.merge("eilelwen/vgn-ae-at", {
-            "definition": { "components": { "aux-tender": { "enabled": true } } }
-        })
+        if definitions._getDefinition("alex6511/aux-tender-api-v1") != null {
+            definitions.merge("eilelwen/vgn-ae-at", {
+                "definition": { "components": { "aux-tender": { "enabled": true } } }
+            })
+        }
     }
     ```
 
     <a href="/BellsAndWhistles-Docs/aux-tender/example/Scripts/Data.rl" download="Data.rl">Download Data.rl</a>
 
-    Keep the leading underscore in `_getDefinition`. Railroader 0.6.3 has no `getDefinition`, and a script that calls it stops with an error. If you downloaded `Data.rl` before this correction, download it again.
+    Keep the leading underscore in `_getDefinition`. Railroader 0.6.3 has no `getDefinition`, and a script that calls it stops with an error.
+
+    **Did you copy this file from an earlier guide?** Two lines are worth checking:
+
+    - `getDefinition` without the underscore stops the script, as above.
+    - `== null { return }` at the top leaves the function early when B&W is missing. In a file that holds only the water car change, that does no harm. In a longer `modifyDefinitions`, players without B&W lose every change below that line. Use the `if` block above instead.
 
 ## Check the result
 

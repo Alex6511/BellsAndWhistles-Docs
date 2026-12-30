@@ -12,7 +12,7 @@ A fuel service lets a nearby locomotive or tender take Bunker-C oil or wood from
 
 ## Refill a locomotive or tender
 
-1. Find an outlet for the right fuel. A finite supply needs [a delivery of oil or wood](#supplying-your-loader-031) before it can fill your car.
+1. Find an outlet for the right fuel. A finite supply needs [a delivery of oil or wood](#supplying-your-loader) before it can fill your car.
 2. Stop with the filling point of the fuel car beside the outlet. On a tender engine, line up the tender.
 3. Watch the fuel quantity. An enabled outlet normally fills the nearest compatible car automatically. The host updates the load about once per second of game time.
 
@@ -26,19 +26,20 @@ A fuel service lets a nearby locomotive or tender take Bunker-C oil or wood from
 
 Provide the model, its placement, the industry storage and the load targets. See the [oil facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L180-L212) and [wood facility](https://github.com/Alex6511/BellsAndWhistles-Docs/blob/77a6ee3f513be2a9ded2600bce2254b4004b28a5/public/feature-examples/Definitions.json#L214-L246) examples.
 
-Your pack must require B&W and Railroader **0.6.2 or later**. Give each facility an explicit storage and outlet setup. Names and distance alone won’t connect an existing facility.
+Your pack must require B&W. Use `alex6511/bells-and-whistles >=0.3.1` for the supply features below. B&W 0.4.1 itself needs Railroader 0.6.3 or later. Give each facility an explicit storage and outlet setup. Names and distance alone won’t connect an existing facility.
 
 <span id="supplying-your-loader-unreleased-follow-up"></span>
+<span id="supplying-your-loader-031"></span>
 
-## Supplying your loader (0.3.1)
+## Supplying your loader
 
-In **B&W 0.3.1**, an interchange that has a diesel supplier when the map data script runs can also sell Bunker-C. B&W keeps any existing Bunker-C seller.
+In **B&W 0.3.1 and later**, an interchange that has a diesel supplier when the map data script runs can also sell Bunker-C. B&W keeps any existing Bunker-C seller.
 
 1. Send a compatible tank freight car (`TM`) to the interchange.
 2. Choose **Buy Bunker C**. The interchange fills the car and schedules its return.
 3. Check your funds. The default price is **$0.27 per gallon**, plus the game’s handling charge of $30 per car in the tested build.
 
-The default matched diesel during testing. Changing another pack’s diesel price won’t update it. The game’s usual rules for funds, partial fills, progression and return times apply.
+Changing another pack’s diesel price won’t update it. The game’s usual rules for funds, partial fills, progression and return times apply.
 
 Wood is ordinary **`rr/pulpwood`**. Collect it from any native or modded pulpwood provider in a compatible freight car, then deliver it to your wood shed. The native load uses pounds and the `FP,GB` car filter. Provider contracts, production and stock still apply.
 
@@ -48,7 +49,7 @@ Download the [receiving-industry map patch](/BellsAndWhistles-Docs/feature-examp
 
 The example oil receiver has 16,000 gallons capacity and receives 32,000 gallons/game day; wood has 120,000 pounds capacity and receives 240,000 pounds/game day. **Native receiving rates are per game day; B&W outlet rates are per simulated second.** A storage-only receiver uses `sharedStorage: true`, `storageConsumptionRate: 0`, `orderLoads: false`, and `orderAwayEmpties: false`. Keep the facility registered so its scoped storage-only accounting applies.
 
-These supply additions are not in the published 0.3.0 ZIP. The [frozen release guide](/BellsAndWhistles-Docs/0.3.0/fuel-services/) remains unchanged. A pack adding diesel interchanges after B&W's pass can call `BWAuthoring.addBunkerCInterchanges(map)` after adding them; the helper is idempotent. Existing coal towers remain coal-only.
+B&W 0.3.0 has none of these supply features. A pack adding diesel interchanges after B&W's pass can call `BWAuthoring.addBunkerCInterchanges(map)` after adding them; the helper is idempotent. Existing coal towers remain coal-only.
 
 ## Declare storage and an outlet
 
@@ -113,13 +114,13 @@ B&W suppresses freight-delivery receivables only for explicitly bound finite sto
 | `enabled` | `true` | Initial service state, inside `parameters`. The outer component's `enabled: false` prevents registration entirely. |
 | `requireOwned` | `true` | Restrict service to player-owned cars. |
 
-**Unreleased.** Parameter names are matched exactly, in every version: `maxSpeedMph`, not `MaxSpeedMph`. A name in the wrong case is not read. Development builds after 0.3.1 log a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
+Parameter names of both parts are matched exactly: `maxSpeedMph`, not `MaxSpeedMph`. A name in the wrong case is not read. B&W 0.4.1 logs a warning that gives the name and the spelling that is read. B&W 0.3.0 and 0.3.1 skip it without a warning.
 
-**Unreleased.** A `position` that is not a list counts as `[0, 0, 0]`, in every version, so the outlet sits at the carrier's origin. Development builds after 0.3.1 log a warning that gives the value. B&W 0.3.0 and 0.3.1 use the origin without a warning. A list that does not hold three finite numbers is refused, as before.
+A `position` that is not a list counts as `[0, 0, 0]`, so the outlet sits at the carrier's origin. B&W 0.4.1 logs a warning that gives the value. B&W 0.3.0 and 0.3.1 use the origin without a warning. A list that does not hold three finite numbers is refused: the outlet is not registered, and the log says why.
 
 An enabled outlet automatically chooses the nearest eligible fuel load target in reach. The car needs the matching load slot, matching units and spare capacity. A nonempty incompatible load is skipped. Transfer is limited by the rate, remaining capacity and available finite stock.
 
-The [0.3.1 target-discovery fix](/BellsAndWhistles-Docs/runtime-validation/) recognizes native load targets attached outside the car's visual model hierarchy. That correction is required for the native targets exercised by the facility acceptance run.
+The outlet also finds load targets that sit outside the car's visual model, as the game's own `LoadTarget` components do. This needs B&W 0.3.1 or later.
 
 The host performs transfers, approximately once per simulated second. A car does not need an AlternativeFiring carrier merely to receive a matching load: service eligibility is based on its load slot and target.
 
@@ -144,6 +145,6 @@ Only the host can send commands, transfer fuel and write the service state. Clie
 
 Snapshots include `id`, `config`, `enabled`, `state`, `requestedCar`, `fuelId`, `units`, `infinite`, `stock`, `capacity`, `industry` and `providerConflict`. Infinite or unavailable stock/capacity can be `null`; do not treat it as zero. `provider-conflict` is also a service state and eligibility failure.
 
-An eligibility result contains `eligible`, `reason`, `slot`, `enabled`, `carId` and `outletId`. Reasons include missing storage/industry/model, `not-owned`, `moving`, `incompatible-slot`, `incompatible-saved-load`, `full`, `empty` and `out-of-reach`. Eligibility does not require the outlet to be enabled; `start` can enable an eligible outlet. An eligible result does not promise a transfer while the prop is inactive or a provider conflict disables services.
+An eligibility result contains `eligible`, `reason`, `slot`, `enabled`, `carId` and `outletId`. `reason` is `eligible` or one of `outlet-unavailable`, `missing-storage`, `provider-conflict`, `missing-industry`, `model-unavailable`, `not-owned`, `moving`, `incompatible-slot`, `incompatible-saved-load`, `full`, `empty` and `out-of-reach`. An outlet whose prop is inactive gives `outlet-unavailable`. Eligibility does not require the outlet to be enabled; `start` can enable an eligible outlet. An eligible result does not promise a transfer: the outlet can be off, reserved for another car or filling a nearer one.
 
 Common states are `off`, `feeding`, `empty`, `missing-storage`, `missing-industry`, `no-compatible-target` and `error`. A new outlet starts as `ready`; `full` can occur when no transferable capacity remains during a transfer. See [Relay results and observers](/BellsAndWhistles-Docs/relay-api/#results-and-observers).

@@ -28,6 +28,8 @@ for (const file of files) {
   await mkdir(path.dirname(dest), { recursive: true });
   const content = await readFile(file, 'utf8');
   const archived = content.replaceAll(base, (match, offset) => {
+    // Repository links on github.com have no release prefix.
+    if (content.slice(0, offset).endsWith('github.com/Alex6511')) return match;
     const destination = content.slice(offset + base.length);
     // Historical links and proposals belong to their existing destinations.
     // Only links into current guides/assets should acquire this release prefix.

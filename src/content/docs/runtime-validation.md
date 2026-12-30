@@ -2,24 +2,76 @@
 title: Runtime validation
 ---
 
-This page records what passed for **Bells and Whistles (B&W) 0.3.1** and what still needs testing.
+This page records what was checked for **Bells and Whistles (B&W) 0.4.1**. The results for 0.3.1 and an earlier candidate follow as history.
 
 | Test context | Value |
 | --- | --- |
-| Date | 17 November 2026 |
 | Game | Railroader 0.6.3 experimental build 26740326 |
 | Engine | Unity 6000.3.28f1 |
-| Minimum game version in the manifest | Railroader 0.6.2 |
+| Minimum game version in the manifest | Railroader 0.6.3 |
 
-Later game builds need a separate compatibility review. The maintainer confirmed earlier in-game tests for [0.3.0](/BellsAndWhistles-Docs/0.3.0/). The historical results below keep their original scope.
+Later game builds need a separate compatibility review.
 
 | What you’re checking | Read |
 | --- | --- |
-| The build you can install | [Final 0.3.1 results](#final-031-artifact) |
-| A problem with an earlier build | [Fixes found during testing](#fixes-found-through-native-testing) |
+| The build you can install | [Final 0.4.1 results](#final-041-results) |
+| How the features behaved in the game before the release | [Development builds of 0.4.1](#development-builds-of-041) |
+| The previous release | [Final 0.3.1 results](#final-031-artifact) |
+| A problem with a build before 0.3.1 | [Fixes found during testing](#fixes-found-through-native-testing) |
 | What these results tell you about multiplayer | [Checks that remain open](#still-open) |
 
+## Final 0.4.1 results
+
+These checks ran on the final dynamic-link library (DLL).
+
+| Check | Result |
+| --- | --- |
+| Core checks | 11,407 passed |
+| Geared steam checks | 1,511 passed, 16 skipped |
+| Feature checks | 146 passed |
+| Native carrier probe | Passed |
+| Relay script checks | Both passed |
+| Calculations under the game’s own Mono runtime | 104 cases passed. Each compares connector or steam plant results with a reference version. |
+| Native curve and diagnostics reload, in an isolated copy of the game | 14 passed |
+| Author audio, in an isolated copy of the game | 18 passed |
+
+The maintainer tested the release candidate in the game.
+
+Candidate builds of 0.4.1 also passed two runs in the game:
+
+- Six locomotives at once: 28 checks.
+- A Virginian Class AE with a steam plant: 16 checks.
+
+The Blender add-on’s checks for takes and rig practice passed in Blender 5.3. The add-on was also checked in Blender 4.2, 4.3, 4.4 and 4.5.
+
+## Development builds of 0.4.1
+
+These runs used development builds from 2, 3 and 9 December 2026 on Railroader 0.6.3. Each ran in a separate copy of the game with one player and disposable saves. The results belong to those builds.
+
+Ten scenarios passed on 2 December and again on a newer build on 3 December, with 560 checks each time.
+
+| Scenario | Checks | What it covered |
+| --- | ---: | --- |
+| Existing features | 74 | Connectors, tender bell routing, auxiliary tender controls and transfer, unloaded models, uncoupling and recoupling. |
+| Chuff sound protection | 91 | Ordinary sound, chuff timing and four planted sound faults on a moving geared engine, with model and world reloads. |
+| Oil and wood firing | 156 | Geared, tank and articulated engines on oil and on wood: fuel slots, consumption, movement and saved loads that don’t match. |
+| Facilities and models | 104 | Finite outlets, competing outlets, empty and full targets, reach, save and reload, and models that unload. |
+| Supply chain | 52 | Buying Bunker-C at an interchange, collecting pulpwood, filling a depot and refueling a locomotive from it. |
+| Moving Climax | 27 | A geared locomotive in two moving runs with a model reload between them, and its captured sound. |
+| Editor | 18 | Preview and saved declarations in the game’s definition editor. |
+| Author audio | 18 | Sound clips from two packs, missing and wrong assets, cleanup and reload. |
+| Native curve and diagnostics reload | 14 | Sound callbacks on two threads, and the diagnostics display removed and created again. |
+| Home isolation | 6 | Settings and saves stay in the selected game home. |
+
+- **Chuff sound.** The chuff rhythm matched the authored gearing. The planted faults were silenced, and the sound faded back in. Ordinary sound passed through unchanged. The captured Climax sound held no extreme or nonfinite samples.
+- **Gear sound.** A separate scenario passed 90 checks on starting, volume, speed, distance, pauses and reloads. It showed that the gear sound could come back partway up its fade after a silence. That was fixed, and four runs after the fix passed all 90 checks.
+- **Auxiliary tender.** On 9 December the existing features scenario passed 78 checks with a rewritten water pump. Transfers conserved water, continued while the models were unloaded, stopped when the cars were uncoupled and resumed when they were coupled again.
+
+The sound checks measured the game’s audio samples. They did not assess how the sound came across to a listener.
+
 ## Final 0.3.1 artifact
+
+These results are for B&W 0.3.1 on 17 November 2026. It ran on the same game build and engine, with Railroader 0.6.2 as the minimum in its manifest. The maintainer confirmed earlier in-game tests for [0.3.0](/BellsAndWhistles-Docs/0.3.0/).
 
 The final dynamic-link library (DLL) passed **7,962 core tests, 556 geared tests and 13 executable integration checks**. The geared suite skipped 16 existing cases. Offline Unity adapters ran only on copies of the test assemblies. The production DLL stayed unchanged.
 
@@ -81,6 +133,6 @@ The editor fixture used a model from another pack. Its animation-name picker log
 
 ## Still open
 
-A second authenticated Railroader client was unavailable. Multiplayer permission enforcement, rejection of client simulation commands, host/client inventory authority and per-player volume isolation still require a real multiplayer session. Offline host guards do not close those checks.
+A second authenticated Railroader client was unavailable. Multiplayer permission enforcement, rejection of client simulation commands, host/client inventory authority and per-player volume isolation still require a real multiplayer session. Offline host guards do not close those checks. This applies to B&W 0.4.1 and to the earlier versions on this page.
 
 Real multiplayer remains an explicit prerelease limitation. These single-player results do not establish host/client behavior.

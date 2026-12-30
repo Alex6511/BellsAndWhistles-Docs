@@ -1,0 +1,20 @@
+---
+// These guides left Future plans with B&W 0.4.1. Keep their earlier addresses, and any heading anchor, working.
+export function getStaticPaths() {
+  return ['simpling-operation', 'steam-plants', 'valve-gear', 'valve-gear-a19', 'valve-gear-quick-start', 'valve-gear-rig']
+    .map((guide) => ({ params: { guide } }));
+}
+const target = import.meta.env.BASE_URL.replace(/\/?$/, '/') + Astro.params.guide + '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>This guide has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <script is:inline define:vars={{ target }}>location.replace(target + location.hash);</script>
+    <meta http-equiv="refresh" content={`1;url=${target}`} />
+  </head>
+  <body><p><a href={target}>Open the guide at its new address</a></p></body>
+</html>

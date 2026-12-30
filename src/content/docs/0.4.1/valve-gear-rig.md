@@ -1,21 +1,19 @@
 ---
 title: "Optional practice · Rigging the example valve gear"
-description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example. Development documentation, subject to change."
+description: "Make the valve gear of your locomotive follow a reverser in Blender, one action at a time, with the practice model as the example."
+editUrl: false
 ---
-
-:::caution[Bells and Whistles (B&W) 0.4.1 Preview 4 is still in development. It hasn’t been released.]
-:::
 
 This optional exercise shows how one control, the **reverser**, can move a locomotive’s rods and levers together. That link between the control and the moving parts is the **rig**.
 
 | Your starting point | Where to begin |
 | --- | --- |
-| A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/) |
-| A teaching rig from the kit | Follow the practice steps below. |
+| A locomotive with working valve gear | [Part 1 of Bells and Whistles (B&W) setup](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/) |
+| A teaching rig from the author files | Follow the practice steps below. |
 
 ## What you need
 
-Pick a starting file. Save a copy before you edit it.
+Pick a starting file. The two practice files are in the `For authors` folder of `BellsAndWhistles-v0.4.1.zip`, which you get from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742). They open in **Blender 4.5 or later**. Save a copy before you edit a file.
 
 | To practise | Open |
 | --- | --- |
@@ -39,11 +37,11 @@ If the wheels look round in this view, your axles run along X as they do here. I
 
 **Keep the mouse over the 3D view whenever you press a key.** Over the Outliner, **Tab** does nothing.
 
-![The practice model from the side, with the wheel, the rod, the lever and the lift shaft named](/BellsAndWhistles-Docs/valve-gear/rig-01-parts.png)
+![The practice model from the side, with the wheel, the rod, the lever and the lift shaft named](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-01-parts.png)
 
 **On the left side your view is mirrored.** What lies right in a picture lies left for you. Up stays up.
 
-![The practice model with the lift shaft turned by 10 degrees, seen from the right and from the left](/BellsAndWhistles-Docs/valve-gear/rig-01-left.png)
+![The practice model with the lift shaft turned by 10 degrees, seen from the right and from the left](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-01-left.png)
 
 ### 2. Put the 3D cursor in the lift shaft's bearing
 
@@ -61,25 +59,25 @@ No hole there? Any ring around the same middle will do. Does another part cover 
 
 The red and white 3D cursor now stands in the middle of the hole. Use the same steps for each pin.
 
-![The ring around the bearing's hole selected, and then the 3D cursor in its middle](/BellsAndWhistles-Docs/valve-gear/rig-02-bearing.png)
+![The ring around the bearing's hole selected, and then the 3D cursor in its middle](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-02-bearing.png)
 
 ### 3. Add the reverser
 
 Choose **Add → Empty → Arrows**. Press **F2** and name it `Reverser`.
 
-![The empty Reverser on the bearing of the lift shaft](/BellsAndWhistles-Docs/valve-gear/rig-03-reverser.png)
+![The empty Reverser on the bearing of the lift shaft](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-03-reverser.png)
 
 ### 4. Let the lift shaft follow it
 
 Click the lift shaft in the Outliner. In the **Constraints** tab of the Properties editor, choose **Add Object Constraint → Child Of**. Set **Target** to `Reverser` and click **Set Inverse**. The part stays where it is.
 
-![The Constraints tab's icon, Target and Set Inverse marked](/BellsAndWhistles-Docs/valve-gear/rig-04-child-of.png)
+![The Constraints tab's icon, Target and Set Inverse marked](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-04-child-of.png)
 
 ### 5. Try it
 
 Click `Reverser` in the Outliner. In the **Object** tab, the orange square above **Constraints**, set **Rotation X** to 10: the lift shaft turns in its bearing, and the other parts do not follow yet. Set it back to 0.
 
-![The lift shaft at minus 10 and at 10 degrees](/BellsAndWhistles-Docs/valve-gear/rig-05-try.png)
+![The lift shaft at minus 10 and at 10 degrees](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-05-try.png)
 
 ## Part 2: A rod and its lever
 
@@ -91,25 +89,25 @@ Take the rod that hangs on the wheel first. Its lever gets the first bone, the r
 
 Click the part that carries the lever, here the lift shaft. Put the 3D cursor in its hole that the lever swings on, as in step 2; here that is the hole at the other end. Then choose **Add → Armature**, press **F2** and name it `Lever rig`. One bone appears and points up. If you can't see its tip, press **Home**.
 
-![One bone standing on the lever's pivot and pointing up](/BellsAndWhistles-Docs/valve-gear/rig-06-first-bone.png)
+![One bone standing on the lever's pivot and pointing up](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-06-first-bone.png)
 
 ### 7. Put the cursor on the next pin
 
 Put the 3D cursor in the hole where the lever and the rod meet. Click the rod, and go on as in step 2.
 
-![The rod in Edit Mode, the ring around its hole selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/valve-gear/rig-07-joint.png)
+![The rod in Edit Mode, the ring around its hole selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-07-joint.png)
 
 ### 8. Bring the bone's tip there
 
 Click `Lever rig` in the Outliner, move the mouse over the 3D view and press **Tab**. Click the ball at the tip of the bone. Press **Shift+S**, choose **Selection to Cursor**, and press **Tab** again.
 
-![The bone before and after its tip moved to the cursor](/BellsAndWhistles-Docs/valve-gear/rig-08-tip.png)
+![The bone before and after its tip moved to the cursor](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-08-tip.png)
 
 ### 9. Put the cursor on the pin that drives the rod
 
 Click the part that the pin belongs to, often the wheel, and go on as in step 2. Click the round edge of the pin's end in place of a hole. Any ring on it will do.
 
-![The wheel in Edit Mode, a ring on the end of the pin selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/valve-gear/rig-09-wheel-pin.png)
+![The wheel in Edit Mode, a ring on the end of the pin selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-09-wheel-pin.png)
 
 ### 10. Add the second bone
 
@@ -117,7 +115,7 @@ Click the part that the pin belongs to, often the wheel, and go on as in step 2.
 2. Press **E**, move the mouse a little, and click. A second bone appears.
 3. Press **Shift+S** and choose **Selection to Cursor**. Stay in this mode until step 13.
 
-![The second bone before and after its tip moved to the cursor](/BellsAndWhistles-Docs/valve-gear/rig-10-second-bone.png)
+![The second bone before and after its tip moved to the cursor](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-10-second-bone.png)
 
 ### 11. Bring both bones to one depth
 
@@ -131,26 +129,26 @@ The holes lie at different depths, so the bones lean. From the side you can't se
 
 The bones may now lie beside your parts; that does no harm.
 
-![Seen from the front: before, the bones lean; after, they stand in one line](/BellsAndWhistles-Docs/valve-gear/rig-11-one-depth.png)
+![Seen from the front: before, the bones lean; after, they stand in one line](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-11-one-depth.png)
 
 ### 12. Name the bones
 
 Click the middle of the bone along the lever, press **F2** and type `Lever`. Do the same for the other one: `Rod`.
 
-![The bone Rod selected, with its name at the top left](/BellsAndWhistles-Docs/valve-gear/rig-12-names.png)
+![The bone Rod selected, with its name at the top left](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-12-names.png)
 
 ### 13. Add `Rod pin`
 
 1. Click the tip of the bone `Rod`, at the wheel. Press **Shift+S**, choose **Cursor to Selected**, and press **Tab**.
 2. Choose **Add → Empty → Plain Axes**, press **F2** and name it `Rod pin`.
 
-![The empty Rod pin on the tip of the bone Rod](/BellsAndWhistles-Docs/valve-gear/rig-13-mark.png)
+![The empty Rod pin on the tip of the bone Rod](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-13-mark.png)
 
 ### 14. Hang `Rod pin` on the part that carries the pin
 
 In the Outliner, click `Rod pin`, then hold **Ctrl** and click the part that carries the pin, here the wheel. With the mouse over the 3D view, press **Ctrl+P** and choose **Object (Keep Transform)**. `Rod pin` now sits below the wheel: click the small arrow beside the wheel to see it.
 
-![The small arrow beside Wheel marked, and Rod pin below it Wheel in the Outliner](/BellsAndWhistles-Docs/valve-gear/rig-14-outliner.png)
+![The small arrow beside Wheel marked, and Rod pin below it Wheel in the Outliner](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-14-outliner.png)
 
 ### 15. Let the rod hold its pin
 
@@ -160,19 +158,19 @@ In the Outliner, click `Rod pin`, then hold **Ctrl** and click the part that car
 
 The rod now always reaches its pin. You see it when the wheels turn, in step 19. Switch back to **Object Mode**.
 
-![The yellow bone Rod, and the Bone Constraints tab with its icon, Target and Chain Length marked](/BellsAndWhistles-Docs/valve-gear/rig-15-inverse-kinematics.png)
+![The yellow bone Rod, and the Bone Constraints tab with its icon, Target and Chain Length marked](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-15-inverse-kinematics.png)
 
 ### 16. Fasten the lever
 
 Click the lever in the Outliner and add a **Child Of** constraint, as in step 4. Set **Target** to `Lever rig` and **Bone** to `Lever`. The lever jumps away; **Set Inverse** puts it back.
 
-![The lever after Bone was set, and back in its place after Set Inverse](/BellsAndWhistles-Docs/valve-gear/rig-16-lever.png)
+![The lever after Bone was set, and back in its place after Set Inverse](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-16-lever.png)
 
 ### 17. Fasten the rod
 
 Do the same for the rod, with **Bone** set to `Rod`.
 
-![The rod back in its place on its bone](/BellsAndWhistles-Docs/valve-gear/rig-17-rod.png)
+![The rod back in its place on its bone](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-17-rod.png)
 
 ### 18. Hang the pair on the lift shaft
 
@@ -180,11 +178,11 @@ Leave the reverser at 0. In the Outliner, click `Lever rig`, hold **Ctrl** and c
 
 Does the pivot stay in place when the reverser turns? Then skip this step.
 
-![The small arrow beside Lift shaft marked, and Lever rig below it in the Outliner](/BellsAndWhistles-Docs/valve-gear/rig-18-outliner.png)
+![The small arrow beside Lift shaft marked, and Lever rig below it in the Outliner](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-18-outliner.png)
 
 ## Part 3: Two other joints
 
-Does your valve gear have neither of these two? Go on with [step 19](#19-turn-the-wheels). To practise them, open `ValveGear-Rig-Practice-2.blend` from the kit: parts 1 and 2 are done there.
+Does your valve gear have neither of these two? Go on with [step 19](#19-turn-the-wheels). To practise them, open `ValveGear-Rig-Practice-2.blend` from `For authors`: parts 1 and 2 are done there.
 
 Does it have yet another joint, such as a block in a curved link? [Tell us which one](https://github.com/Alex6511/BellsAndWhistles-Docs/issues/new).
 
@@ -205,7 +203,7 @@ An example is the side rod between two wheels. Both pins move without the rod's 
 9. Click the rod in the Outliner and add a **Child Of** constraint. Set **Target** to `Side rod 1` and click **Set Inverse**.
 10. Go on with [step 19](#19-turn-the-wheels).
 
-![A side rod between two wheels with its two empties, at frames 0 and 15](/BellsAndWhistles-Docs/valve-gear/rig-two-pins.png)
+![A side rod between two wheels with its two empties, at frames 0 and 15](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-two-pins.png)
 
 ### A part that slides
 
@@ -213,12 +211,12 @@ An example is a valve stem that slides in its guide, pushed by a rod. The rod ha
 
 Hide `Lever rig` with the eye beside it in the Outliner. Here is where the two new bones will lie.
 
-![The bones Valve rod and Guide line on the valve rod and the valve stem, at frames 0 and 15](/BellsAndWhistles-Docs/valve-gear/rig-slide.png)
+![The bones Valve rod and Guide line on the valve rod and the valve stem, at frames 0 and 15](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-slide.png)
 
 1. Click the sliding part and press **Tab**. Hold the middle mouse button and move the mouse until you see the part's free end.
 2. Put the 3D cursor in the middle of that end: do the lines 2 to 7 of step 2, and click its round edge in place of a hole.
 
-   ![The free end of the valve stem seen at an angle, its round edge selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/valve-gear/rig-slide-end.png)
+   ![The free end of the valve stem seen at an angle, its round edge selected, and the 3D cursor in the middle](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-slide-end.png)
 
 3. Go back to the side view. The cursor is in place. Choose **Add → Armature**, press **F2** and name it `Stem rig`.
 4. Click the red valve rod. Put the 3D cursor in the hole where it meets the stem, as in step 2.
@@ -243,7 +241,7 @@ Hide `Lever rig` with the eye beside it in the Outliner. Here is where the two n
 
 Use this short list in place of lines 14 to 16. Here the lift shaft carries the guide. The cross marks the empty you will add at the joint.
 
-![The guide turns with the lift shaft at minus and plus ten degrees. Stem pin stays at the joint between rod and stem.](/BellsAndWhistles-Docs/valve-gear/rig-moving-guide.svg)
+![The guide turns with the lift shaft at minus and plus ten degrees. Stem pin stays at the joint between rod and stem.](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-moving-guide.svg)
 
 1. Hang `Stem rig` on the part that carries the guide, here the lift shaft, as in step 18.
 2. Hide `Stem rig` with its eye in the Outliner. Both bone ends disappear. Click the valve rod and put the cursor in its hole at the stem as in line 4. Show `Stem rig` again.
@@ -263,9 +261,9 @@ In the Outliner, close the eye beside each rig still showing, including `Stem ri
 - The stem swings with the rod on a fixed guide? Check the six switches in [line 15](#a-part-that-slides).
 - It slips off the guide's line? Check the three locks in line 12. If it happens when you turn the reverser, check that the rig follows the guide's carrier and the stem has just one **Child Of**, targeting `Stem pin` on a [moving guide](#moving-guide).
 - The stem stands still while the rod moves? In line 14 the bone must be `Valve rod`. On a moving guide check that same bone in **Copy Location** on `Stem pin`.
-- A gap opens at either pin? Start with [An end comes off its pin](#an-end-comes-off-its-pin), even if the panel says the bones cannot reach.
+- A gap opens at either pin? Start with [An end comes off its pin](#an-end-comes-off-its-pin).
 
-![The rod at frames 0, 15, 30 and 45 of one turn](/BellsAndWhistles-Docs/valve-gear/rig-19-side.png)
+![The rod at frames 0, 15, 30 and 45 of one turn](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-19-side.png)
 
 ### 20. Look from the front
 
@@ -273,7 +271,7 @@ Press **Numpad 1**, zoom in on the lever or the stem and drag through the timeli
 
 Do they lean? See [A rod or a lever leans](#a-rod-or-a-lever-leans).
 
-![Frame 30 seen from the front, with an upright line beside the lever: right, the lever follows the line; wrong, it leans away from it](/BellsAndWhistles-Docs/valve-gear/rig-20-front.png)
+![Frame 30 seen from the front, with an upright line beside the lever: right, the lever follows the line; wrong, it leans away from it](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-20-front.png)
 
 ### 21. Turn the reverser
 
@@ -283,7 +281,7 @@ On your own model, use the two limits of travel. Stop where the gear meets its s
 
 With the timeline paused, moving `Reverser` should move the valve gear while the wheels stay still. Throughout the turn, both rod ends should stay on their pins.
 
-![The same frame with the reverser at minus 10 and at 10 degrees](/BellsAndWhistles-Docs/valve-gear/rig-21-reverser.png)
+![The same frame with the reverser at minus 10 and at 10 degrees](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-21-reverser.png)
 
 ### 22. Save, and go on with the next rod
 
@@ -291,7 +289,7 @@ Set the reverser back to 0, go to the first frame and save. For another rod and 
 
 For the other side of the locomotive, do step 4 with its lift shaft and the same `Reverser`, then steps 6 to 21. Add an L to each new name, such as `Lever rig L` and `Rod pin L`. Do both sides hang on one lift shaft? Then begin with step 6.
 
-![The finished side with its bones](/BellsAndWhistles-Docs/valve-gear/rig-22-finished.png)
+![The finished side with its bones](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-22-finished.png)
 
 ## Repairs
 
@@ -313,14 +311,14 @@ Seen from the front, a rod or a lever leans when its bones are not at one depth.
 8. Click the middle of the bone `Rod`.
 9. Hold **Shift** and click the middle of the bone `Lever`. Both are lit.
 
-   ![Both bones lit, seen from the side](/BellsAndWhistles-Docs/valve-gear/rig-repair-1.png)
+   ![Both bones lit, seen from the side](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-repair-1.png)
 
 10. Press **Shift+H**. All other bones hide, also those of the other side. If the armature has only these two, nothing changes.
 11. Press **Numpad 1** for the front view.
 12. Press the full stop key, the one among the letters and not on the number pad. Choose **Median Point**.
 13. Press **S**, **X**, **0** and **Enter**. The two bones now stand in one upright line. Flat bones line up end on.
 
-    ![The two bones seen from the front, leaning before and upright after](/BellsAndWhistles-Docs/valve-gear/rig-repair-2.png)
+    ![The two bones seen from the front, leaning before and upright after](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-repair-2.png)
 
 14. Go back to the side view.
 15. Click the tip of the bone `Rod`, at the pin that drives it.
@@ -334,7 +332,7 @@ Seen from the front, a rod or a lever leans when its bones are not at one depth.
 23. Do the same for the rod: click it in the Outliner, then click **Set Inverse**.
 24. Press **Numpad 1** and drag through the timeline: check for sideways movement as in [step 20](#20-look-from-the-front).
 
-**Came here from the add-on?** Press **Select Moving Parts** again: the note about the lean is gone. Then export again.
+**Came here from the add-on?** Press **Select Moving Parts** again: the note that these joints open is gone. Then export again.
 
 ### An end comes off its pin
 
@@ -364,7 +362,7 @@ The ball at a bone's end covers the hole. Check all three ends. For the start of
 4. Click the middle of the bone `Rod`.
 5. Hold **Shift** and click the middle of the bone `Lever`. Both are lit.
 
-   ![Both bones lit, seen from the side](/BellsAndWhistles-Docs/valve-gear/rig-repair-1.png)
+   ![Both bones lit, seen from the side](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-repair-1.png)
 
 6. Press **Shift+H**. All other bones hide, also those of the other side. If the armature has only these two, nothing changes.
 7. Click the ball at the end that is beside its hole.
@@ -374,7 +372,7 @@ The ball at a bone's end covers the hole. Check all three ends. For the start of
 11. Press the full stop key, the one among the letters and not on the number pad. Choose **Median Point**.
 12. Press **S**, **X**, **0** and **Enter**. The two bones now stand in one upright line. Flat bones line up end on.
 
-    ![The two bones seen from the front, leaning before and upright after](/BellsAndWhistles-Docs/valve-gear/rig-repair-2.png)
+    ![The two bones seen from the front, leaning before and upright after](/BellsAndWhistles-Docs/0.4.1/valve-gear/rig-repair-2.png)
 
 13. Go back to the side view.
 14. Click the tip of the bone `Rod`, at the pin that drives it.
@@ -403,6 +401,6 @@ Does an end come off even with the reverser at 0? For a rod and lever, check the
 
 ## It moves. What next?
 
-- [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/future-plans/valve-gear-quick-start/).
-- [See how a real locomotive is put together](/BellsAndWhistles-Docs/future-plans/valve-gear/#check-the-parenting-in-blender), the Lunar Locomotive Works (LLW) 440-19 American.
-- [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/future-plans/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.
+- [Export the takes with the B&W Blender add-on](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/).
+- [See how a real locomotive is put together](/BellsAndWhistles-Docs/0.4.1/valve-gear/#check-the-parenting-in-blender), the Lunar Locomotive Works (LLW) 440-19 American.
+- [Connect a lubricator or another moving link](/BellsAndWhistles-Docs/0.4.1/valve-gear/#connect-a-lubricator-or-another-moving-link) to the valve gear.

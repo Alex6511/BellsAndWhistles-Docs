@@ -12,7 +12,7 @@ Use the Bells and Whistles (B&W) application programming interface (API) to see 
 | Running game | Use the feature’s `snapshot` to read the values in effect. The host controls simulation and inventory changes. The game checks permissions for car controls. |
 | Model load and unload | Visual effects follow the model’s lifetime. |
 
-API version 1 runs in Relay, Railroader’s scripting language. A pack that uses it needs `alex6511/bells-and-whistles` version 0.3.0 or later and Railroader 0.6.2 or later. Your pack needs no separate dynamic-link library (DLL).
+API version 1 runs in Relay, Railroader’s scripting language. A pack that uses it needs `alex6511/bells-and-whistles` version 0.3.0 or later. The steam plant and valve gear rows need 0.4.1 or later, which runs on Railroader 0.6.3 or later. Your pack needs no separate dynamic-link library (DLL).
 
 ## Runtime settings
 
@@ -36,6 +36,10 @@ A **snapshot** is a reading of a feature’s current state. In the table, `BWGea
 | Driven animation enabled | Boolean / true | `BWAnimation.snapshot` / `setEnabled` | Native car property; presentation only. |
 | Horn/whistle selection | `horn` or `whistle` / pack default, then engine type | `BWHornWhistle.snapshot` / `select` | Native car property; permission-aware. |
 | Horn/whistle control | Fraction 0–1 / native control default | `snapshot` / `setControl` | Native control; permission-aware. |
+| Steam plant simpling request | Boolean / the default of the pack's own property | `BWSteamPlant.snapshot(car).value.requestedSimple` / `setSimple` | The pack's own car property; permission-aware. |
+| Steam plant firing, feedwater, cylinder cocks and auxiliaries | A level 0–1, `"auto"` (**Assisted**) or `"cab"` (**Cab**) / Assisted | The car properties `alex6511.bw.steam.firing`, `feed`, `cocks` and `aux`; see [their values](/BellsAndWhistles-Docs/steam-plants/#car-property-keys). `BWSteamPlant` has no function for them. | Native car properties; permission-aware. The host runs the plant. |
+| Steam plant state | Pressures in absolute pascals, forces in pounds-force; see the [snapshot fields](/BellsAndWhistles-Docs/steam-plants/#snapshot-fields) | `BWSteamPlant.snapshot(car).value` | Read-only; the host simulates it, saves it with the car and sends it to other players. |
+| Valve gear state | Clip names, wheel phase, reverser −1 to 1, clip weights; see [valve gear sections](/BellsAndWhistles-Docs/relay-api/#valve-gear-sections) | `BWAnimation.valveGear(car).value.sections` | Read-only; presentation only. |
 
 Every runtime module exports `capabilities`, `snapshot` and disposable `observe` (fuel service also exposes source queries). Observers send changed snapshots at most four times per unscaled second; they are not a physics telemetry channel. Dispose them when finished. World unload and owning ScriptInstance disposal remove subscriptions. Invalid/unavailable/host-only calls return explicit failures; native property permission failures can throw.
 
@@ -97,7 +101,7 @@ Read the local geared settings through `BWGeared.snapshot(car).value.settings`. 
 
 `AudioDiagnosticSettingsRevision` tracks migration. `setLocalVolume` changes the local per-car map, `GearNoiseVolumeByCar`. Turning off geared consumption tuning leaves fuel conversion and the game’s consumption multipliers in effect.
 
-**Unreleased.** In development builds after 0.3.1, `EnableChuffFaultContainment` guards every running chuff source from the first time its filter runs. It does not wait for the source to be found near the listener, and it works with `EnableDebugOverlay` and `EnableAudioOutputDiagnostics` on or off.
+In B&W 0.4.1 and later, `EnableChuffFaultContainment` guards every running chuff source, stock or geared, from the first time its filter runs. It mutes a source whose output is invalid or extremely loud, and passes ordinary sound unchanged. It does not wait for the source to be found near the listener, and it works with `EnableDebugOverlay` and `EnableAudioOutputDiagnostics` on or off.
 
 ## Other definition settings
 
@@ -111,6 +115,8 @@ Read the local geared settings through `BWGeared.snapshot(car).value.settings`. 
 | AuxTender | `load` defaults to `rr/water`; enablement, threshold and rate are native car properties, not Script parameters. Existing optional marker discovery remains supported. | `BWAuxTender.snapshot`; `BWAuthoring.auxTender` |
 | DrivenAnimation | `animation.clipName` required; `mode` speed; `input` speed (mph); `source` self; `keyframes` empty; `extrapolate` and `mirrorNegative` false; `timeTolerance` 0.01 seconds. Time outputs are clip seconds; speed outputs are playback multipliers. | `BWAnimation.snapshot`; `BWAuthoring.drivenAnimation` |
 | HornSelector | `default` horn/whistle; omission uses engine type. Disabled carriers can still provide this default. | `BWHornWhistle.snapshot(car).value.config`; `BWAuthoring.hornSelector` |
+| ValveGear (0.4.1) | `schemaVersion` 1 and `engineSetIdentifier` required, empty for the main engine; `forward`, `neutral` and `reverse` required, three different clip names; optional throw settings in degrees: `takeThrow` 0.1–90, `neutralOffset` 0, `throwLimit` as far as the takes allow. See [Throw settings](/BellsAndWhistles-Docs/valve-gear/#throw-settings). | `BWAnimation.valveGear`; `BWAuthoring.valveGear`, which returns the carrier switched off |
+| SteamPlant (0.4.1) | `profile` required, with `schemaVersion` 1 and a `revision`. See [Steam plants](/BellsAndWhistles-Docs/steam-plants/). | `BWSteamPlant.snapshot(car).value` gives `revision`, `simplingKey` and `simpleWhen`; `BWAuthoring.steamPlant` |
 
 Author facility models, geometry, source industries and inventory separately. Coal towers do not supply alternative fuel. Shared storage is debited once, finite supply is the default, and incompatible nonempty saved loads are never relabeled.
 

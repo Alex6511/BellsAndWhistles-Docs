@@ -1,4 +1,4 @@
-# Native authoring examples — B&W 0.3.1
+# Native authoring examples — B&W 0.3.1 and later
 
 Use these files to add Bells and Whistles (B&W) features to an equipment pack you already own.
 
