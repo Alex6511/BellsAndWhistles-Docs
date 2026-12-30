@@ -150,7 +150,7 @@ On the A-19, the valve stem moves **75 mm** over a full wheel turn in reverse or
 <summary>Turn on B&W and your pack in Railroader 0.6.3</summary>
 
 1. Copy the `bells-and-whistles` folder from `BellsAndWhistles-v0.4.1.zip` into `Documents/Railroader/Mods`. Keep one copy there. Leave your own build in `ModDev`.
-2. B&W uses a dynamic-link library (DLL) to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**. The message in Unity calls this setting **Allow Unsafe DLL Mods**.
+2. B&W uses a dynamic-link library (DLL) to run code. Only allow mods you trust. Open **Preferences → Features → Experimental → Allow DLL Mods**. In 0.4.1, the message in Unity calls this setting **Allow Unsafe DLL Mods**.
 3. Choose **Allow** and restart Railroader.
 4. Open **Mods**. Enable **Bells and Whistles** and your locomotive pack. The A-19 also needs LLW Volume 2. Click **Apply**.
 

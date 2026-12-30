@@ -101,7 +101,7 @@ These lines appear only on a locomotive with a working plant.
 | **Throttle** | From 0 to 100% |
 | **Loco brake** | 0% when released. A full application or a set handbrake can read above 100%. |
 | **Reverser** | Up to 100% forward and -100% in reverse |
-| **Grade** | In percent. A minus means the front of the locomotive points uphill, whichever way you drive. A plus means it points downhill. |
+| **Grade** | In percent. In development builds, a plus means the front of the locomotive points uphill, whichever way you drive, and a minus means it points downhill. B&W 0.4.1 shows the signs the other way round. |
 
 In simple working, a two-engine compound with a separate exhaust can give you two chuffs, one from each engine set.
 
