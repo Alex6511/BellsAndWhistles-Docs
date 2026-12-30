@@ -22,45 +22,39 @@ B&W uses Railroader’s built-in mod system. You don’t need Unity Mod Manager 
 
 A later game update can break a mod even if the version number is high enough. If B&W stops working after an update, look for a newer version on its Nexus page.
 
-### What is in each download
+<span id="what-is-in-each-download"></span>
 
-| Download | Who needs it |
-| --- | --- |
-| `BellsAndWhistles-v0.4.1.zip` | Everyone who plays with a pack that uses B&W |
-| `BellsAndWhistles-v0.4.1-Developer-Kit.zip` | Authors who set up valve gear on a locomotive |
-| `bw_valve_gear_takes.zip` | Authors who export valve gear takes from Blender 4.2 or later. This is the add-on Valve Gear Takes 1.1.4. [Install it in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes). |
+### What is in the ZIP
 
-Nexus Mods can add numbers to the name of a file you download. The contents are the same.
-
-**The mod ZIP**
+`BellsAndWhistles-v0.4.1.zip` is the only B&W file you need, for playing and for making packs. Nexus Mods can add numbers to its name. The contents are the same.
 
 | Item | Use |
 | --- | --- |
-| `bells-and-whistles` | The mod. This is the only folder that goes into `Mods`. |
-| `author-examples` | [Templates for pack authors](/BellsAndWhistles-Docs/feature-examples/). Players don’t need them. |
+| `bells-and-whistles` | The mod. Players copy only this folder into `Mods`. |
+| `For authors` | Tools, practice files and examples for pack authors. Players don’t need it. |
 | `README.txt`, `LICENSE.md`, `Notices` | Short instructions, the project’s rights and third-party notices |
 | `Manifest.json` | The list of files in the ZIP with their checksums |
 
-**The Developer Kit**
+**In the `For authors` folder**
 
 | Item | Use |
 | --- | --- |
-| `Start here.txt` and `Changes.txt` | Where to begin and what changed |
+| `Start here.txt` | Where to begin |
+| `Blender add-on/bw_valve_gear_takes` | The add-on Valve Gear Takes 1.1.4, which exports valve gear takes from Blender 4.2 or later. [Install it in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes). |
 | `Companion/com.alex6511.bells-and-whistles.valve-gear` | The Unity companion. Its `package.json` reads `0.4.1-preview.4`, which is the right one for 0.4.1. [Open it in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity). |
 | `Author Starter` | A practice project with an editable Blender file and finished takes |
 | `Blender 4.2.0/ValveGearPractice.blend` | The starter’s Blender file for Blender 4.2.0 |
 | `Practice Locomotives/bw-valve-gear-practice` | Two finished practice locomotives for the game, one conventional and one articulated |
 | `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` | Files for the [rigging practice](/BellsAndWhistles-Docs/valve-gear-rig/), for Blender 4.5 or later |
-| `LICENSE.md` | The project’s rights and the practice files released under CC0 1.0 |
-| `SHA256SUMS.txt` | Checksums of the files in the kit |
+| `Examples` | [Templates for the other features](/BellsAndWhistles-Docs/feature-examples/) |
 
 ## Install the mod
 
 If you use standalone Geared Steam or firing mods, [check your packs and back up your save](/BellsAndWhistles-Docs/migration/#before-you-change-mods) before you enable B&W.
 
-1. Close Railroader. Back up any existing B&W folder and move it out of `Mods` so only one copy loads. Keep `ModSettings`.
+1. Close Railroader and back up your save. Move any older `bells-and-whistles` folder out of `Mods` so only one copy loads. Keep `ModSettings`.
 2. Download `BellsAndWhistles-v0.4.1.zip` from the [Nexus Mods page](https://www.nexusmods.com/railroader/mods/2742).
-3. Extract its `bells-and-whistles` folder into `Documents\Railroader\Mods\`. If you moved the game home, use the `Mods` folder there.
+3. Extract the ZIP. Copy its `bells-and-whistles` folder into `Documents\Railroader\Mods\`. If there is no `Mods` folder, make one. If you moved the game home, use the `Mods` folder there. Your content pack goes into the same `Mods` folder.
 4. Check that `Info.json` sits directly inside `bells-and-whistles`. If you see a second folder with the same name, move that inner folder up one level.
 5. Start Railroader and open **Preferences → Features → Experimental → Allow DLL Mods**. A dynamic-link library (DLL) runs code on your computer. Only allow mods you trust.
 6. Choose **Allow** and restart Railroader.
