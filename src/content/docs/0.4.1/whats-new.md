@@ -16,7 +16,7 @@ Bells and Whistles (B&W) 0.4.1 adds variable valve gear, simulated steam plants 
 | --- | --- |
 | First installation | [Install B&W and check a feature](/BellsAndWhistles-Docs/0.4.1/installing/#install-the-mod) |
 | Moving from 0.3.x, a preview build or an older standalone mod | [Protect your save and check pack requirements](/BellsAndWhistles-Docs/0.4.1/migration/#before-you-change-mods) |
-| Making or updating a pack | [Get the Developer Kit](/BellsAndWhistles-Docs/0.4.1/installing/#what-is-in-each-download) and [see what to change](/BellsAndWhistles-Docs/0.4.1/migration/#updating-native-030-packs) |
+| Making or updating a pack | [Get the author files](/BellsAndWhistles-Docs/0.4.1/authors/#get-the-author-files) and [see what to change](/BellsAndWhistles-Docs/0.4.1/migration/#updating-native-030-packs) |
 
 ## New for players
 

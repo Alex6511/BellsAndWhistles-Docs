@@ -8,7 +8,7 @@ Use this guide to move to **Bells and Whistles (B&W) 0.4.1** as a player or as a
 | Starting point | What to do |
 | --- | --- |
 | B&W 0.3.0 or 0.3.1 | [Replace the mod and keep your settings](#updating-native-030-packs). |
-| A 0.4.x preview build | [Replace every part of the preview kit](#moving-from-a-preview-build). |
+| A 0.4.x preview build | [Replace every part of the preview](#moving-from-a-preview-build). |
 | Standalone Geared Steam or firing mod | [Back up your save and check your packs](#before-you-change-mods) before enabling B&W. |
 | A save with fuel or water on board | [Keep the original save and compare loads on a copy](#before-you-change-mods). |
 
@@ -68,11 +68,11 @@ A 0.4.1 preview gives the game the same version number as the release, **0.4.1**
 
 1. Back up your saves, packs and valve gear takes.
 2. Replace the `bells-and-whistles` folder in `Mods` with the one from `BellsAndWhistles-v0.4.1.zip`. Keep one copy.
-3. If you author valve gear, [update the Blender add-on, the Unity companion and the practice pack](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/#you-used-an-earlier-kit). Your takes and saved profiles stay usable.
+3. If you author valve gear, [update the Blender add-on, the Unity companion and the practice pack](/BellsAndWhistles-Docs/0.4.1/valve-gear-quick-start/#you-used-an-earlier-version). Your takes and saved profiles stay usable.
 4. If you use a steam plant, [check what happens to its save](/BellsAndWhistles-Docs/0.4.1/simpling-operation/#upgrading-a-steam-plant-save). A save from `0.4.1-preview.1` or `0.4.1-preview.2` starts the boiler and fire fresh once.
 5. If your pack requires B&W, set the dependency to `alex6511/bells-and-whistles >=0.4.1`.
 
-**Did the companion stop with `Cannot access child value on Newtonsoft.Json.Linq.JValue`?** A preview companion could not read an empty setting such as `"parent": null` in a locomotive’s definition. The companion in the 0.4.1 Developer Kit reads it. Leave the setting as it is and [replace the companion](/BellsAndWhistles-Docs/0.4.1/valve-gear/#if-the-companion-stops-on-an-empty-setting).
+**Did the companion stop with `Cannot access child value on Newtonsoft.Json.Linq.JValue`?** A preview companion could not read an empty setting such as `"parent": null` in a locomotive’s definition. The 0.4.1 companion reads it. Leave the setting as it is and [replace the companion](/BellsAndWhistles-Docs/0.4.1/valve-gear/#if-the-companion-stops-on-an-empty-setting).
 
 ## Existing B&W content
 

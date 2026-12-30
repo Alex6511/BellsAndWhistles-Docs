@@ -26,19 +26,21 @@ Each **take** records one wheel turn at a fixed reverser position. In the Railro
 | From you | Three takes for each engine section, and its existing ordinary driver animation |
 | From players | Your locomotive pack and B&W. Players don't install the Unity companion or the Blender add-on. |
 
-## Kits and versions
+<span id="kits-and-versions"></span>
 
-The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has three files. `BellsAndWhistles-v0.4.1.zip` is the mod that runs in Railroader. `BellsAndWhistles-v0.4.1-Developer-Kit.zip` and the Blender add-on, `bw_valve_gear_takes.zip`, are for authors. These parts belong to 0.4.1:
+## Files and versions
+
+The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) is one file, `BellsAndWhistles-v0.4.1.zip`. Its `bells-and-whistles` folder is the mod that runs in Railroader. Its `For authors` folder holds these parts for 0.4.1:
 
 | Task | What to use |
 | --- | --- |
-| [Export the three takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) | `bw_valve_gear_takes.zip`, the add-on Valve Gear Takes **1.1.4**. It is a separate download. |
-| [Set up and preview your loco in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) | In the Developer Kit, the folder `com.alex6511.bells-and-whistles.valve-gear` in `Companion`. Its own version number still reads `0.4.1-preview.4`. It is the right companion for 0.4.1. |
-| Try the optional Blender lesson with an editable project | The kit's `Author Starter` folder. For Blender 4.2.0 there is also `Blender 4.2.0/ValveGearPractice.blend`. |
-| [Practise rigging in Blender](/BellsAndWhistles-Docs/valve-gear-rig/) | The kit's `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` |
-| Try variable gear in Railroader without a model of your own | The kit's `Practice Locomotives` folder |
+| [Export the three takes in Blender](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) | `Blender add-on/bw_valve_gear_takes`, the add-on Valve Gear Takes **1.1.4** |
+| [Set up and preview your loco in Unity](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) | `Companion/com.alex6511.bells-and-whistles.valve-gear`, the Unity companion. Its own version number still reads `0.4.1-preview.4`. It is the right companion for 0.4.1. |
+| Try the optional Blender lesson with an editable project | `Author Starter`. For Blender 4.2.0 there is also `Blender 4.2.0/ValveGearPractice.blend`. |
+| [Practise rigging in Blender](/BellsAndWhistles-Docs/valve-gear-rig/) | `ValveGear-Rig-Practice.blend` and `ValveGear-Rig-Practice-2.blend` |
+| Try variable gear in Railroader without a model of your own | `Practice Locomotives` |
 
-**Used an earlier kit?** Keep your takes and profiles, and [follow the upgrade steps](/BellsAndWhistles-Docs/valve-gear-quick-start/#you-used-an-earlier-kit). Use the companion and the mod for the same B&W version.
+**Used an earlier version?** Keep your takes and profiles, and [follow the upgrade steps](/BellsAndWhistles-Docs/valve-gear-quick-start/#you-used-an-earlier-version). Use the companion and the mod for the same B&W version.
 
 <span id="before-you-start-the-preview"></span>
 
@@ -46,8 +48,8 @@ The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has thr
 
 **Try the practice locomotives.** The practice pack contains a conventional locomotive and an articulated one, both with working valve gear.
 
-1. Extract the Developer Kit. Copy `bw-valve-gear-practice` from its `Practice Locomotives` folder into the game home's `Mods` folder.
-2. Extract the `bells-and-whistles` folder from `BellsAndWhistles-v0.4.1.zip` into the same `Mods` folder. Keep one copy of B&W.
+1. Extract `BellsAndWhistles-v0.4.1.zip`. Copy its `bells-and-whistles` folder into the game home's `Mods` folder. Keep one copy of B&W.
+2. Copy `bw-valve-gear-practice` from `For authors/Practice Locomotives` into the same `Mods` folder.
 3. B&W uses a dynamic-link library (DLL). For trusted mods, enable **Preferences → Features → Experimental → Allow DLL Mods**, restart Railroader and enable the packs.
 
 **Got an older pack?** Railroader 0.6.3 removed a startup lookup that older exports used. Open your editable pack with the companion. Check the clips and click **Validate and preview → Review and apply valve gear → Apply**. Build the pack again. You can keep your takes.
@@ -60,7 +62,7 @@ The [B&W 0.4.1 download](https://www.nexusmods.com/railroader/mods/2742) has thr
 
 **First locomotive.** Use the Author Starter to build a single-engine practice pack from one wheel action. Keep the starter outside your Unity project. You’ll also need the Unity companion. To export takes with the add-on, [install Valve Gear Takes](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes) too.
 
-**Using Blender 4.2.0?** This version can crash when it opens the starter's `ValveGearPractice.blend`. Open the copy in the kit's `Blender 4.2.0` folder instead. Blender 4.2.23 LTS opened the starter's file and exported all three takes.
+**Using Blender 4.2.0?** This version can crash when it opens the starter's `ValveGearPractice.blend`. Open the copy in the `Blender 4.2.0` folder instead. Blender 4.2.23 LTS opened the starter's file and exported all three takes.
 
 The manual export steps use Blender 5.3.1. Other menu names on this page follow Blender 4.5 LTS.
 
@@ -209,7 +211,7 @@ On the practice rig, using local space for both left the shaft still. Pause on o
 
 The [quick start](/BellsAndWhistles-Docs/valve-gear-quick-start/#part-1-export-the-three-takes-from-blender) exports the takes with the Blender add-on, Valve Gear Takes. Here are its details.
 
-**You have an earlier version of the add-on?** Do the install step again with the new file. It replaces the old version. Then close Blender and open it again.
+**You have an earlier version of the add-on?** Close Blender, delete the old `bw_valve_gear_takes` folder and copy the new one, as in [Install Valve Gear Takes](/BellsAndWhistles-Docs/valve-gear-quick-start/#install-valve-gear-takes). The add-on stays switched on.
 
 **What goes into the takes.** **Select Moving Parts** plays a wheel turn at each of the three positions and switches on **Only Selected Parts**. Before you export, check the list under **Selected Parts**, below the export button. You can scroll and search it.
 
@@ -463,7 +465,7 @@ If your pack can load without B&W, disable B&W and check both sections. Each sho
 
 ## 3. Configure the ADK companion
 
-Use the **Unity companion** from the 0.4.1 Developer Kit. [Install it](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) if you haven't yet.
+Use the **Unity companion** for 0.4.1. [Install it](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) if you haven't yet.
 
 ### If the companion stops on an empty setting
 
@@ -475,7 +477,7 @@ Cannot access child value on Newtonsoft.Json.Linq.JValue
 
 It happens when the locomotive’s definition holds an empty value (`null`) where the companion expects a group of settings. A component with `"parent": null` is one example. Your takes and your pack are not at fault. The companion for 0.4.1 reads such a group as if it weren't there.
 
-1. [Install the companion](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) from the 0.4.1 Developer Kit. It takes the place of the one you have.
+1. [Install the companion](/BellsAndWhistles-Docs/valve-gear-a19/#open-valve-gear-in-unity) for 0.4.1. It takes the place of the one you have.
 2. Reopen the valve gear window and click **Refresh packs**.
 
 Your clip assignments and saved profiles stay in the project.
@@ -1050,7 +1052,7 @@ The Unity preview shows the clips you assigned. To check what the game can play,
 After **Apply**, check these five things before you try your loco.
 
 1. Build the pack again in **Railroader → Asset Packs** and install that build. A build from before **Apply** has no valve gear in it.
-2. The game has **Bells and Whistles 0.4.1 or later**. Earlier public versions don't provide valve gear. Check `"version"` in `Info.json`, inside the `bells-and-whistles` folder in the game's `Mods` folder.
+2. The game has **Bells and Whistles 0.4.1 or later**. Earlier public versions don't provide valve gear. Check `"version"` in `Info.json`, inside the `bells-and-whistles` folder in the game's `Mods` folder. In 0.4.1, the companion's own list calls it the runtime from the valve gear developer kit.
 3. The game's `Mods` folder holds **only one copy** of Bells and Whistles. Remove an earlier one before you install 0.4.1.
 4. In Railroader, **Preferences → Features → Experimental → Allow DLL Mods** is on. In 0.4.1, the companion's own list calls it **Allow Unsafe DLL Mods**. Restart the game after you change it.
 5. Enable **Bells and Whistles** and the **locomotive pack** under **Mods** on the main menu.
