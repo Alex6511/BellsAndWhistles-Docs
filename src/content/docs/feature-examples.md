@@ -14,6 +14,8 @@ The downloadable pack requires **B&W 0.3.1 or later**. If you use 0.3.0, open it
 
 **Download the files**
 
+You already have them if you extracted `BellsAndWhistles-v0.4.1.zip`: they are in `For authors/Examples`.
+
 - [Pack manifest](/BellsAndWhistles-Docs/feature-examples/Info.json)
 - [Nine native definition templates](/BellsAndWhistles-Docs/feature-examples/Definitions.json)
 - [Runtime Main.rl](/BellsAndWhistles-Docs/feature-examples/Scripts/Main.rl)
