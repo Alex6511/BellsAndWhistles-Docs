@@ -50,6 +50,7 @@ B&W now logs a warning when a parameter name of a geared, firing, fuel or auxili
 
 These fixes are in development builds. They are not in a release yet.
 
+- **Throttle on locomotives with a steam plant.** The pull now follows the throttle at every speed: 20% throttle gives about a fifth of the full pull. In 0.4.1 even a small opening gives almost the full pull at low speed and can make the drivers slip. Full throttle is unchanged. [Open the throttle gently](/BellsAndWhistles-Docs/simpling-operation/#open-the-throttle-gently)
 - **Sight glasses on a grade.** Where a pack makes the sight glass react to a grade, the water level now moves the right way, whichever way the locomotive faces in its train.
 - **Grade in `/bwte`.** A plus now means the front of the locomotive points uphill. [Steam plant readings](/BellsAndWhistles-Docs/simpling-operation/#steam-plant-readings)
 - **Connector rotation in the in-game editor.** If `useTransformRotation` is `null` in the file, it now stays off when you give that end a rotation.

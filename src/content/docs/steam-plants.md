@@ -227,17 +227,29 @@ The reverser sets the cutoff for all banks: none below 10% reverser, then 15% to
 | `to` | | A volume `id` or `stack` | Destination. It can't be `boiler` or the same as `from`. |
 | `control` | | One value from the next table | What opens the connection |
 | `effectiveAreaM2` | Square metres | Above 0 | Flow area when fully open, with the discharge loss already taken off |
-| `reducedGaugePa` | **Gauge** pascals | Optional, above 0 | Makes this a reducing valve. It closes as the pressure at `to` rises to this value. |
+| `reducedGaugePa` | **Gauge** pascals | Optional, above 0 | Makes this a reducing valve. It closes as the pressure at `to` rises to this value. In development builds [the throttle can lower the value](#what-the-throttle-does). |
 
 | `control` | Open while |
 | --- | --- |
 | `open` | Always |
-| `regulator` | The throttle is open. The first quarter of the handle opens a pilot valve to 4% of the area. The rest opens the main valve in a straight line to the full area. |
+| `regulator` | The throttle is open. [What the throttle does](#what-the-throttle-does) differs between development builds and B&W 0.4.1. |
 | `simple` | The simpling valve is open, by request **or** by automatic starting |
 | `compound` | The simpling valve is closed. The opposite of `simple`. |
 | `separateExhaust` | Simple working is requested. Automatic starting doesn't open it. |
 | `receiverExhaust` | Simple working isn't requested. The opposite of `separateExhaust`. |
 | `cocks` | The cylinder cocks are open |
+
+### What the throttle does
+
+**In development builds** the throttle sets a pressure. A `regulator` connection opens fully and closes as the pressure at `to` rises to the handle's share of the boiler's gauge pressure. At 50% throttle the chest holds about half of that pressure, so the locomotive pulls about half as hard. At 100% nothing is held back. A larger `effectiveAreaM2` fills the chest faster and keeps the pull up at speed. It doesn't change what the handle does.
+
+A reducing valve that draws from a volume, such as a steam chest, follows the throttle too. At 50% throttle, one with a `reducedGaugePa` of 355,000 closes at about half of that. A reducing valve that draws straight from the `boiler` keeps its own pressure, unless its `control` is `regulator`.
+
+**In B&W 0.4.1** the throttle sets an area. The first quarter of the handle opens a pilot valve to 4% of `effectiveAreaM2`. The rest opens the main valve in a straight line to the full area. At low speed any opening fills the chest to boiler pressure.
+
+You don't need to change a profile that you made for 0.4.1.
+
+### What the valve states do
 
 In the example, these controls give three states:
 
@@ -258,7 +270,7 @@ This is one arrangement, not a rule for every Mallet. [Period descriptions of Ma
 | Several low-pressure groups | Add a driven group and a bank for each. They can share one chest and one receiver. Don't add the receiver twice. |
 | Several banks on the same wheels | Give the banks the same `drivenGroup` and their own `inlet` and `exhaust`. |
 | Simple engine | Connect `boiler` to a chest with `regulator`, and let the banks exhaust to `stack`. |
-| No steam chest at all | Set the bank's `inlet` to `boiler`. Admission pressure then follows the throttle in a straight line, without the pilot valve. |
+| No steam chest at all | Set the bank's `inlet` to `boiler`. Admission pressure then follows the throttle in a straight line. |
 
 A simple engine still needs `simpling` and `interceptingValve`. Use a property key that nothing else uses, leave out `automatic`, and don't use the four simpling controls in `connections`. The **Simpling valve** menu still appears in **Customize**, but it changes nothing.
 
