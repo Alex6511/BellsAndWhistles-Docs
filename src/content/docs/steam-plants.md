@@ -161,7 +161,7 @@ Every number and property key below is a made-up placeholder. It is not a real l
 
 - `profile` is an object inside `parameters`. It isn't a file name.
 - B&W matches field names exactly, including capital letters.
-- A required field with the wrong name is reported as missing. **An optional field with the wrong name is ignored without a message.** Check the spelling of `cab`, `instruments`, `automatic`, `reducedGaugePa` and the names inside `cab` and `instruments`.
+- A required field with the wrong name is reported as missing. **An optional field with the wrong name is ignored without a message.** Check the spelling of `cab`, `instruments`, `automatic`, `reducedGaugePa`, `efficiency` and the names inside `cab` and `instruments`.
 - Write numbers as numbers, not as text. Write `cylinders` as a whole number without a decimal point.
 - B&W ignores fields it doesn't know, for example an `id` you add to a cylinder bank as a label.
 
@@ -192,7 +192,7 @@ A **cylinder bank** is a set of equal cylinders that take steam from one place a
 
 Bind the main engine and every additional engine set exactly once. A locomotive without additional engine sets has one group with `"kind": "main"`.
 
-**`cylinderBanks`** lists the cylinders. All fields are required.
+**`cylinderBanks`** lists the cylinders. All fields except `efficiency` are required.
 
 | Field | Unit | Allowed | Meaning |
 | --- | --- | --- | --- |
@@ -203,8 +203,13 @@ Bind the main engine and every additional engine set exactly once. A locomotive 
 | `boreM`, `strokeM` | Metres | Above 0 | Cylinder bore and stroke |
 | `driverDiameterM` | Metres | Above 0 | Diameter of the wheels the bank turns |
 | `expansionExponent` | | 1 to 2 | How fast pressure falls as the steam expands after cutoff. A higher number gives less work. |
+| `efficiency` | | Optional, above 0 and at most 1. Default 1. | **Development builds only.** The share of the cylinder work that reaches the wheel rim. The rest is lost in pipes, valves and machinery. The bank uses the same steam at any value. |
 
-The reverser sets the cutoff for all banks: none below 10% reverser, then 15% to 85%. The force B&W calculates is the cylinder work at the wheel rim. It subtracts no friction in the machinery.
+The reverser sets the cutoff for all banks: none below 10% reverser, then 15% to 85%.
+
+The force B&W calculates is the cylinder work at the wheel rim. Without `efficiency` nothing is lost on the way, so a bank that takes steam straight from the boiler starts with about 98% of the pull that full boiler pressure would give. Published ratings usually count on 85%. [Match a published rating](#match-a-published-rating) shows the value to use.
+
+B&W 0.4.1 ignores `efficiency` and calculates with 1.
 
 <span id="3-define-what-the-valves-actually-connect"></span>
 
@@ -551,6 +556,7 @@ Correct the file and restart the game to check it again.
 | `Unsupported SteamPlant schema.` | Set `schemaVersion` to `1`. |
 | `Missing number …`, `Missing text …`, `Missing object …`, `Missing array …` | Add the field, or correct its spelling or type. A number in quotes counts as missing. |
 | `… must be positive.` | Give this field a value above 0. |
+| `Specified argument was out of the range of valid values.` | Correct the field named at the end of the message, for example an `expansionExponent` above 2 or an `efficiency` above 1. |
 | `No engine set … for this binding` | Use the engine set's `identifier` from the locomotive. If only capital letters differ, the message gives the exact spelling. |
 | `Engine set … is bound twice`, `The main engine is bound twice` | Keep one driven group for each engine set. |
 | `Every driven engine set must be bound.` | Add a driven group for each engine set of the locomotive. |
@@ -574,7 +580,9 @@ If the names of two groups or two volumes are the same, or a volume is called `b
 
 ## 3. Calibrate and review the pack
 
-Use [`/bwte`](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort) to compare your plant with a published rating. **Rated TE** is a fixed test of your profile: a new plant, full throttle, 85% cutoff, 60% firing and no feedwater, after 10 seconds at 2.24 mph (1 m/s). It gives one value for each engine set and mode. The window shows **Unavailable** if the simpling valve hasn't reached the end of its travel by then, for example because automatic starting still holds it open.
+Use [`/bwte`](/BellsAndWhistles-Docs/simpling-operation/#watch-live-tractive-effort) to compare your plant with a published rating. **Rated TE** is a fixed test of your profile: a new plant, full throttle, 85% cutoff, 60% firing and no feedwater, after one minute at 2.24 mph (1 m/s). It gives one value for each engine set and mode. The window shows **Unavailable** if the simpling valve hasn't reached the end of its travel by then, for example because automatic starting still holds it open.
+
+B&W 0.4.1 measures after 10 seconds. The receiver of a compound is still filling then, so 0.4.1 shows more for the high-pressure engine and less for the low-pressure engine than they settle at.
 
 For every comparison, write down fuel, pressure, water level, throttle, cutoff, speed, grade, load and settings.
 
@@ -590,8 +598,24 @@ For every comparison, write down fuel, pressure, water level, throttle, cutoff, 
 
 Keep cylinder force at the rim, force after wheel slip and drawbar pull apart. A match with the rated effort at low speed doesn't prove the steam use or the boiler's endurance.
 
-Three estimates usually change the result most. Change one at a time.
+### Match a published rating
 
+The usual formula for a simple locomotive's starting pull, in pounds, uses 85% of the boiler pressure:
+
+`0.85 × boiler psi × bore² × stroke ÷ driver diameter`, with bore, stroke and diameter in inches, for two cylinders.
+
+These steps need a development build. B&W 0.4.1 ignores `efficiency`, so a pack that you match this way pulls too hard there.
+
+1. Set `"efficiency": 0.86` on each bank that takes its steam from the boiler through the regulator. While such a bank exhausts to the stack, its **Rated TE** is close to this formula. On a compound with a separate exhaust, select simple to see it. In compound, the rating of the high-pressure engine is much lower, because the receiver pushes back. That is correct, so keep 0.86.
+2. On a compound, compare the compound rating of **All sets** next. If it is too high, lower `efficiency` on the low-pressure bank too.
+3. Compare the simple rating of **All sets** last. If it is too low, raise `reducedGaugePa` of the valve that feeds the low-pressure cylinders. If it is too high, lower it. This doesn't change the compound rating.
+4. Look at **FoA** of each engine set, for simple and for compound. Below about 3.2 the set can slip on dry rail when you start with full throttle. If one set is well below the other, it pulls more than its share.
+
+### Change an estimate
+
+Four estimates usually change the result most. Change one at a time.
+
+- **Starting pull:** `efficiency` of the cylinder banks.
 - **Simple effort:** `reducedGaugePa` limits the steam the low-pressure cylinders get.
 - **Pull at speed:** the `effectiveAreaM2` of the regulator and exhaust connections.
 - **Endurance:** `maxFuelKgS`, `heatTransferWM2K` and the two heating surfaces.
