@@ -61,7 +61,7 @@ When you move a connected cab control, its setting changes to **Cab**. Choose **
 
 The throttle works differently in development builds and in B&W 0.4.1.
 
-**In development builds** the pull follows the handle at every speed, also at a standstill. The throttle sets the steam pressure that reaches the cylinders.
+**In development builds** the pull follows the handle, also at a standstill. The throttle sets the steam pressure that reaches the cylinders.
 
 | Throttle | Pull, compared with full throttle at the same speed |
 | --- | --- |
@@ -69,6 +69,8 @@ The throttle works differently in development builds and in B&W 0.4.1.
 | 20% | About a fifth |
 | 50% | About half |
 | 100% | All of it |
+
+At speed with a long cutoff, a part opening can give more than this. On some locomotives, 20% throttle gives about 30% of the full pull at 30 mph.
 
 To start a heavy train, open the throttle until the train moves. If the drivers slip, ease it until they grip.
 
@@ -157,7 +159,7 @@ If you fire or feed from the cab, open the whole line. An injector gives water o
 
 Open **Cylinder cocks** to drain the steam chests.
 
-**Shut down the fire.** Close the throttle and set **Firing** to **Off**. The fuel that is already in the fire burns on. As the boiler cools, its pressure falls.
+**Shut down the fire.** Close the throttle and set **Firing** to **Off**. The fuel that is already in the fire burns on. In development builds a bed of coal or wood then rests and burns slowly, so the pressure of a large locomotive takes hours to fall. With **Auxiliaries** on **Off** it can stay up for several hours. In B&W 0.4.1 the bed burns out much sooner.
 
 **Restart a cold locomotive.**
 
