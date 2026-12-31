@@ -366,6 +366,8 @@ The plant takes fuel and water from the tender, or from the locomotive if it car
 
 If the slot is missing, appears twice or has other units, the plant finds no fuel or water there. It gives no error: the fire just burns out. Check this first when a new plant loses pressure.
 
+**In development builds** the log warns you if `fuelLoadId` holds another fuel than `fuel` names, for example `"fuel": "bunker-c"` with `"fuelLoadId": "rr/coal"`. The plant still runs with what you wrote. B&W knows `rr/coal`, `rr/pulpwood` and `toolshed/bunker-c`. For any other load it gives no warning.
+
 Fuel facilities and [auxiliary tenders](/BellsAndWhistles-Docs/aux-tender/) fill these slots as usual.
 
 **Weight.** Give the locomotive its weight in working order, with water and fire. B&W adds or subtracts only the difference between the current contents and a new plant's contents.

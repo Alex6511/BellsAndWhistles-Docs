@@ -85,6 +85,17 @@ An older save can hold the fuel under the load ID `bunker-c` or `pulpwood`. B&W 
 
 Existing configured oil bindings remain a fallback. An explicit AlternativeFiring carrier wins. A malformed or duplicate explicit declaration is diagnosed and prevents fuel use rather than silently selecting the old binding.
 
+The old bindings are in the file `OilFiringBindings.json` in the B&W mod folder. That file can only describe oil burners. It has one rate, `BunkerCGallonsPerCoalPound`, for all its entries.
+
+| Entry in the file | Development builds | B&W 0.4.1 |
+| --- | --- | --- |
+| `Fuel` is `bunker-c` or left out | The locomotive burns oil | The same |
+| `Fuel` is `wood` | Refused | The locomotive burns wood at the rate for oil, which is far too low |
+| `Fuel` is any other name | Refused | The locomotive burns oil |
+| The rate is zero or negative | Every entry is refused | The rate isn't checked |
+
+A locomotive with a refused entry has no fuel available, so it doesn't run. The log and the snapshot's `diagnostic` give the reason. For a wood burner, delete the entry and [declare the firing type](#declare-the-firing-type) on the locomotive.
+
 [The Relay reference](/BellsAndWhistles-Docs/relay-api/) describes firing snapshots, including fuel ID, fuel car, slot indexes, quantities, capacities, consumption rates, availability and diagnostics.
 
 <span id="saved-loads-in-the-development-build"></span>
@@ -92,3 +103,5 @@ Existing configured oil bindings remain a fallback. An explicit AlternativeFirin
 ## Saved loads that can’t be used
 
 In B&W 0.4.1, `BWFiring.snapshot` counts only usable fuel and water. If the wrong commodity or an invalid quantity occupies a slot, the locomotive has no fuel available. The log and the snapshot’s `diagnostic` name the problem. The host leaves the saved load intact.
+
+**In development builds** the snapshot names the other problems as soon as they exist: no fuel car, the wrong tender, a missing fuel load, or a slot that is missing, doubled or in the wrong units. The fuel consumption display in the game's debug overlay shows the same reason. In B&W 0.4.1 the snapshot names such a problem only after the locomotive's next fuel update, a missing fuel load makes the snapshot fail, and the display gives no reason.
